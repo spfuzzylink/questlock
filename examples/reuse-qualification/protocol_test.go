@@ -146,6 +146,19 @@ func TestPairedWorkflows(t *testing.T) {
 		}
 		t.Fatal(err)
 	}
+	// The same offline verifier used for retained live evidence must accept
+	// the complete journal and reject any double-charged exact replay.
+	for _, cell := range cells {
+		e.Wall[cell] = 60000
+	}
+	if err := validateEvidence(e, cs); err != nil {
+		t.Fatal(err)
+	}
+	rows[2].Embedding = rows[1].Embedding
+	if validateEvidence(e, cs) == nil {
+		t.Fatal("accepted embedding work on exact replay")
+	}
+	rows[2].Embedding = nil
 	n := 0
 	for i, r := range rows {
 		if r.Status != "complete" || r.Phase != "unsupported" && !r.correct(cs[i/len(phases)]) {

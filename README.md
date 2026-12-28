@@ -137,7 +137,9 @@ For open-ended paraphrases, [controlled reuse](docs/controlled-reuse.md) remains
 experimental. A [two-stage verifier candidate](docs/factorized-reuse.md) needs no
 question list, but it failed qualification: known false acceptances and missed
 paraphrases remain. It is not ready for production reuse. Verification can also
-cost more than a fresh answer. Keep failed cases in your benchmark too.
+cost more than a fresh answer. The [matched local screen](docs/benchmarks/reuse-qualification/README.md)
+shows source failures, unsupported controls, verifier costs and exact repeats
+on one host.
 
 [Go example, configuration and limits](docs/approved-questions.md).
 
