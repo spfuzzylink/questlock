@@ -61,6 +61,7 @@ func cases() ([]example, error) {
 }
 
 func (c example) request(phase string) delegation.Request {
+	zero := int64(0)
 	think, temp, timeout, minChars := false, 0.0, int64(90), 1
 	config := &semantic.ReuseConfig{Config: semantic.Config{Mode: "controlled", Family: c.Family, Domain: "qualification", EvidenceRevision: c.id(), Bindings: map[string]string{"record": c.id()}, EmbeddingModel: embedModel, MinSimilarity: 0.25},
 		ReadOnly: true, Intent: "retrieve-passage", VerifierPolicy: "factorized-v1", VerifierModel: model, VerifierPairAssessment: true,
@@ -77,7 +78,7 @@ func (c example) request(phase string) delegation.Request {
 	}
 	return delegation.Request{TrackOutcome: true,
 		Spec:   inference.Spec{Task: task, Revision: "screen-v1", Input: input, Instructions: c.Instructions, Context: []inference.ContextItem{{ID: "record", Text: c.Evidence, Stable: true, Required: true}}},
-		Policy: delegation.Policy{Local: delegation.Tier{ID: "local", Spec: inference.Spec{Provider: "ollama", Model: model, MaxContextBytes: 16384, MaxInputTokens: 8192, MaxOutputTokens: 256, ReuseForSeconds: 3600, DailyTokenBudget: &budget, Ollama: &inference.OllamaOptions{Think: &think, Temperature: &temp, GenerationTimeoutSeconds: &timeout}}}},
+		Policy: delegation.Policy{Local: delegation.Tier{ID: "local", Spec: inference.Spec{Provider: "ollama", Model: model, MaxContextBytes: 16384, MaxInputTokens: 8192, MaxOutputTokens: 256, ReuseForSeconds: 3600, DailyTokenBudget: &budget, Ollama: &inference.OllamaOptions{KeepAliveSeconds: &zero, Think: &think, Temperature: &temp, GenerationTimeoutSeconds: &timeout}}}},
 		Checks: []evaluation.Check{{ID: "nonempty", Kind: "character_count", Min: &minChars}}, SemanticReuse: config}
 }
 
