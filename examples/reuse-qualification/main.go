@@ -14,7 +14,10 @@ import (
 // Check the frozen runtime before each observation, including controls. Each
 // adapter additionally checks its own installed weights around generation.
 func checkRuntime(ctx context.Context, address string) error {
-	client := http.Client{Transport: &http.Transport{DisableKeepAlives: true}, Timeout: 5 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	client := http.Client{
+		Transport: &http.Transport{DisableKeepAlives: true}, Timeout: 5 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
 	get := func(path string, out any) error {
 		req, err := http.NewRequestWithContext(ctx, "GET", address+path, nil)
 		if err != nil {
@@ -40,7 +43,10 @@ func checkRuntime(ctx context.Context, address string) error {
 	for name, digest := range map[string]string{model: weights, embedModel: embedWeights} {
 		n := 0
 		for _, m := range tags.Models {
-			if m.Name == name && m.Digest == digest {
+			if m.Name == name {
+				if m.Digest != digest {
+					return errors.New("frozen local weights changed")
+				}
 				n++
 			}
 		}
@@ -63,8 +69,16 @@ func run(args []string) error {
 	if len(args) == 2 && args[0] == "--live" {
 		return live(args[1], cs)
 	}
+	if len(args) == 2 && args[0] == "--report" {
+		e, err := readEvidence(args[1], cs)
+		if err != nil {
+			return err
+		}
+		return report(os.Stdout, cs, e.Rows, e.Wall)
+	}
 	return errors.New("invalid arguments")
 }
+
 func main() {
 	if err := run(os.Args[1:]); err != nil {
 		fmt.Fprintln(os.Stderr, err)

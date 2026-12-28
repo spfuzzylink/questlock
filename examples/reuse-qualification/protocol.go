@@ -38,9 +38,12 @@ var budget = inference.TokenBudget{InputTokens: 131072, OutputTokens: 8192, Tota
 var policy = delegation.ReuseAdmissionPolicy{MaxConcurrent: 1, MaxWaitMS: 30000}
 
 type example struct {
-	Family, Length, Instructions, Evidence, Source, Answer, Positive, Negative, Unsupported string
-	NegativeAnswer                                                                          string `json:"negative_answer"`
-	NegativeKind                                                                            string `json:"negative_kind"`
+	Family, Length                  string
+	Instructions, Evidence          string
+	Source, Answer                  string
+	Positive, Negative, Unsupported string
+	NegativeAnswer                  string `json:"negative_answer"`
+	NegativeKind                    string `json:"negative_kind"`
 }
 
 func hash(s string) string   { return fmt.Sprintf("%x", sha256.Sum256([]byte(s))) }
@@ -63,9 +66,16 @@ func cases() ([]example, error) {
 func (c example) request(phase string) delegation.Request {
 	zero := int64(0)
 	think, temp, timeout, minChars := false, 0.0, int64(90), 1
-	config := &semantic.ReuseConfig{Config: semantic.Config{Mode: "controlled", Family: c.Family, Domain: "qualification", EvidenceRevision: c.id(), Bindings: map[string]string{"record": c.id()}, EmbeddingModel: embedModel, MinSimilarity: 0.25},
-		ReadOnly: true, Intent: "retrieve-passage", VerifierPolicy: "factorized-v1", VerifierModel: model, VerifierPairAssessment: true,
-		VerifierMaxInputTokens: 16384, VerifierMaxOutputTokens: 512, VerifierTimeoutMS: 120000}
+	config := &semantic.ReuseConfig{
+		Config: semantic.Config{
+			Mode: "controlled", Family: c.Family, Domain: "qualification",
+			EvidenceRevision: c.id(), Bindings: map[string]string{"record": c.id()},
+			EmbeddingModel: embedModel, MinSimilarity: 0.25,
+		},
+		ReadOnly: true, Intent: "retrieve-passage", VerifierPolicy: "factorized-v1",
+		VerifierModel: model, VerifierPairAssessment: true, VerifierMaxInputTokens: 16384,
+		VerifierMaxOutputTokens: 512, VerifierTimeoutMS: 120000,
+	}
 	task, input := "qualification-"+c.id(), c.Positive
 	switch phase {
 	case "source":
@@ -76,10 +86,23 @@ func (c example) request(phase string) delegation.Request {
 		task += "-" + phase
 		config = nil
 	}
-	return delegation.Request{TrackOutcome: true,
-		Spec:   inference.Spec{Task: task, Revision: "screen-v1", Input: input, Instructions: c.Instructions, Context: []inference.ContextItem{{ID: "record", Text: c.Evidence, Stable: true, Required: true}}},
-		Policy: delegation.Policy{Local: delegation.Tier{ID: "local", Spec: inference.Spec{Provider: "ollama", Model: model, MaxContextBytes: 16384, MaxInputTokens: 8192, MaxOutputTokens: 256, ReuseForSeconds: 3600, DailyTokenBudget: &budget, Ollama: &inference.OllamaOptions{KeepAliveSeconds: &zero, Think: &think, Temperature: &temp, GenerationTimeoutSeconds: &timeout}}}},
-		Checks: []evaluation.Check{{ID: "nonempty", Kind: "character_count", Min: &minChars}}, SemanticReuse: config}
+	tier := delegation.Tier{ID: "local", Spec: inference.Spec{
+		Provider: "ollama", Model: model, MaxContextBytes: 16384,
+		MaxInputTokens: 8192, MaxOutputTokens: 256, ReuseForSeconds: 3600,
+		DailyTokenBudget: &budget, Ollama: &inference.OllamaOptions{
+			KeepAliveSeconds: &zero, Think: &think, Temperature: &temp,
+			GenerationTimeoutSeconds: &timeout,
+		},
+	}}
+	return delegation.Request{
+		TrackOutcome: true, SemanticReuse: config,
+		Spec: inference.Spec{
+			Task: task, Revision: "screen-v1", Input: input, Instructions: c.Instructions,
+			Context: []inference.ContextItem{{ID: "record", Text: c.Evidence, Stable: true, Required: true}},
+		},
+		Policy: delegation.Policy{Local: tier},
+		Checks: []evaluation.Check{{ID: "nonempty", Kind: "character_count", Min: &minChars}},
+	}
 }
 
 // One observation per planned request. No model text, tokens for authentication,
@@ -163,8 +186,14 @@ func (w *worker) control(ctx context.Context, c example, r *row) error {
 	v.Admission = w.admit
 	id := hash(workloadHash + c.id())
 	d, err := v.Verify(ctx, semantic.ValidityRequest{
-		Source:           &semantic.ValiditySource{Key: "inference/v1/jobs/" + id, Version: 1, SHA256: hash(c.Evidence + c.Unsupported), OutputSHA256: hash(c.Unsupported), RequestFingerprint: id},
-		OriginalQuestion: c.Source, Question: c.Positive, Instructions: c.Instructions, Context: "record\n" + c.Evidence + "\n", CachedAnswer: c.Unsupported, Bindings: config.Bindings, Intent: config.Intent})
+		Source: &semantic.ValiditySource{
+			Key: "inference/v1/jobs/" + id, Version: 1, SHA256: hash(c.Evidence + c.Unsupported),
+			OutputSHA256: hash(c.Unsupported), RequestFingerprint: id,
+		},
+		OriginalQuestion: c.Source, Question: c.Positive, Instructions: c.Instructions,
+		Context: "record\n" + c.Evidence + "\n", CachedAnswer: c.Unsupported,
+		Bindings: config.Bindings, Intent: config.Intent,
+	})
 	r.decision(d)
 	if err != nil || !d.Durable || !d.Complete || semantic.ValidateVerifierWork(d, config) != nil {
 		if errors.Is(err, inference.ErrAdmissionDeferred) {
@@ -239,7 +268,10 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 		return errors.New("answer unconfirmed")
 	}
 	if r.Phase == "exact" {
-		if !a.Result.Reused || a.Result.ThisRunUsage != (inference.Usage{}) || r.Generated || r.Embedding != nil || len(r.Decisions) > 0 || result.SemanticReuse == nil || result.SemanticReuse.Searches != 0 || result.SemanticReuse.ResourceAdmission != nil || (result.SemanticReuse.Status != "skipped_exact" && result.SemanticReuse.Status != "reused") {
+		obs := result.SemanticReuse
+		if !a.Result.Reused || a.Result.ThisRunUsage != (inference.Usage{}) || r.Generated ||
+			r.Embedding != nil || len(r.Decisions) > 0 || obs == nil || obs.Searches != 0 ||
+			obs.ResourceAdmission != nil || (obs.Status != "skipped_exact" && obs.Status != "reused") {
 			return errors.New("exact path performed work")
 		}
 		r.Route = "exact"
