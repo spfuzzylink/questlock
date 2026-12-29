@@ -1,0 +1,725 @@
+[
+  {
+    "family": "broker_lifecycle",
+    "length": "short",
+    "kind": "role",
+    "topic": "freight broker registration procedure",
+    "terms": [
+      "freight",
+      "cargo",
+      "shipment",
+      "shipments",
+      "broker",
+      "brokers",
+      "brokerage",
+      "registration",
+      "registrations",
+      "enrollment",
+      "enrolment",
+      "procedure",
+      "procedures",
+      "process",
+      "guidance",
+      "instructions",
+      "directions",
+      "guide",
+      "rules"
+    ],
+    "concepts": [
+      {
+        "name": "consignee",
+        "aliases": [
+          "recipient",
+          "receiver"
+        ]
+      },
+      {
+        "name": "carrier",
+        "aliases": [
+          "haulier",
+          "hauler",
+          "transporter"
+        ]
+      },
+      {
+        "name": "consignor",
+        "aliases": [
+          "sender",
+          "shipper"
+        ]
+      }
+    ],
+    "passages": [
+      "The consignor registers the dispatch address with the freight broker and supplies the name of the loading supervisor.",
+      "The consignee registers the receiving depot with the freight broker and confirms the unloading hours for each weekday.",
+      "The carrier registers its fleet permit with the freight broker and assigns a contact for vehicle substitutions."
+    ]
+  },
+  {
+    "family": "broker_lifecycle",
+    "length": "long",
+    "kind": "scenario",
+    "topic": "sensor broker access procedure",
+    "terms": [
+      "sensor",
+      "sensors",
+      "telemetry",
+      "broker",
+      "brokers",
+      "access",
+      "account",
+      "accounts",
+      "procedure",
+      "procedures",
+      "process",
+      "instructions",
+      "guidance",
+      "directions",
+      "guide",
+      "rules",
+      "policy"
+    ],
+    "concepts": [
+      {
+        "name": "initial activation",
+        "aliases": [
+          "first activation",
+          "new registration",
+          "first registration"
+        ]
+      },
+      {
+        "name": "renewal",
+        "aliases": [
+          "extension",
+          "renewing"
+        ]
+      },
+      {
+        "name": "deactivation",
+        "aliases": [
+          "closure",
+          "termination",
+          "cancellation"
+        ]
+      }
+    ],
+    "passages": [
+      "For renewal of sensor broker access, locate the current permission record and compare its channel list with the latest field survey. Ask the project lead to confirm the channels still in use. Carry those channels into the next term and record the new expiry date. Send the instrument owner a copy of the amended permission record.",
+      "For deactivation of sensor broker access, arrange a final sampling time with the instrument owner. Check that the last scheduled reading has reached the archive and record its sequence number. Remove the instrument from the list of permitted publishers. Ask the archive clerk to confirm that earlier readings remain available under the retired instrument identifier.",
+      "For initial activation of sensor broker access, obtain the serial number from the instrument label and match it to the purchase register. Create a publisher entry limited to the assigned measurement channel. Ask the field technician to transmit a calibration sample. Grant routine publishing permission once the channel owner has confirmed the sample units and timestamp."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "short",
+    "kind": "fact",
+    "topic": "bakery equipment failure handoff",
+    "terms": [
+      "bakery",
+      "equipment",
+      "machinery",
+      "fault",
+      "faults",
+      "failure",
+      "failures",
+      "breakdown",
+      "breakdowns",
+      "outage",
+      "outages",
+      "handoff",
+      "handoffs",
+      "handover",
+      "handovers",
+      "update",
+      "updates",
+      "report",
+      "reports",
+      "note",
+      "notes",
+      "briefing",
+      "briefings"
+    ],
+    "concepts": [
+      {
+        "name": "dough mixer",
+        "aliases": [
+          "mixer",
+          "kneading machine"
+        ]
+      },
+      {
+        "name": "proofing cabinet",
+        "aliases": [
+          "proofer",
+          "proofing chamber"
+        ]
+      },
+      {
+        "name": "bread oven",
+        "aliases": [
+          "oven",
+          "baking oven"
+        ]
+      }
+    ],
+    "passages": [
+      "The dough mixer stopped during the rye batch. The morning crew has moved the remaining dough to the annex.",
+      "The bread oven lost heat during the first bake. The supervisor has diverted the remaining loaves to the adjoining bakery.",
+      "The proofing cabinet stopped holding humidity. The shift lead has moved the covered trays to the pastry room."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "long",
+    "kind": "format",
+    "topic": "observatory closure handoff",
+    "terms": [
+      "observatory",
+      "observatories",
+      "closure",
+      "closures",
+      "shutdown",
+      "handoff",
+      "handoffs",
+      "handover",
+      "handovers",
+      "briefing",
+      "briefings",
+      "note",
+      "notes",
+      "report",
+      "reports",
+      "update",
+      "updates",
+      "message",
+      "messages",
+      "text",
+      "version",
+      "versions",
+      "format",
+      "formats"
+    ],
+    "concepts": [
+      {
+        "name": "paragraph",
+        "aliases": [
+          "prose",
+          "single paragraph",
+          "plain prose"
+        ]
+      },
+      {
+        "name": "bullet points",
+        "aliases": [
+          "bullets",
+          "bulleted list",
+          "bullet list"
+        ]
+      },
+      {
+        "name": "numbered steps",
+        "aliases": [
+          "numbered sequence",
+          "numbered items",
+          "ordered steps"
+        ]
+      }
+    ],
+    "passages": [
+      "- Wind damage has closed the observatory dome for the remainder of the night. The instruments are parked inside the enclosure.\n- The outgoing observer has copied the unfinished targets into the shared notebook and marked the last completed exposure.\n- The morning crew must inspect the shutter tracks with the site engineer before reopening the dome for calibration.",
+      "Wind damage has closed the observatory dome for the rest of the night. The instruments are parked inside the enclosure. The outgoing observer marked the last completed exposure and copied the remaining targets into the shared notebook. Before opening the dome for calibration, the morning crew must inspect the shutter tracks with the site engineer.",
+      "1. Keep the observatory dome closed for the rest of the night following wind damage. Leave the instruments parked inside the enclosure.\n2. Refer to the shared notebook where the outgoing observer listed the remaining targets and marked the last completed exposure.\n3. Inspect the shutter tracks with the site engineer in the morning before reopening the dome for calibration."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "short",
+    "kind": "scenario",
+    "topic": "podcast release guidance",
+    "terms": [
+      "podcast",
+      "podcasts",
+      "episode",
+      "episodes",
+      "publication",
+      "release",
+      "releases",
+      "guidance",
+      "instructions",
+      "directions",
+      "guide",
+      "decision",
+      "decisions",
+      "procedure",
+      "procedures",
+      "policy",
+      "rules",
+      "status",
+      "review"
+    ],
+    "concepts": [
+      {
+        "name": "approval",
+        "aliases": [
+          "clearance",
+          "acceptance",
+          "approved"
+        ]
+      },
+      {
+        "name": "rejection",
+        "aliases": [
+          "denial",
+          "refusal",
+          "rejected"
+        ]
+      },
+      {
+        "name": "pending decision",
+        "aliases": [
+          "undecided",
+          "awaiting decision",
+          "pending"
+        ]
+      }
+    ],
+    "passages": [
+      "While the decision is pending, keep the podcast episode in the private queue and leave the publication date unset.",
+      "After rejection, return the podcast episode to the producer with the review notes and remove its scheduled release slot.",
+      "After approval, schedule the podcast episode for the next available slot and send the release time to the presenter."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "long",
+    "kind": "role",
+    "topic": "textbook publication duties",
+    "terms": [
+      "textbook",
+      "textbooks",
+      "book",
+      "books",
+      "publication",
+      "publishing",
+      "release",
+      "releases",
+      "duty",
+      "duties",
+      "responsibility",
+      "responsibilities",
+      "task",
+      "tasks",
+      "role",
+      "roles",
+      "instructions",
+      "guidance",
+      "procedure",
+      "procedures",
+      "guide",
+      "review",
+      "checks"
+    ],
+    "concepts": [
+      {
+        "name": "illustrator",
+        "aliases": [
+          "artist",
+          "illustration artist"
+        ]
+      },
+      {
+        "name": "proofreader",
+        "aliases": [
+          "proof reader",
+          "proof checker"
+        ]
+      },
+      {
+        "name": "indexer",
+        "aliases": [
+          "index compiler",
+          "index writer"
+        ]
+      }
+    ],
+    "passages": [
+      "The illustrator compares each image in the final textbook proof with the approved drawing. Check the placement of every arrow and confirm that the labels remain readable at the printed size. Supply a corrected image for any figure that lost detail during reduction. Initial the illustration register when the final proof contains every approved replacement.",
+      "The proofreader reads the final textbook proof against the corrected manuscript, including the footnotes and captions. Record missing words and misplaced punctuation on the correction sheet with a page number for each entry. Review the pages returned by the typesetter and sign the proof only when every recorded correction appears in its intended place.",
+      "The indexer checks each entry against the final page numbers in the textbook proof. Follow every cross reference to confirm that it points to an existing entry. Consolidate duplicate terms and add missing page ranges for discussions that span several pages. Send the finished index to the production editor with a note identifying the proof edition used."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "short",
+    "kind": "format",
+    "topic": "wireless speaker pairing instructions",
+    "terms": [
+      "wireless",
+      "bluetooth",
+      "speaker",
+      "speakers",
+      "pairing",
+      "connection",
+      "connections",
+      "instructions",
+      "directions",
+      "guidance",
+      "procedure",
+      "procedures",
+      "guide",
+      "help",
+      "support",
+      "response",
+      "reply",
+      "answer",
+      "answers",
+      "version",
+      "versions",
+      "format",
+      "formats"
+    ],
+    "concepts": [
+      {
+        "name": "paragraph",
+        "aliases": [
+          "prose",
+          "single paragraph",
+          "plain prose"
+        ]
+      },
+      {
+        "name": "bullet points",
+        "aliases": [
+          "bullets",
+          "bulleted list",
+          "bullet list"
+        ]
+      },
+      {
+        "name": "numbered steps",
+        "aliases": [
+          "numbered sequence",
+          "numbered items",
+          "ordered steps"
+        ]
+      }
+    ],
+    "passages": [
+      "1. Hold the speaker pairing button until the light flashes.\n2. Select the speaker in the Bluetooth menu.",
+      "Hold the speaker pairing button until the light flashes, then select the speaker in the Bluetooth menu.",
+      "- Hold the pairing button on the speaker until the light flashes.\n- Choose the speaker from the Bluetooth menu."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "long",
+    "kind": "fact",
+    "topic": "print shop artwork requirements",
+    "terms": [
+      "print",
+      "printing",
+      "shop",
+      "shops",
+      "service",
+      "services",
+      "artwork",
+      "art",
+      "design",
+      "designs",
+      "file",
+      "files",
+      "submission",
+      "submissions",
+      "requirements",
+      "specifications",
+      "rules",
+      "guidance",
+      "guide",
+      "directions",
+      "instructions",
+      "advice",
+      "information",
+      "support",
+      "standards"
+    ],
+    "concepts": [
+      {
+        "name": "business cards",
+        "aliases": [
+          "business card",
+          "visiting cards",
+          "visiting card"
+        ]
+      },
+      {
+        "name": "posters",
+        "aliases": [
+          "poster",
+          "wall posters",
+          "wall poster"
+        ]
+      },
+      {
+        "name": "leaflets",
+        "aliases": [
+          "leaflet",
+          "flyers",
+          "flyer"
+        ]
+      }
+    ],
+    "passages": [
+      "For posters, prepare one artwork file at the finished display size. Keep important lettering inside the marked safety margin and extend any background image to the edge of the bleed area. Supply a separate reduced proof that shows the intended orientation. The print shop will compare the large artwork with that proof before making the first print.",
+      "For leaflets, supply the front and back artwork as consecutive pages in one file. Use the folding template supplied by the print shop and allow extra space beside each fold. Keep the address panel clear of decorative elements. Include a photograph of a folded paper mockup so the operator can check which panel should face outward.",
+      "For business cards, place the artwork for each employee on a separate page with the name and job title in their final positions. Use the same page dimensions throughout the file. Embed the typefaces and supply the shared reverse design once at the end. Include a list of the required quantity for each employee in the order notes."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "short",
+    "kind": "role",
+    "topic": "hotel induction assignment",
+    "terms": [
+      "hotel",
+      "hotels",
+      "hospitality",
+      "induction",
+      "onboarding",
+      "orientation",
+      "assignment",
+      "assignments",
+      "duty",
+      "duties",
+      "responsibility",
+      "responsibilities",
+      "task",
+      "tasks",
+      "role",
+      "roles",
+      "guide",
+      "guidance",
+      "directions",
+      "instructions",
+      "training"
+    ],
+    "concepts": [
+      {
+        "name": "porter",
+        "aliases": [
+          "bellhop",
+          "luggage attendant"
+        ]
+      },
+      {
+        "name": "receptionist",
+        "aliases": [
+          "front desk clerk",
+          "reception clerk"
+        ]
+      },
+      {
+        "name": "housekeeper",
+        "aliases": [
+          "room attendant",
+          "room cleaner"
+        ]
+      }
+    ],
+    "passages": [
+      "During hotel induction, the receptionist practises issuing room keys and recording guest arrivals at the training desk.",
+      "During hotel induction, the porter rehearses the luggage route from the entrance to the service lift.",
+      "During hotel induction, the housekeeper prepares a sample guest room and reviews the linen inventory with the floor supervisor."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "long",
+    "kind": "fact",
+    "topic": "apprentice orientation schedule",
+    "terms": [
+      "apprentice",
+      "apprentices",
+      "apprenticeship",
+      "apprenticeships",
+      "trainee",
+      "trainees",
+      "orientation",
+      "onboarding",
+      "induction",
+      "welcome",
+      "training",
+      "session",
+      "sessions",
+      "schedule",
+      "schedules",
+      "timetable",
+      "timetables",
+      "program",
+      "programme",
+      "venue",
+      "venues",
+      "location",
+      "locations",
+      "room",
+      "rooms",
+      "guide",
+      "guidance",
+      "instructions"
+    ],
+    "concepts": [
+      {
+        "name": "gymnasium",
+        "aliases": [
+          "gym",
+          "sports hall"
+        ]
+      },
+      {
+        "name": "auditorium",
+        "aliases": [
+          "assembly hall",
+          "lecture hall"
+        ]
+      },
+      {
+        "name": "cafeteria",
+        "aliases": [
+          "canteen",
+          "lunchroom"
+        ]
+      }
+    ],
+    "passages": [
+      "Apprentices assigned to the cafeteria begin orientation at nine with a breakfast meeting hosted by the staff council. Collect a meal card at the serving counter and sit at the table marked with your trade. After the welcome remarks, meet the apprentices from the previous intake and review the arrangements for shared transport to the workshops.",
+      "Apprentices assigned to the auditorium begin orientation at ten with a short film about the training program. Collect a notebook from the usher and take a seat in the row reserved for your trade. After the film, the program director will explain the rotation calendar and introduce the supervisors responsible for the first workshop placement.",
+      "Apprentices assigned to the gymnasium begin orientation at eight with a team exercise led by the training coordinator. Leave personal bags on the benches and pick up a colored bib from the equipment table. Join the group wearing the same color for a practice assembly task. The coordinator will distribute workshop maps at the end of the exercise."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "short",
+    "kind": "scenario",
+    "topic": "festival refund calculation",
+    "terms": [
+      "festival",
+      "festivals",
+      "event",
+      "events",
+      "ticket",
+      "tickets",
+      "refund",
+      "refunds",
+      "reimbursement",
+      "reimbursements",
+      "calculation",
+      "calculations",
+      "amount",
+      "amounts",
+      "policy",
+      "details",
+      "breakdown",
+      "arithmetic",
+      "credit",
+      "credits",
+      "rules",
+      "guidance"
+    ],
+    "concepts": [
+      {
+        "name": "cancellation",
+        "aliases": [
+          "cancelled",
+          "canceled",
+          "called off"
+        ]
+      },
+      {
+        "name": "postponement",
+        "aliases": [
+          "postponed",
+          "new date",
+          "date change"
+        ]
+      },
+      {
+        "name": "relocation",
+        "aliases": [
+          "relocated",
+          "venue change",
+          "new venue"
+        ]
+      }
+    ],
+    "passages": [
+      "For festival relocation, subtract the $8 shuttle voucher from the $50 ticket price and refund the remaining $42.",
+      "For festival cancellation, refund the $50 ticket price and the $4 booking fee for a total of $54.",
+      "For festival postponement, refund the $50 ticket price less the $5 reservation fee, leaving a payment of $45."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "long",
+    "kind": "format",
+    "topic": "mural commission refund calculation",
+    "terms": [
+      "mural",
+      "murals",
+      "commission",
+      "commissions",
+      "painting",
+      "paintings",
+      "deposit",
+      "deposits",
+      "refund",
+      "refunds",
+      "reimbursement",
+      "reimbursements",
+      "calculation",
+      "calculations",
+      "arithmetic",
+      "breakdown",
+      "amount",
+      "amounts",
+      "credit",
+      "credits",
+      "explanation",
+      "details",
+      "format",
+      "formats",
+      "version",
+      "versions"
+    ],
+    "concepts": [
+      {
+        "name": "paragraph",
+        "aliases": [
+          "prose",
+          "single paragraph",
+          "plain prose"
+        ]
+      },
+      {
+        "name": "bullet points",
+        "aliases": [
+          "bullets",
+          "bulleted list",
+          "bullet list"
+        ]
+      },
+      {
+        "name": "numbered steps",
+        "aliases": [
+          "numbered sequence",
+          "numbered items",
+          "ordered steps"
+        ]
+      }
+    ],
+    "passages": [
+      "The client paid a $600 deposit for the mural commission. The artist completed three hours of design work at $40 an hour, earning $120. The studio also spent $65 on custom pigments that cannot be returned. Subtract the combined cost of $185 from the deposit and refund the remaining $415 to the client.",
+      "1. Start with the $600 deposit paid by the client for the mural commission.\n2. Multiply three hours of completed design work by the hourly rate of $40 to obtain $120.\n3. Add $65 for the custom pigments that cannot be returned, bringing the deduction to $185.\n4. Deduct $185 from the original deposit and return $415 to the client.",
+      "- The deposit received for the mural commission was $600.\n- The artist earned $120 for three hours of design work at $40 an hour.\n- Custom pigments that cannot be returned cost the studio a further $65.\n- Total deductions come to $185, leaving a refund of $415 from the deposit paid by the client."
+    ]
+  }
+]
