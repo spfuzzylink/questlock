@@ -116,7 +116,12 @@ func TestStoppedWorkerCannotContinue(t *testing.T) {
 	copy(tr.Attempts[n+1:], plan.Attempts[n+1:])
 	tr.Attempts[n].Joint = Event{Status: "error"}
 	full, _ := observed(s)
-	tr.Attempts[n+4] = full.Attempts[n+4]
+	// The peer's first target is pending. Its next request can be in flight.
+	peer := n + 5
+	if full.Attempts[peer].Exact.Status != "complete" || full.Attempts[peer].Worker == tr.Attempts[n].Worker {
+		t.Fatal("fixture must exercise an actual concurrent completion")
+	}
+	tr.Attempts[peer] = full.Attempts[peer]
 	if _, err = tr.Validate(s, g); err != nil {
 		t.Fatalf("in-flight peer: %v", err)
 	}
