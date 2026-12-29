@@ -1,0 +1,56 @@
+version: 2
+updates:
+  # Check generated notices and their packaged copies on Go dependency changes.
+  - package-ecosystem: gomod
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      go-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # Retain full commit pins when reviewing workflow updates.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: tuesday
+    open-pull-requests-limit: 1
+    groups:
+      actions-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # Check both Containerfiles against the Go version in CI and the notices.
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: wednesday
+    open-pull-requests-limit: 1
+
+  # Review the Langfuse web and worker images together, including both digests.
+  - package-ecosystem: docker-compose
+    directory: "/scripts/langfuse"
+    schedule:
+      interval: weekly
+      day: thursday
+    open-pull-requests-limit: 2
+    groups:
+      langfuse-services:
+        patterns: ["*langfuse/langfuse*"]
+
+  # The optional Python adapter has a separate set of pinned requirements.
+  - package-ecosystem: pip
+    directory: "/optional/system-one"
+    schedule:
+      interval: weekly
+      day: friday
+    open-pull-requests-limit: 2
+    groups:
+      python-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
