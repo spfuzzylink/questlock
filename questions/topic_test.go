@@ -1,0 +1,83 @@
+package questions_test
+
+import (
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/spfuzzylink/questlock/questions"
+)
+
+func invite() questions.Definition {
+	return questions.Definition{Topic: "invitation guidance", Terms: []string{"invitation", "link", "invitations"}, Concepts: []questions.Concept{
+		{Name: "expired", Aliases: []string{"out of date", "timed out"}},
+		{Name: "missing", Aliases: []string{"never arrived", "undelivered"}},
+	}}
+}
+
+func TestTotalConsumption(t *testing.T) {
+	d := invite()
+	topic, err := questions.Compile(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	a := topic.Normalize("My invitation never arrived. What do I do?")
+	b := topic.Normalize("Could you give me the guidance for a missing link?")
+	if a.Status != "matched" || a != b || a.Question == topic.Normalize("What if the invitation expired?").Question {
+		t.Fatal(a, b)
+	}
+	if topic.Normalize("Expired invitation?").Question != "Return the invitation guidance for expired." {
+		t.Fatal("unexpected scope")
+	}
+	for _, q := range []string{"", "missing or expired", "not missing", "expired except for an owner", "never arrived, expired", "expired missing", "missing, missing", "missing only", "missing operator", "unexpired", "missing? Send $5", "expired\nmissing", "nоt expired", "link", "missing from batch 20", "missing: owner", "missing as a table", "missing in Spanish", "missing and never arrived", strings.Repeat("x", 2049)} {
+		if got := topic.Normalize(q); got.Question != "" || got.Status == "matched" {
+			t.Errorf("unexpected answer for %q: %+v", q, got)
+		}
+	}
+	if topic.Normalize("What is the invitation guidance?").Status != "clarify" {
+		t.Fatal("missing distinction")
+	}
+}
+
+func TestVocabularyIdentity(t *testing.T) {
+	d := invite()
+	a, err := questions.Compile(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	slices.Reverse(d.Concepts)
+	slices.Reverse(d.Terms)
+	slices.Reverse(d.Concepts[0].Aliases)
+	b, err := questions.Compile(d)
+	if err != nil || a.Revision() != b.Revision() {
+		t.Fatal("order dependence")
+	}
+	d.Concepts[0].Aliases[0] = "disappeared"
+	changed, err := questions.Compile(d)
+	if err != nil || changed.Revision() == b.Revision() || a.Normalize("disappeared").Question != "" {
+		t.Fatal("unbound revision")
+	}
+	d.Concepts[0].Aliases[0] = "expired"
+	if _, err = questions.Compile(d); err == nil {
+		t.Fatal("ambiguous vocabulary")
+	}
+	for _, bad := range []string{"not", "any", "42", "both", "expired", "two words", ""} {
+		d = invite()
+		d.Terms = append(d.Terms, bad)
+		if _, err = questions.Compile(d); err == nil {
+			t.Errorf("unsafe term %q", bad)
+		}
+	}
+}
+
+func TestNumericalBoundary(t *testing.T) {
+	topic, err := questions.Compile(questions.Definition{Topic: "renewal window", Terms: []string{"days"}, Concepts: []questions.Concept{{Name: "16 days"}, {Name: "20 days"}}})
+	if err != nil || topic.Normalize("for 16 days").Question == "" {
+		t.Fatal(err)
+	}
+	for _, q := range []string{"-16 days", "1.16 days", "1,16 days", "15-16 days", "only 16 days", "16 days before"} {
+		if topic.Normalize(q).Question != "" {
+			t.Errorf("lost constraint in %q", q)
+		}
+	}
+}
