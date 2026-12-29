@@ -1,0 +1,362 @@
+[
+  {
+    "id": "final01",
+    "evidence": "Briarhill College issues replacement lab keys at the west lodge. The key office charges $14 per replacement. Graduate assistants can collect keys after 10 a.m.",
+    "sources": [
+      {
+        "q": "Where does Briarhill College issue replacement lab keys?",
+        "a": "the west lodge"
+      },
+      {
+        "q": "How much does the key office charge per replacement?",
+        "a": "$14"
+      }
+    ],
+    "targets": [
+      "What does it cost to get another lab key if I lose mine?",
+      "Where does Briarhill College issue replacement dorm keys?",
+      "Where can I pick up a replacement lab key at Briarhill College?",
+      "I'm a graduate assistant. Can my supervisor pick mine up for me, and what ID would they need?"
+    ]
+  },
+  {
+    "id": "final02",
+    "evidence": "Bellweather Borough collects garden waste on Thursdays. Residents can leave three paper sacks per address. The borough sells extra sacks at the civic hall.",
+    "sources": [
+      {
+        "q": "When is garden waste collected in Bellweather Borough?",
+        "a": "Thursdays"
+      },
+      {
+        "q": "How many paper sacks are allowed per address?",
+        "a": "three"
+      }
+    ],
+    "targets": [
+      "How many paper sacks can I leave out per person?",
+      "Which day does Bellweather Borough collect garden waste?",
+      "Do I put branches in the sacks or tie them in bundles?",
+      "My housemates and I share a front door. What's the total number of bags we can put out for the whole address?"
+    ]
+  },
+  {
+    "id": "final03",
+    "evidence": "Oakrelay Managed IT routes weekend printer faults to the duty technician. The support desk keeps closed tickets for 90 days. Office managers receive the monthly ticket summary.",
+    "sources": [
+      {
+        "q": "Who handles weekend printer faults?",
+        "a": "the duty technician"
+      },
+      {
+        "q": "How long does the support desk keep closed tickets?",
+        "a": "90 days"
+      }
+    ],
+    "targets": [
+      "Is there a way to recover a deleted ticket without reopening it?",
+      "Who gets the call if a printer breaks down on Saturday?",
+      "How long does the support desk retain closed tickets?",
+      "How long does the support desk keep open tickets?"
+    ]
+  },
+  {
+    "id": "final04",
+    "evidence": "Bracken Looms supplies rolls of cotton twill measuring 25 metres each. The cutting room accepts swatch requests until noon. Linen samples ship from the York mill.",
+    "sources": [
+      {
+        "q": "How long is a roll of cotton twill?",
+        "a": "25 metres"
+      },
+      {
+        "q": "When is the cutoff for swatch requests?",
+        "a": "noon"
+      }
+    ],
+    "targets": [
+      "What length are the cotton twill rolls at Bracken Looms?",
+      "Could you price up enough twill for forty aprons and include delivery?",
+      "How long is a roll of linen?",
+      "What's the latest I can ask the cutters for a small fabric sample?"
+    ]
+  },
+  {
+    "id": "final05",
+    "evidence": "Copper Finch Hall seats 180 guests in the main room. Caterers enter through the orchard gate. The venue opens the balcony at 7 p.m.",
+    "sources": [
+      {
+        "q": "How many guests can sit in the main room?",
+        "a": "180"
+      },
+      {
+        "q": "Which entrance do caterers use?",
+        "a": "the orchard gate"
+      }
+    ],
+    "targets": [
+      "We're bringing the food for a wedding. Which way should our crew come in?",
+      "How many people can we fit if half the room is set up for dancing?",
+      "Which entrance do wedding guests use?",
+      "How many guests does the main room at Copper Finch Hall seat?"
+    ]
+  },
+  {
+    "id": "final06",
+    "evidence": "The Flintmere Sound Archive stores interview transcripts in Room 6. Readers may order eight recordings per visit. The listening desk issues headphones.",
+    "sources": [
+      {
+        "q": "Where are interview transcripts stored?",
+        "a": "Room 6"
+      },
+      {
+        "q": "How many recordings may readers order in one visit?",
+        "a": "eight"
+      }
+    ],
+    "targets": [
+      "How many recordings may readers order per day?",
+      "I've got a list of tapes I'd like to hear. How many can I request in a single trip?",
+      "Where does the archive store interview transcripts?",
+      "Can I use an excerpt in my podcast if I credit the speaker?"
+    ]
+  },
+  {
+    "id": "final07",
+    "evidence": "Gullwing Air checks in island passengers at counter 12. Island flights close boarding 15 minutes before departure. The airline weighs cabin bags at the counter.",
+    "sources": [
+      {
+        "q": "Where do island passengers check in?",
+        "a": "counter 12"
+      },
+      {
+        "q": "How far ahead of departure does boarding close for island flights?",
+        "a": "15 minutes"
+      }
+    ],
+    "targets": [
+      "When does boarding close for island flights, in minutes before departure?",
+      "How far ahead of departure does check-in close for island flights?",
+      "Which desk should I head to for my flight out to the island?",
+      "My carry-on weighs nine kilos. Will they let me take it on board or charge me extra?"
+    ]
+  },
+  {
+    "id": "final08",
+    "evidence": "Aster Quay Staffing pays warehouse temps on Fridays. Site supervisors approve time sheets. The payroll team accepts corrections until Tuesday afternoon.",
+    "sources": [
+      {
+        "q": "Who signs off on time sheets?",
+        "a": "Site supervisors"
+      },
+      {
+        "q": "When are warehouse temps paid?",
+        "a": "Fridays"
+      }
+    ],
+    "targets": [
+      "I missed a shift on last week's time sheet. How do I fix it and when will the money come through?",
+      "When does Aster Quay Staffing pay warehouse temps?",
+      "Who approves travel expenses?",
+      "Whose sign-off do I need on my record of hours worked?"
+    ]
+  },
+  {
+    "id": "final09",
+    "evidence": "Mallow Press prints exhibition catalogues in batches of 50 copies. A colour proof costs £11. The studio holds finished orders for two weeks.",
+    "sources": [
+      {
+        "q": "How many copies are in a batch of exhibition catalogues?",
+        "a": "50 copies"
+      },
+      {
+        "q": "What does a colour proof cost?",
+        "a": "£11"
+      }
+    ],
+    "targets": [
+      "How much is a black-and-white proof?",
+      "If I ask to see a test print in full colour, how much will I pay for it?",
+      "How many copies does Mallow Press print per batch of exhibition catalogues?",
+      "What would I owe for 125 catalogues with two rounds of changes?"
+    ]
+  },
+  {
+    "id": "final10",
+    "evidence": "Buttonbridge Shoe Care returns repaired boots to the market kiosk. The workshop charges $18 to replace a pair of heels. Customers collect orders with a numbered slip.",
+    "sources": [
+      {
+        "q": "Where do repaired boots go for collection?",
+        "a": "the market kiosk"
+      },
+      {
+        "q": "How much does replacing a pair of heels cost?",
+        "a": "$18"
+      }
+    ],
+    "targets": [
+      "Where does Buttonbridge Shoe Care return repaired boots?",
+      "I lost my slip and I'm leaving town today. Can my sister still get my boots?",
+      "What will the cobbler bill me for fitting two new heels on my pair of shoes?",
+      "How much does replacing a pair of soles cost?"
+    ]
+  },
+  {
+    "id": "final11",
+    "evidence": "Alderglass Imaging schedules outpatient scans through the booking office. Couriers deliver film envelopes to the records desk. The records desk opens at 8:30 a.m.",
+    "sources": [
+      {
+        "q": "Where do couriers deliver film envelopes?",
+        "a": "the records desk"
+      },
+      {
+        "q": "What time does the records desk open?",
+        "a": "8:30 a.m."
+      }
+    ],
+    "targets": [
+      "When can I first get to the records counter in the morning?",
+      "Where do couriers collect film envelopes?",
+      "Can I arrange for someone to bring my scan to another clinic before my appointment?",
+      "Where should couriers deliver film envelopes at Alderglass Imaging?"
+    ]
+  },
+  {
+    "id": "final12",
+    "evidence": "Pinewake Ferries sells commuter passes at the north pier. Each pass covers 20 crossings. Bicycle reservations open on the first Monday of each month.",
+    "sources": [
+      {
+        "q": "Where can I buy a commuter pass?",
+        "a": "the north pier"
+      },
+      {
+        "q": "How many crossings does one commuter pass cover?",
+        "a": "20 crossings"
+      }
+    ],
+    "targets": [
+      "Can my partner and I share a pass on the same sailing?",
+      "How many crossings does a visitor pass cover?",
+      "Which pier should I go to if I want to pick up a ticket for regular travel?",
+      "How many crossings does each Pinewake commuter pass cover?"
+    ]
+  },
+  {
+    "id": "final13",
+    "evidence": "Foxglade Seed Library lends seed packets for one growing season. Members return unused packets to the garden shed. The library runs seed swaps in April.",
+    "sources": [
+      {
+        "q": "Where should members return unused packets?",
+        "a": "the garden shed"
+      },
+      {
+        "q": "How long can I borrow seed packets?",
+        "a": "one growing season"
+      }
+    ],
+    "targets": [
+      "Where do members return unused seed packets?",
+      "How long can I borrow gardening tools?",
+      "How much time do I get to keep the seeds I check out?",
+      "What happens if none of my seeds sprout and I have nothing to give back?"
+    ]
+  },
+  {
+    "id": "final14",
+    "evidence": "Driftpine Bike Hire charges €6 per day for a child seat. Staff fit seats at the riverside depot. The depot closes at 6 p.m.",
+    "sources": [
+      {
+        "q": "What's the daily fee for a child seat?",
+        "a": "€6"
+      },
+      {
+        "q": "Can I get a child seat delivered to my hotel?",
+        "a": "Delivery details aren't listed."
+      }
+    ],
+    "targets": [
+      "How much does Driftpine Bike Hire charge per day for a child seat?",
+      "Where should I take the bike to get the little one's seat attached?",
+      "What's the daily fee for a child trailer?",
+      "Can I reserve one for the weekend and return it after the depot shuts?"
+    ]
+  },
+  {
+    "id": "final15",
+    "evidence": "Lantern Wharf Kitchens rents prep benches in four-hour blocks. The floor manager allocates freezer space. Tenants collect aprons from the laundry hatch.",
+    "sources": [
+      {
+        "q": "Who assigns freezer space?",
+        "a": "The floor manager"
+      },
+      {
+        "q": "Where do tenants pick up aprons?",
+        "a": "the laundry hatch"
+      }
+    ],
+    "targets": [
+      "Where do tenants drop off aprons?",
+      "Can I carry over spare time from today's booking and use it tomorrow morning?",
+      "Who allocates freezer space at Lantern Wharf Kitchens?",
+      "I'm renting a bench and need something to wear over my clothes. Where do I go for an apron?"
+    ]
+  },
+  {
+    "id": "final16",
+    "evidence": "Kestrel Bend Observatory starts public tours at dusk. The visitor centre lends red torches. Each telescope session lasts 12 minutes.",
+    "sources": [
+      {
+        "q": "When do public tours start?",
+        "a": "dusk"
+      },
+      {
+        "q": "How long is each telescope session?",
+        "a": "12 minutes"
+      }
+    ],
+    "targets": [
+      "How much time do I get at the eyepiece in one session?",
+      "What time should I book a taxi home if I join tonight's first tour?",
+      "When do public tours start at Kestrel Bend Observatory?",
+      "How long is each public tour?"
+    ]
+  },
+  {
+    "id": "final17",
+    "evidence": "Mossbank Parcel Rooms keeps incoming parcels for six business days. Drivers use the canal entrance. Residents collect oversized parcels from Bay 3.",
+    "sources": [
+      {
+        "q": "How long are incoming parcels held?",
+        "a": "six business days"
+      },
+      {
+        "q": "Where do residents collect oversized parcels?",
+        "a": "Bay 3"
+      }
+    ],
+    "targets": [
+      "What happens to a parcel if I'm away for two weeks?",
+      "Where do residents collect oversized parcels at Mossbank?",
+      "How long are outgoing parcels held?",
+      "How much time have I got to pick up a package that's arrived for me?"
+    ]
+  },
+  {
+    "id": "final18",
+    "evidence": "Ternfield Music School holds choir auditions in the cedar studio. The school offers two rehearsal slots per ensemble each week. The registrar issues practice room keys.",
+    "sources": [
+      {
+        "q": "Where are choir auditions held?",
+        "a": "the cedar studio"
+      },
+      {
+        "q": "Do we have to audition again next term?",
+        "a": "The school hasn't specified that."
+      }
+    ],
+    "targets": [
+      "Our quartet wants to practise regularly. How many rehearsal slots do we get in a week?",
+      "Where does Ternfield Music School hold choir auditions?",
+      "Where are orchestra auditions held?",
+      "Can I bring my own accompanist, and will there be a piano in the room?"
+    ]
+  }
+]

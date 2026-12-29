@@ -98,6 +98,14 @@ jobs:
           unpacked/questlock question quest
           unpacked/questlock semantic quest
           unpacked/questlock semantic reuse-quest
+          unpacked/questlock semantic audit --example | unpacked/questlock semantic audit --input - --json > audit.json
+          python3 - <<'PY'
+          import json
+          with open("audit.json") as stream:
+              audit = json.load(stream)
+          assert audit["status"] == "blocked" and audit["pooled"]["wrong"] == 1
+          assert audit["pooled"]["best_gross_savings_at_coverage"] == 95
+          PY
           unpacked/questlock edge quest
           unpacked/questlock resources quest
           unpacked/questlock team quest

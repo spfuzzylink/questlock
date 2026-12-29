@@ -114,3 +114,48 @@ final judgment in grades.json, with reasons for failures and disagreements.
 An unchanged hash for a different target still needs separate review.
 Only publish redacted evidence after review. An ungraded trace cannot
 establish quality or savings.
+
+## What if the checker used no model?
+
+Three subsequent offline probes each used a new agent writer and a separate
+synthetic population. Each implementation was fixed before inspecting its
+own test set. Later designs could learn from earlier failures. Two separate
+agent sessions labeled each set before scoring. The text keys contain the
+case ID, each reviewer's source and target labels, then the resolved pair
+using [the protocol alphabet](protocol.md). A third reviewer adjudicated
+the only disagreement, new04's first question. Wholesale orders were the
+only orders in evidence, so the resolved key allows the opening time.
+The tests reject normalized question repeats across the three sets and
+the original study. These new cases cover short English factual requests
+with two competing sources. They do not reproduce the full frozen design.
+
+| Probe | Cases × targets | Eligible | Proposed | Wrong | Missed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Same slot](span.go) on [novel](testdata/novel.json) | 12 × 4 | 23 | 0 | undefined | 23 |
+| [Target binding](binding.go) on [hold](testdata/hold.json) | 16 × 4 | 32 | 0 | undefined | 32 |
+| [Ordered terms](witness.go) on [final](testdata/final.json) | 18 × 4 | 34 | 4 | 0 | 30 |
+
+The first approach needed both questions to identify the same literal slot
+in one sentence. The second tried to reconstruct the sentence from the
+target alone. Both abstained throughout. For example, a leading location
+before a person's name defeated a complete subject match in hold01.
+The third let intervening words appear in a unique sentence. It proposed
+A on final06, B on final08, A on final10 and A on final18, for 5.6% coverage.
+None met 20%. These sets differ, so differences do not estimate treatment
+effects. No fresh arm, model cost, representative traffic or human acceptance
+was measured in this follow-up.
+
+A separate [role reversal](span_test.go) falsifies the third heuristic.
+Given “Mira approves the refund for Sam”, the recipient Sam is proposed
+as approver. This counterexample is outside the 72 targets. All three
+probes stay isolated from serving. Run the following from the repository
+root for every decision in target order and a local microbenchmark.
+
+```sh
+go test ./examples/reuse-qualification/shadow -v \
+  -run 'Test(Novel|HeldBinding|FinalWitness|WitnessKnown)' \
+  -bench 'Probe$' -benchtime=200000x
+```
+
+The [offline audit](../../../docs/reuse-audit.md) separately reproduces
+the coverage-constrained ceiling on the original measured joint path.

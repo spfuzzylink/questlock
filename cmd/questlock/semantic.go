@@ -22,6 +22,9 @@ import (
 func semanticCommand(args []string) error { return semanticCommandIO(args, os.Stdout, os.Stderr) }
 
 func semanticCommandIO(args []string, output, diagnostics io.Writer) error {
+	if len(args) > 0 && args[0] == "audit" {
+		return semanticAudit(args[1:], os.Stdin, output, diagnostics)
+	}
 	if len(args) > 0 && args[0] == "evaluate" {
 		return semanticEvaluateCommand(args[1:], output, diagnostics)
 	}
@@ -36,7 +39,7 @@ func semanticCommandIO(args []string, output, diagnostics io.Writer) error {
 		return err
 	}
 	if len(args) == 0 || (len(args) == 1 && (args[0] == "--help" || args[0] == "help")) {
-		_, err := io.WriteString(diagnostics, "Usage: questlock semantic init [--model all-minilm] [--ollama-url URL] [--timeout 5m]\n       questlock semantic quest [--live --embedding-model all-minilm --ollama-url URL]\n       questlock semantic reuse-quest\n       questlock semantic evaluate --live --suite PATH [--verifier-model MODEL]\nInit explicitly downloads a missing local embedding model and checks it. Shadow never serves an alternative answer; controlled reuse is explicit.\n")
+		_, err := io.WriteString(diagnostics, "Usage: questlock semantic audit (--demo | --example | --input PATH) [--json]\n       questlock semantic init [--model all-minilm] [--ollama-url URL] [--timeout 5m]\n       questlock semantic quest [--live --embedding-model all-minilm --ollama-url URL]\n       questlock semantic reuse-quest\n       questlock semantic evaluate --live --suite PATH [--verifier-model MODEL]\nInit explicitly downloads a missing local embedding model and checks it. Shadow never serves an alternative answer; controlled reuse is explicit.\n")
 		return err
 	}
 	if args[0] != "init" && args[0] != "quest" {

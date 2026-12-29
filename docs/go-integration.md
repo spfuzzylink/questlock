@@ -24,9 +24,11 @@ in process. It requires no broker, provider or model.
 From your application module, with Go 1.26 or newer:
 
 ```sh
-go get github.com/spfuzzylink/questlock@v0.19.0
+go get github.com/spfuzzylink/questlock@v0.20.0
 ```
 
+To assess a new reuse policy without serving it, pass a redacted workload
+to [semantic.AuditReuse](reuse-audit.md). It runs entirely offline.
 
 ```go
 broker, err := client.New(brokerURL, scopedToken)

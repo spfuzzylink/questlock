@@ -62,7 +62,7 @@ a successful exit and a matched decision. Both modes accept trusted local
 configuration files of up to 64 KiB.
 
 For Go applications compile once per published catalog. Install
-`github.com/spfuzzylink/questlock/examples/reuse-qualification/passage@v0.19.0`.
+`github.com/spfuzzylink/questlock/examples/reuse-qualification/passage@v0.20.0`.
 Use a reviewed `questions.Definition` and three authorized UTF-8 strings.
 
 ```go
@@ -108,8 +108,8 @@ with the complete input each time.
 
 ### Model-backed Go integration
 
-Install `github.com/spfuzzylink/questlock/questions@v0.19.0` and
-`github.com/spfuzzylink/questlock/examples/reuse-qualification/passage@v0.19.0`.
+Install `github.com/spfuzzylink/questlock/questions@v0.20.0` and
+`github.com/spfuzzylink/questlock/examples/reuse-qualification/passage@v0.20.0`.
 Configure [passage.Local](../reuse-qualification/passage/local.go) with a
 scoped broker, authorized local Ollama provider, model, daily budget and
 resource gate. For a topic with three approved bodies, use the following

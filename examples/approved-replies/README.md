@@ -58,7 +58,7 @@ users or logs may see arguments. No ticket, model or messaging system is contact
 ### Go
 
 ```sh
-go get github.com/spfuzzylink/questlock/replies@v0.19.0
+go get github.com/spfuzzylink/questlock/replies@v0.20.0
 ```
 
 ```go
