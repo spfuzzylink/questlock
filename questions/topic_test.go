@@ -81,3 +81,21 @@ func TestNumericalBoundary(t *testing.T) {
 		}
 	}
 }
+
+func TestRequestCannotAddressAnotherPerson(t *testing.T) {
+	d := questions.Definition{Topic: "dispatch procedure", Terms: []string{"dispatch", "send", "email", "address"}, Concepts: []questions.Concept{{Name: "supplier"}, {Name: "operator"}}}
+	topic, err := questions.Compile(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, q := range []string{"Send dispatch details to the supplier", "Please email the operator", "Share my dispatch information with the supplier", "Give the operator my address", "Tell the supplier", "Can you show my dispatch information to the operator?", "Read instructions to the supplier", "Please notify the operator", "Forward operator details"} {
+		if topic.Normalize(q).Question != "" {
+			t.Errorf("accepted a directed action: %q", q)
+		}
+	}
+	for _, q := range []string{"Give me the supplier procedure", "Tell us the operator instructions", "What is the operator procedure?"} {
+		if topic.Normalize(q).Question == "" {
+			t.Errorf("lost a lookup: %q", q)
+		}
+	}
+}

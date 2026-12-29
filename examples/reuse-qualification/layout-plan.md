@@ -43,3 +43,14 @@ the model nor the lookup sees an answer index or a list of test questions.
   and full 8,192/16 unresolved reservation. The cumulative maximum is
   496,312/30,086 tokens. Enforce the original 11:27 UTC cutoff on
   2026-12-29. Run only after independent preflight. No retries.
+
+### Preflight amendment before any layout inference
+
+The original offline gate at `26040b3` failed one of 60 challenge cases.
+A request to send settlement details to a third party was normalized as a
+lookup. No model or external action ran. Preserve that case as a regression.
+Policy v2 rejects outbound instructions before stripping neutral vocabulary.
+All original requests are now development evidence. Keep the frozen business
+records and draw a new independently labelled set of 60 primary requests
+plus 60 new challenge negatives for the single live trial. No subsequent
+policy tuning on that set. All safety, replay, cost and capacity gates stand.

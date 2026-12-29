@@ -45,7 +45,7 @@ type Topic struct {
 const requestWords = `a an the my our your this that these those it its me i we you us
 please kindly thanks thank hi hello hey could would can will may should must
 what which how who where is am are be was do does did have has need needs want
-get give show tell send share provide find pull see read return retrieve bring
+get give show tell share provide find pull see read return retrieve bring
 looking like know help remind
 for of in on at to as from with about regarding during by into here there
 im id whats wheres thats were wed
@@ -125,7 +125,7 @@ func Compile(d Definition) (*Topic, error) {
 	if err != nil || len(b) > 32768 {
 		return nil, invalid
 	}
-	t.revision = fmt.Sprintf("%x", sha256.Sum256([]byte("question-key-v1\x00"+requestWords+"\x00"+string(b))))
+	t.revision = fmt.Sprintf("%x", sha256.Sum256([]byte("question-key-v2\x00"+requestWords+"\x00"+string(b))))
 	return t, nil
 }
 
@@ -143,6 +143,51 @@ func (t *Topic) Revision() string {
 type Decision struct {
 	Status   string `json:"status"`
 	Question string `json:"question,omitempty"`
+}
+
+// A request addressed to a third party can change a lookup into an
+// action. Reject it before removing any neutral vocabulary. Verbs like
+// "send" are never treated as lookup syntax, even in a custom vocabulary.
+func outbound(words []string) bool {
+	for i, w := range words {
+		switch w {
+		case "send", "forward", "email", "mail", "notify", "post", "publish", "message", "text":
+			// Message and text can also be nouns inside a topic.
+			if w != "message" && w != "text" {
+				return true
+			}
+			if i == 0 || words[i-1] == "you" || words[i-1] == "please" {
+				return true
+			}
+		case "give", "tell", "bring", "remind":
+			if i+1 == len(words) || (words[i+1] != "me" && words[i+1] != "us") {
+				return true
+			}
+		case "return":
+			// In a noun phrase such as "the return policy", return is
+			// part of the subject. A leading verb can request a transfer.
+			if i > 0 && (words[i-1] == "the" || words[i-1] == "which" || words[i-1] == "my") {
+				continue
+			}
+		case "share", "show", "provide", "read":
+		default:
+			continue
+		}
+		for j := i + 1; j < len(words); j++ {
+			if words[j] != "to" && words[j] != "with" {
+				continue
+			}
+			if j+1 < len(words) && (words[j+1] == "me" || words[j+1] == "us") {
+				continue
+			}
+			// "the way to the office" describes a destination.
+			if words[j] == "to" && (words[j-1] == "directions" || words[j-1] == "way" || words[j-1] == "route") {
+				continue
+			}
+			return true
+		}
+	}
+	return false
 }
 
 // Normalize parses one English lookup in the already authorized topic.
@@ -177,7 +222,7 @@ func (t *Topic) Normalize(input string) Decision {
 		}
 		words = append(words, field)
 	}
-	if len(words) == 0 {
+	if len(words) == 0 || outbound(words) {
 		return reject
 	}
 	var value string
