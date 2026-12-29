@@ -62,6 +62,17 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
+	if len(args) == 2 && args[0] == "--body-report" {
+		cs, err := bodyCases()
+		if err != nil {
+			return err
+		}
+		e, err := readEvidence(args[1], cs)
+		if err != nil {
+			return err
+		}
+		return bodyReport(os.Stdout, cs, e)
+	}
 	if len(args) == 2 && args[0] == "--live-body" {
 		cs, err := bodyCases()
 		if err != nil {
@@ -83,7 +94,7 @@ func run(args []string) error {
 		if _, err := freshCases(); err != nil {
 			return err
 		}
-		fmt.Println("Offline validation passed. See plan.md (--live, --report) and selector-plan.md (--live-selector, --selector-report).")
+		fmt.Println("Offline validation passed. See plan.md (--live, --report), selector-plan.md (--live-selector, --selector-report) and body-plan.md (--live-body, --body-report).")
 		return nil
 	}
 	if len(args) == 2 && args[0] == "--live" {

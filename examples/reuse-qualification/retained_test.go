@@ -157,3 +157,98 @@ func TestRetainedSelectorScreen(t *testing.T) {
 		}
 	}
 }
+
+func TestRetainedBodyScreen(t *testing.T) {
+	cs, err := bodyCases()
+	if err != nil {
+		t.Fatal(err)
+	}
+	read := func(name, pin string) evidence {
+		t.Helper()
+		b := retainedFile(t, name)
+		if hash(string(b)) != pin {
+			t.Fatalf("changed evidence: %s", name)
+		}
+		e, err := decodeEvidence(bytes.NewReader(b), cs)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return e
+	}
+	first := read("body-first-stop.json", "abdf2f7b71e767dff4a0e3e2193c6594bb3c7c978201b49b253a3d1cf2f62953")
+	e := read("body-observations.json", "72211996c3bbaf58908a0daa80a0e9288634f431bf9f6be840e74579b6456d44")
+	n := len(cs) * len(bodyPhases)
+	if len(first.Wall) != 1 || len(e.Wall) != 2 || first.Wall["idle-1"] != e.Wall["idle-1"] ||
+		!reflect.DeepEqual(first.Rows[:n], e.Rows[:n]) ||
+		!first.Rows[80].Generated || first.Rows[80].Input != nil || first.Rows[80].Reason != "run_failed" ||
+		e.Rows[n+3].Reason != "resource_deferred" || e.Rows[n+3].Generated {
+		t.Fatal("stopped work or accounting changed")
+	}
+	for i, r := range first.Rows {
+		if i > 80 && r.Status != "unattempted" || i >= n+4 && e.Rows[i].Status != "unattempted" {
+			t.Fatal("work after stop")
+		}
+	}
+	var out bytes.Buffer
+	if err := bodyReport(&out, cs, e); err != nil || !bytes.Equal(out.Bytes(), retainedFile(t, "body-report.md")) {
+		t.Fatalf("body report did not reproduce: %v", err)
+	}
+	if hash(string(retainedFile(t, "body-remaining.patch"))) != "acaa4c381172ff96d6b984dd047051eef3d554931bd874d5af452d130fd1c313" {
+		t.Fatal("continuation driver changed")
+	}
+	verdicts := map[string]string{hash("YES"): "accept", hash("NO"): "reject"}
+	for _, r := range e.Rows {
+		for i, w := range r.Work {
+			if i >= len(r.Decisions) || verdicts[w.OutputSHA256] != r.Decisions[i] || w.OutputTokens == nil || *w.OutputTokens > 16 {
+				t.Fatalf("unconfirmed verdict %s/%s", r.Case, r.Phase)
+			}
+		}
+	}
+	for i, alter := range []func([]row){
+		func(rs []row) { rs[7].Job = rs[1].Job },
+		func(rs []row) { rs[6].Embedding = rs[1].Embedding },
+		func(rs []row) { rs[4].Output = hash(abstain) },
+		func(rs []row) { rs[0].Output = hash("arbitrary") },
+		func(rs []row) { rs[n+3].Generated = true },
+		func(rs []row) { rs[1].Work[0].InputTokens = nil },
+	} {
+		var mutated evidence
+		if err := json.Unmarshal(retainedFile(t, "body-observations.json"), &mutated); err != nil {
+			t.Fatal(err)
+		}
+		alter(mutated.Rows)
+		if validateEvidence(mutated, cs) == nil {
+			t.Errorf("accepted mutation %d", i)
+		}
+	}
+}
+
+func TestBodyHoldout(t *testing.T) {
+	body, err := bodyCases()
+	if err != nil {
+		t.Fatal(err)
+	}
+	used := map[string]bool{}
+	for _, load := range []func() ([]example, error){cases, freshCases} {
+		previous, err := load()
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, c := range previous {
+			for _, s := range []string{c.Source, c.Positive, c.Negative, c.Answer, c.NegativeAnswer} {
+				used[s] = true
+			}
+		}
+	}
+	for _, c := range body {
+		if !c.record.Supports(c.Answer) || !c.record.Supports(c.NegativeAnswer) || c.Answer == c.NegativeAnswer {
+			t.Fatal(c.id())
+		}
+		for _, s := range append([]string{c.Source, c.Positive, c.Negative, c.Ambiguous, c.Unanswerable}, c.Passages...) {
+			if s == "" || used[s] {
+				t.Errorf("reused or empty material in %s", c.id())
+			}
+			used[s] = true
+		}
+	}
+}

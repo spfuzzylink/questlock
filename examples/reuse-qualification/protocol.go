@@ -1,5 +1,5 @@
-// Command reuse-qualification reproduces two predeclared local experiments.
-// See plan.md and selector-plan.md for their distinct policies.
+// Command reuse-qualification reproduces three predeclared local experiments.
+// See plan.md, selector-plan.md and body-plan.md for their distinct policies.
 package main
 
 import (

@@ -1,2 +1,4 @@
 # Preserve the recorded model output exactly; its SHA-256 is verified in CI.
 docs/benchmarks/writing-reuse/answer.txt -text whitespace=-blank-at-eol
+# Keep unified diff context markers on the archived, hash-pinned driver patch.
+docs/benchmarks/reuse-qualification/body-remaining.patch -text whitespace=-blank-at-eol,-space-before-tab

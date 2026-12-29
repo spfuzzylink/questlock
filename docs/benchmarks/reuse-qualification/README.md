@@ -111,6 +111,6 @@ isolate hardware effects or predict results on another machine or cluster.
    unfinished fences remain separate and unchanged.
 
 Keep the policy experimental. [Issue 44](https://github.com/spfuzzylink/questlock/issues/44)
-tracks the unmet quality and cost goals. A future decision needs better
+closed with a no-go. The [issue 47 follow-up](body.md) also failed. A future decision needs better
 source fidelity, another independent population and enough evaluated
 negatives in each family. Do not tune and rescore this holdout as fresh.
