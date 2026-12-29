@@ -1,5 +1,5 @@
-// Command reuse-qualification reproduces three predeclared local experiments.
-// See plan.md, selector-plan.md and body-plan.md for their distinct policies.
+// Command reuse-qualification reproduces four predeclared local experiments.
+// See plan.md, selector-plan.md, body-plan.md and intent-plan.md for their distinct policies.
 package main
 
 import (
@@ -17,6 +17,7 @@ import (
 	"github.com/spfuzzylink/questlock/delegation"
 	"github.com/spfuzzylink/questlock/evaluation"
 	"github.com/spfuzzylink/questlock/inference"
+	"github.com/spfuzzylink/questlock/questions"
 	"github.com/spfuzzylink/questlock/semantic"
 )
 
@@ -38,6 +39,7 @@ var budget = inference.TokenBudget{InputTokens: 131072, OutputTokens: 8192, Tota
 var policy = delegation.ReuseAdmissionPolicy{MaxConcurrent: 1, MaxWaitMS: 30000}
 
 type example struct {
+	topic                           *questions.Topic
 	record                          *catalog
 	Passages                        []string
 	Ambiguous, Unanswerable         string
@@ -122,6 +124,7 @@ func (c example) request(phase string) delegation.Request {
 // One observation per planned request. No model text, tokens for authentication,
 // native prompts or raw errors are copied from the private broker.
 type row struct {
+	PrepareNS    int64                       `json:"prepare_ns,omitempty"`
 	Cell         string                      `json:"cell"`
 	Case         string                      `json:"case"`
 	Phase        string                      `json:"phase"`
@@ -245,7 +248,23 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 		}
 		return w.control(ctx, c, r)
 	}
-	req := c.request(r.Phase)
+	var req delegation.Request
+	if c.topic != nil {
+		started := time.Now()
+		prepared, decision, err := c.intentRequest(r.Phase)
+		r.PrepareNS = time.Since(started).Nanoseconds()
+		if err != nil {
+			return err
+		}
+		if decision.Status != "matched" {
+			r.Status, r.Route, r.Output, r.Reason = "complete", "decline", hash(abstain), "abstained"
+			r.Guards = []string{decision.Status}
+			return nil
+		}
+		req = prepared
+	} else {
+		req = c.request(r.Phase)
+	}
 	if c.record != nil {
 		// Each worker processes only one request at a time. Keep the application
 		// provider and verifier confined to this request.
@@ -318,7 +337,7 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 	}
 	if r.Phase == "exact" || r.Phase == "fresh_exact" {
 		obs := result.SemanticReuse
-		noSearch := obs == nil && r.Phase == "fresh_exact"
+		noSearch := obs == nil && (r.Phase == "fresh_exact" || c.topic != nil)
 		if obs != nil && r.Phase == "exact" {
 			// A cached refusal fails the output check before controlled.finish.
 			noSearch = obs.Searches == 0 && obs.ResourceAdmission == nil && (obs.Status == "skipped_exact" || obs.Status == "reused" || refused && obs.Status == "not_called")
@@ -328,6 +347,11 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 			return errors.New("exact path performed work")
 		}
 		r.Route = "exact"
+	} else if c.topic != nil && r.Route == "exact" {
+		if result.SemanticReuse != nil || a.Result.ThisRunUsage != (inference.Usage{}) || r.Generated || w.waitMS != 0 {
+			return errors.New("canonical hit performed new work")
+		}
+		r.Route = "key"
 	} else if r.Route == "exact" || r.Route == "" || (r.Generated && r.Input == nil) || (req.SemanticReuse != nil && (r.Embedding == nil || r.Generated && !refused && !r.Indexed)) {
 		return errors.New("unexpected path or unknown work")
 	}

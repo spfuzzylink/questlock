@@ -15,6 +15,7 @@ import (
 
 	"github.com/spfuzzylink/questlock/admission"
 	"github.com/spfuzzylink/questlock/client"
+	"github.com/spfuzzylink/questlock/delegation"
 	"github.com/spfuzzylink/questlock/inference"
 	"github.com/spfuzzylink/questlock/internal/httpapi"
 	"github.com/spfuzzylink/questlock/internal/store"
@@ -33,6 +34,9 @@ func planned(cs []example) evidence {
 	}
 	if len(cs) > 0 && cs[0].body() {
 		e.Workload = bodyHash
+	}
+	if len(cs) > 0 && cs[0].topic != nil {
+		e.Workload = intentHash
 	}
 	phases := phasesFor(cs)
 	for _, cell := range cells {
@@ -159,6 +163,11 @@ func watch(ctx context.Context, source admission.Source, cancel context.CancelCa
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
+			// A suspended host can pause the monotonic clock.
+			if deadline, ok := ctx.Deadline(); ok && !time.Now().UTC().Before(deadline) {
+				cancel(context.DeadlineExceeded)
+				return
+			}
 			s, err := source.Sample(ctx)
 			if err != nil || !s.Known || s.MemoryPressure == admission.Critical {
 				cancel(errors.New("capacity watchdog stopped the run"))
@@ -198,6 +207,14 @@ func runCell(ctx context.Context, cell string, cs []example, rows []row, j *jour
 		w, err := newWorker(b, p, endpoint, admission.SystemSource())
 		if err != nil {
 			return 0, err
+		}
+		if len(cs) > 0 && cs[0].topic != nil {
+			bounded := policy
+			bounded.MaxWaitMS = 180000
+			w.gate, err = delegation.NewResourceAdmission(bounded, admission.SystemSource())
+			if err != nil {
+				return 0, err
+			}
 		}
 		pool = append(pool, w.measure)
 	}

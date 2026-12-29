@@ -16,9 +16,11 @@ import (
 
 	"github.com/spfuzzylink/questlock/admission"
 	"github.com/spfuzzylink/questlock/client"
+	"github.com/spfuzzylink/questlock/examples/reuse-qualification/passage"
 	"github.com/spfuzzylink/questlock/inference"
 	"github.com/spfuzzylink/questlock/internal/httpapi"
 	"github.com/spfuzzylink/questlock/internal/store"
+	"github.com/spfuzzylink/questlock/questions"
 )
 
 func testLog(t *testing.T) *journal {
@@ -34,6 +36,7 @@ func testLog(t *testing.T) *journal {
 // Exercise the adapters, shared SQLite accounting and router using synthetic
 // loopback replies. No installed server, weights or network access required.
 func TestPairedWorkflows(t *testing.T) {
+	t.Run("intent", func(t *testing.T) { testPair(t, false, true) })
 	t.Run("body", func(t *testing.T) { testPair(t, true, true) })
 	t.Run("factorized", func(t *testing.T) { testPair(t, false, false) })
 	t.Run("selector", func(t *testing.T) { testPair(t, true, false) })
@@ -41,7 +44,22 @@ func TestPairedWorkflows(t *testing.T) {
 
 func testPair(t *testing.T, selector, body bool) {
 	cs, err := cases()
-	if body {
+	intent := body && !selector
+	if intent {
+		selector = true
+		d, err := questions.Compile(questions.Definition{Topic: "procedure", Concepts: []questions.Concept{{Name: "pickup", Aliases: []string{"collection"}}, {Name: "delivery"}, {Name: "exchange"}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		texts := []string{"Pickup at desk.", "Delivery to home.", "Exchange on site."}
+		record, err := passage.FromBodies(texts)
+		if err != nil {
+			t.Fatal(err)
+		}
+		c := example{Family: "support_faq", Length: "short", topic: d, record: record, Passages: texts, Source: "Give me pickup instructions", Positive: "What is the procedure for collection?", Negative: "Delivery instructions", Ambiguous: "What is the procedure?", Unanswerable: "Pickup for ten customers", Answer: texts[0], NegativeAnswer: texts[1], Unsupported: "Pickup at home."}
+		cs = []example{c, c}
+		cs[1].Length = "long"
+	} else if body {
 		cs, err = bodyCases()
 	} else if selector {
 		cs, err = freshCases()
@@ -78,6 +96,13 @@ func testPair(t *testing.T, selector, body bool) {
 			}
 			text := ""
 			switch {
+			case intent:
+				switch strings.TrimPrefix(b.Prompt, "\n\nTask:\n") {
+				case "Return the procedure for pickup.":
+					text = "A"
+				case "Return the procedure for delivery.":
+					text = "B"
+				}
 			case body && b.System == pairInstructions:
 				var pair [2]string
 				if json.Unmarshal([]byte(strings.TrimPrefix(b.Prompt, "\n\nTask:\n")), &pair) != nil {
@@ -230,6 +255,26 @@ func testPair(t *testing.T, selector, body bool) {
 	}
 	if err := validateEvidence(e, cs); err != nil {
 		t.Fatal(err)
+	}
+	if intent {
+		if calls.Load() != 8 || embeds.Load() != 0 {
+			t.Fatalf("unexpected model calls %d/%d", calls.Load(), embeds.Load())
+		}
+		for i, r := range rows {
+			if r.Status != "complete" || r.Phase != "unsupported" && !r.correct(cs[i/len(phases)]) {
+				t.Fatalf("intent outcome %+v", r)
+			}
+		}
+		for i, route := range []string{"fresh", "key", "exact", "fresh", "decline", "decline", "fresh", "exact", "fresh", "decline", "decline", "withheld"} {
+			if rows[i].Route != route {
+				t.Errorf("phase %d got %s", i, rows[i].Route)
+			}
+		}
+		rows[1].Job = rows[3].Job
+		if validateEvidence(e, cs) == nil {
+			t.Fatal("accepted unrelated replay")
+		}
+		return
 	}
 	rows[2].Embedding = rows[1].Embedding
 	if validateEvidence(e, cs) == nil {

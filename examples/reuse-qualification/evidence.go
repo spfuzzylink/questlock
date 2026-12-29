@@ -215,7 +215,7 @@ func validateEvidence(e evidence, cs []example) error {
 				r, w := e.Rows[n], want.Rows[n]
 				invalid := fmt.Errorf("invalid evidence at %s/%s/%s", cell, c.id(), phase)
 				if r.Cell != w.Cell || r.Case != w.Case || r.Phase != w.Phase || r.Worker != w.Worker ||
-					r.QueueMS < 0 || r.QueueMS > wall || r.QueueMS > 0 && k != 0 ||
+					r.PrepareNS < 0 || r.PrepareNS/1000000 > r.ElapsedMS+1 || c.topic == nil && r.PrepareNS != 0 || r.QueueMS < 0 || r.QueueMS > wall || r.QueueMS > 0 && k != 0 ||
 					r.ElapsedMS < 0 || r.ElapsedMS > wall || r.WaitMS < 0 || r.WaitMS > float64(r.ElapsedMS)+1 {
 					return invalid
 				}
@@ -235,8 +235,14 @@ func validateEvidence(e evidence, cs []example) error {
 					if !ok || dependent && !runs["source"].correct(c) || !seen.verifyPolicy(r, c.record != nil) {
 						return invalid
 					}
-					if r.Status == "complete" && !validComplete(r, runs, seen, c.record) {
-						return invalid
+					if r.Status == "complete" {
+						if c.topic != nil {
+							if !validIntent(c, r, runs, seen) {
+								return invalid
+							}
+						} else if !validComplete(r, runs, seen, c.record) {
+							return invalid
+						}
 					}
 					if r.Status == "error" && (r.Reason == "" || r.Reason == "resource_deferred" && (r.Generated || r.Embedding != nil || r.Output != "")) {
 						return invalid

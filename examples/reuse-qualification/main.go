@@ -62,6 +62,13 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
+	if len(args) == 2 && args[0] == "--live-intent" {
+		cs, err := intentCases()
+		if err != nil {
+			return err
+		}
+		return live(args[1], cs)
+	}
 	if len(args) == 2 && args[0] == "--body-report" {
 		cs, err := bodyCases()
 		if err != nil {
@@ -88,13 +95,16 @@ func run(args []string) error {
 		return live(args[1], fresh)
 	}
 	if len(args) == 0 {
+		if _, err := intentCases(); err != nil {
+			return err
+		}
 		if _, err := bodyCases(); err != nil {
 			return err
 		}
 		if _, err := freshCases(); err != nil {
 			return err
 		}
-		fmt.Println("Offline validation passed. See plan.md (--live, --report), selector-plan.md (--live-selector, --selector-report) and body-plan.md (--live-body, --body-report).")
+		fmt.Println("Offline validation passed. See plan.md (--live, --report), selector-plan.md (--live-selector, --selector-report) body-plan.md (--live-body, --body-report) and intent-plan.md (--live-intent, --intent-report).")
 		return nil
 	}
 	if len(args) == 2 && args[0] == "--live" {
