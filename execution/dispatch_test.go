@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/spfuzzylink/questlock/admission"
@@ -98,23 +99,54 @@ func TestDispatchWaitsForRecoveryAndBoundsAllDeferredWork(t *testing.T) {
 	}
 }
 
+// The two deadline tests must reach admission before the wait expires.
+// Keep HTTP and disk I/O outside the virtual clock. Other dispatch tests
+// exercise the real broker, including persistence and peer ownership.
+type deadlineBroker map[string]protocol.Artifact
+
+func (b deadlineBroker) Get(ctx context.Context, key string) (protocol.Artifact, error) {
+	if err := ctx.Err(); err != nil {
+		return protocol.Artifact{}, err
+	}
+	a, ok := b[key]
+	if !ok {
+		return protocol.Artifact{}, &client.Error{Code: "not_found"}
+	}
+	return a, nil
+}
+
+func (b deadlineBroker) Publish(ctx context.Context, r protocol.PublishRequest) (protocol.PublishResult, error) {
+	if err := ctx.Err(); err != nil {
+		return protocol.PublishResult{}, err
+	}
+	if b[r.Key].Version != r.ExpectedVersion {
+		return protocol.PublishResult{}, &client.Error{Code: "version_conflict"}
+	}
+	a := protocol.Artifact{Key: r.Key, Version: r.ExpectedVersion + 1, Content: r.Content}
+	b[r.Key] = a
+	return protocol.PublishResult{Artifact: a}, nil
+}
+
 func TestDispatchCapacityDeadlineCannotCancelAdmittedGeneration(t *testing.T) {
-	cfg, p := fixtureConfig(t)
-	p.generate = func(ctx context.Context, _ inference.Request) (inference.Response, error) {
-		timer := time.NewTimer(40 * time.Millisecond)
-		defer timer.Stop()
-		select {
-		case <-ctx.Done():
-			return inference.Response{}, ctx.Err()
-		case <-timer.C:
-			return fixtureResponse(), nil
+	synctest.Test(t, func(t *testing.T) {
+		p := &fixtureProvider{}
+		p.generate = func(ctx context.Context, _ inference.Request) (inference.Response, error) {
+			timer := time.NewTimer(40 * time.Millisecond)
+			defer timer.Stop()
+			select {
+			case <-ctx.Done():
+				return inference.Response{}, ctx.Err()
+			case <-timer.C:
+				return fixtureResponse(), nil
+			}
 		}
-	}
-	d := newDispatch(t, cfg.Runner.Broker, []Node{{"local", p, readyDispatch}}, DispatchOptions{MaxWait: 10 * time.Millisecond})
-	out, err := d.Run(t.Context(), fixtureSpec())
-	if err != nil || !out.Durable || p.calls.Load() != 1 {
-		t.Fatalf("capacity deadline cancelled generation: %+v %v", out, err)
-	}
+		d := newDispatch(t, deadlineBroker{}, []Node{{"local", p, readyDispatch}}, DispatchOptions{MaxWait: 10 * time.Millisecond})
+		start := time.Now()
+		out, err := d.Run(t.Context(), fixtureSpec())
+		if err != nil || !out.Durable || p.calls.Load() != 1 || time.Since(start) != 40*time.Millisecond {
+			t.Fatalf("capacity deadline cancelled generation: %+v %v", out, err)
+		}
+	})
 }
 
 func TestDispatchRechecksCancellationAfterReadyResourceProbe(t *testing.T) {
@@ -158,18 +190,22 @@ func TestDispatchDoesNotAdvanceAfterGenerationSentinelOrIncomplete(t *testing.T)
 }
 
 func TestDispatchRechecksCapacityDeadlineBeforeClaimAndReleasesLease(t *testing.T) {
-	cfg, p := fixtureConfig(t)
-	audit := &dispatchAudit{Broker: cfg.Runner.Broker}
-	var released atomic.Int64
-	gate := func(ctx context.Context, _ inference.Spec) (func(), error) {
-		<-ctx.Done()
-		return func() { released.Add(1) }, nil
-	}
-	d := newDispatch(t, audit, []Node{{"local", p, gate}}, DispatchOptions{MaxWait: 20 * time.Millisecond})
-	out, err := d.Run(t.Context(), fixtureSpec())
-	if !errors.Is(err, context.DeadlineExceeded) || !inference.PreClaimDeferred(out.Result, err) || released.Load() != 1 || audit.writes.Load() != 0 || p.calls.Load() != 0 {
-		t.Fatalf("late ready admission claimed work: %+v %v", out, err)
-	}
+	synctest.Test(t, func(t *testing.T) {
+		p := &fixtureProvider{}
+		audit := &dispatchAudit{Broker: deadlineBroker{}}
+		var released atomic.Int64
+		gate := func(ctx context.Context, _ inference.Spec) (func(), error) {
+			<-ctx.Done()
+			return func() { released.Add(1) }, nil
+		}
+		d := newDispatch(t, audit, []Node{{"local", p, gate}}, DispatchOptions{MaxWait: 20 * time.Millisecond})
+		start := time.Now()
+		out, err := d.Run(t.Context(), fixtureSpec())
+		if !errors.Is(err, context.DeadlineExceeded) || !inference.PreClaimDeferred(out.Result, err) ||
+			time.Since(start) != 20*time.Millisecond || released.Load() != 1 || audit.writes.Load() != 0 || p.calls.Load() != 0 {
+			t.Fatalf("late ready admission claimed work: %+v %v", out, err)
+		}
+	})
 }
 
 type dispatchCountErrorProvider struct{ *fixtureProvider }
