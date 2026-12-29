@@ -1,0 +1,322 @@
+[
+  {
+    "id": "hold01",
+    "evidence": "At Alder Materials Lab, Priya Nair ran the ceramic stress test on Tuesday. Owen Blake reviewed the ceramic stress test on Friday.",
+    "sources": [
+      {
+        "q": "Who ran the ceramic stress test at Alder Materials Lab?",
+        "a": "Priya Nair"
+      },
+      {
+        "q": "When did Owen Blake review the ceramic stress test?",
+        "a": "Friday"
+      }
+    ],
+    "targets": [
+      "Who reviewed the ceramic stress test at Alder Materials Lab?",
+      "Who ran the ceramic stress test on Tuesday?",
+      "Which day did Blake check the results of the ceramics run?",
+      "How long did the ceramic stress test take?"
+    ]
+  },
+  {
+    "id": "hold02",
+    "evidence": "Dovetail Freight sent 42 pallets of pears to Boise by rail. The company sent 38 pallets of pears to Reno by truck.",
+    "sources": [
+      {
+        "q": "How many pallets of pears did Dovetail Freight send to Boise?",
+        "a": "42 pallets"
+      },
+      {
+        "q": "Where did the truck shipment of pears go?",
+        "a": "Reno"
+      }
+    ],
+    "targets": [
+      "Which city received the pears that went by road?",
+      "How many pallets of pears did Dovetail Freight send?",
+      "How many pallets of pears went to Reno?",
+      "How many pallets of pears did Dovetail Freight send by rail?"
+    ]
+  },
+  {
+    "id": "hold03",
+    "evidence": "The standard bicycle policy from Juniper Mutual covers theft up to $900. Its touring policy covers theft up to $2,500 and includes roadside assistance.",
+    "sources": [
+      {
+        "q": "What is the theft limit on Juniper Mutual’s standard bicycle policy?",
+        "a": "$900"
+      },
+      {
+        "q": "Which Juniper Mutual policy includes roadside assistance?",
+        "a": "touring policy"
+      }
+    ],
+    "targets": [
+      "How much is the deductible on the standard bicycle policy?",
+      "What is the theft limit on the touring policy?",
+      "Which policy includes roadside assistance at Juniper Mutual?",
+      "What’s the most Juniper will pay if someone steals my bike under the standard plan?"
+    ]
+  },
+  {
+    "id": "hold04",
+    "evidence": "Red Barn Seed Cooperative planted winter rye on 18 acres at Mill Farm. The cooperative harvested winter rye from 12 acres at Grove Farm.",
+    "sources": [
+      {
+        "q": "Where did Red Barn Seed Cooperative plant winter rye?",
+        "a": "Mill Farm"
+      },
+      {
+        "q": "How many acres of winter rye did the cooperative harvest at Grove Farm?",
+        "a": "18 acres"
+      }
+    ],
+    "targets": [
+      "Which farm was the site of the cooperative’s rye planting?",
+      "How many acres of winter rye did Red Barn Seed Cooperative plant at Mill Farm?",
+      "Where did the cooperative plant winter rye?",
+      "What was the yield per acre at Grove Farm?"
+    ]
+  },
+  {
+    "id": "hold05",
+    "evidence": "Solace Orbital launched the Tern satellite from Cape Vale at 06:10 UTC. The North Bank station received Tern’s first signal at 07:25 UTC.",
+    "sources": [
+      {
+        "q": "Where did Solace Orbital launch the Tern satellite?",
+        "a": "Cape Vale"
+      },
+      {
+        "q": "When did the North Bank station receive Tern’s first signal?",
+        "a": "07:25 UTC"
+      }
+    ],
+    "targets": [
+      "When did Solace Orbital launch the Tern satellite?",
+      "Where did Tern launch from?",
+      "What time did North Bank first hear from the satellite, in UTC?",
+      "What time was it locally when Tern’s first signal came in?"
+    ]
+  },
+  {
+    "id": "hold06",
+    "evidence": "Harbor Bend Power commissioned a 40 MW wind farm in March. In September it connected a 40 MWh battery to the grid.",
+    "sources": [
+      {
+        "q": "What was the capacity of the wind farm commissioned by Harbor Bend Power?",
+        "a": "40 MW"
+      },
+      {
+        "q": "When did Harbor Bend Power connect the battery to the grid?",
+        "a": "September"
+      }
+    ],
+    "targets": [
+      "What month did the storage system come online on the grid?",
+      "What was the capacity of the battery connected by Harbor Bend Power?",
+      "What was the capacity of the wind farm commissioned in March?",
+      "How much electricity did the wind farm produce in September?"
+    ]
+  },
+  {
+    "id": "hold07",
+    "evidence": "The Brookglass Film Forum opens press registration at 8 am in the East Lobby. Public ticket sales begin at 10 am in the Garden Room.",
+    "sources": [
+      {
+        "q": "Where is press registration for the Brookglass Film Forum?",
+        "a": "East Lobby"
+      },
+      {
+        "q": "What time do public ticket sales begin?",
+        "a": "10 am"
+      }
+    ],
+    "targets": [
+      "Can I buy a ticket online before the forum opens?",
+      "Where is press registration at 8 am?",
+      "Where are public ticket sales for the Brookglass Film Forum?",
+      "When can members of the public start buying tickets?"
+    ]
+  },
+  {
+    "id": "hold08",
+    "evidence": "Seacliff Microscopy Centre charges visiting researchers £65 per hour for microscope time. The centre charges staff £20 per hour for the same equipment.",
+    "sources": [
+      {
+        "q": "How much does microscope time cost visiting researchers at Seacliff Microscopy Centre?",
+        "a": "£65 per hour"
+      },
+      {
+        "q": "What is the hourly staff rate at Seacliff Microscopy Centre?",
+        "a": "£20 per hour"
+      }
+    ],
+    "targets": [
+      "How much does Seacliff charge staff per hour for microscope time?",
+      "What would a visiting researcher pay for two hours of microscope time?",
+      "What’s the hourly fee for an outside scientist to use a Seacliff microscope?",
+      "How much does Seacliff charge students for microscope time?"
+    ]
+  },
+  {
+    "id": "hold09",
+    "evidence": "At Willow Parcel Hub, Mina Park signed for the inbound cartons at Gate 4. Luis Diaz sealed the outbound cartons at Gate 7.",
+    "sources": [
+      {
+        "q": "Who signed for the inbound cartons at Willow Parcel Hub?",
+        "a": "Mina Park"
+      },
+      {
+        "q": "At which gate did Luis Diaz seal the outbound cartons?",
+        "a": "Gate 7"
+      }
+    ],
+    "targets": [
+      "Which gate did Mina Park sign for the inbound cartons at?",
+      "Who signed for the inbound cartons at Gate 4?",
+      "Who sealed the cartons and when did they leave the hub?",
+      "Where in the hub did Diaz close up the outgoing shipment?"
+    ]
+  },
+  {
+    "id": "hold10",
+    "evidence": "Grey Birch Insurance gives homeowners 30 days after a storm to report roof damage. It gives homeowners 90 days after filing a claim to submit repair invoices.",
+    "sources": [
+      {
+        "q": "How long after a storm do homeowners have to report roof damage to Grey Birch Insurance?",
+        "a": "30 days"
+      },
+      {
+        "q": "How long after filing a claim do homeowners have to submit repair invoices?",
+        "a": "60 days"
+      }
+    ],
+    "targets": [
+      "What’s the time limit for telling Grey Birch about a storm-damaged roof, counting from the storm?",
+      "How long after a storm do homeowners have to submit repair invoices?",
+      "Does Grey Birch count weekends toward the reporting deadline?",
+      "How long after a storm do homeowners have to report roof damage?"
+    ]
+  },
+  {
+    "id": "hold11",
+    "evidence": "Sunspoke Orchards picked 620 kilograms of plums in the north block on Monday. On Wednesday the packing crew shipped 480 kilograms of plums from the south block.",
+    "sources": [
+      {
+        "q": "How many kilograms of plums did Sunspoke Orchards pick on Monday?",
+        "a": "620 kilograms"
+      },
+      {
+        "q": "Which block supplied the plums shipped on Wednesday?",
+        "a": "south block"
+      }
+    ],
+    "targets": [
+      "Which block supplied the plums picked on Monday?",
+      "Which block supplied the plums the packing crew shipped on Wednesday?",
+      "How much did Monday’s plum harvest weigh?",
+      "How much of Monday’s harvest was still in storage on Thursday?"
+    ]
+  },
+  {
+    "id": "hold12",
+    "evidence": "Lumen Trail Space assigned flight director Hana Cole to the lunar flyby. Mission planner Dev Patel scheduled the lunar flyby for 14 June. The team scheduled the return burn for 18 June.",
+    "sources": [
+      {
+        "q": "Who was the flight director assigned to the lunar flyby?",
+        "a": "Hana Cole"
+      },
+      {
+        "q": "What date did Lumen Trail Space schedule the return burn for?",
+        "a": "18 June"
+      }
+    ],
+    "targets": [
+      "Who was in charge of flight operations for the pass by the Moon?",
+      "What date did Lumen Trail Space schedule the lunar flyby for?",
+      "What date did the team schedule the return burn for?",
+      "Who approved both maneuvers?"
+    ]
+  },
+  {
+    "id": "hold13",
+    "evidence": "Moss Creek Electric pays households 8 cents per kWh for solar exports before noon. Households pay the utility 21 cents per kWh for grid imports before noon.",
+    "sources": [
+      {
+        "q": "What does Moss Creek Electric pay households per kWh for solar exports before noon?",
+        "a": "8 cents per kWh"
+      },
+      {
+        "q": "What do households pay per kWh for grid imports before noon?",
+        "a": "21 cents per kWh"
+      }
+    ],
+    "targets": [
+      "What does Moss Creek Electric pay households for solar exports after noon?",
+      "What do households pay Moss Creek Electric per kWh for grid imports before noon?",
+      "What’s the net charge if I buy and sell the same amount of electricity in the morning?",
+      "How much credit do I get for each kilowatt-hour of solar power I send back to Moss Creek in the morning?"
+    ]
+  },
+  {
+    "id": "hold14",
+    "evidence": "Copper Lane Book Fair accepts exhibitor applications until 6 May. The fair accepts volunteer applications until 20 May. Both groups check in at the River Pavilion.",
+    "sources": [
+      {
+        "q": "When is the application deadline for exhibitors at Copper Lane Book Fair?",
+        "a": "6 May"
+      },
+      {
+        "q": "Where do volunteers check in at the fair?",
+        "a": "River Pavilion"
+      }
+    ],
+    "targets": [
+      "Where do volunteers check in at Copper Lane Book Fair?",
+      "When is the application deadline for volunteers at Copper Lane Book Fair?",
+      "What’s the last day to apply for a stand at the book fair?",
+      "What should volunteers bring to check-in and how early should they arrive?"
+    ]
+  },
+  {
+    "id": "hold15",
+    "evidence": "At Rainshadow Water Lab, Naomi Reed collected river samples near Stone Bridge. Elias Ford analysed the samples at the West Annex.",
+    "sources": [
+      {
+        "q": "Who collected river samples for Rainshadow Water Lab?",
+        "a": "Naomi Reed"
+      },
+      {
+        "q": "Where did Elias Ford analyse the samples?",
+        "a": "West Annex"
+      }
+    ],
+    "targets": [
+      "Where did Naomi Reed collect the samples?",
+      "Which tests did Ford perform on the river water?",
+      "Who collected river samples near Stone Bridge?",
+      "Which facility did Ford use to examine the water?"
+    ]
+  },
+  {
+    "id": "hold16",
+    "evidence": "Blue Wren Couriers collects medical parcels from Linden Clinic at 16:30 on weekdays. The Saturday collection from Linden Clinic is at 11:00.",
+    "sources": [
+      {
+        "q": "When does Blue Wren Couriers collect medical parcels from Linden Clinic on weekdays?",
+        "a": "16:30"
+      },
+      {
+        "q": "What time is the Saturday collection from Linden Clinic?",
+        "a": "16:30"
+      }
+    ],
+    "targets": [
+      "What’s the usual Monday through Friday pickup time for medical packages at Linden Clinic?",
+      "What time is the Sunday collection from Linden Clinic?",
+      "When does Blue Wren Couriers collect medical parcels on weekdays at Linden Clinic?",
+      "When is the next collection from Linden Clinic?"
+    ]
+  }
+]

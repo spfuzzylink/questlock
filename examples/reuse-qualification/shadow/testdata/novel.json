@@ -1,0 +1,170 @@
+[
+  {
+    "id": "new01",
+    "evidence": "Mara Bell sends the kiln inspection report to Yusuf Ali. Yusuf Ali sends the glaze inventory to Kim Fox.",
+    "sources": [
+      {"q": "Who gets the kiln inspection report?", "a": "Yusuf Ali"},
+      {"q": "Who receives the glaze inventory?", "a": "Kim Fox"}
+    ],
+    "targets": [
+      "Who sends the kiln inspection report?",
+      "Who does Mara Bell send the kiln inspection report to?",
+      "Who do the glaze stock figures go to?",
+      "When does Kim Fox receive the inventory?"
+    ]
+  },
+  {
+    "id": "new02",
+    "evidence": "The bike rental desk holds a deposit of 45 dollars for each tandem. The bike rental desk charges 18 dollars per hour for each tandem.",
+    "sources": [
+      {"q": "What is the deposit for a tandem?", "a": "45 dollars"},
+      {"q": "How much does a tandem cost per hour?", "a": "18 dollars"}
+    ],
+    "targets": [
+      "What would an hour on a two-seater cost us?",
+      "What deposit does the bike rental desk hold for each tandem?",
+      "What deposit does the bike rental desk hold for each cargo bike?",
+      "Which cards can I use to pay the deposit?"
+    ]
+  },
+  {
+    "id": "new03",
+    "evidence": "The theater stores the touring costumes in the attic above Studio B. The theater stores the touring backdrops in Locker 14.",
+    "sources": [
+      {"q": "Where are the touring costumes kept?", "a": "the attic above Studio B"},
+      {"q": "Where do we keep the touring backdrops?", "a": "Locker 14"}
+    ],
+    "targets": [
+      "Where does the theater store the touring backdrops?",
+      "Where can I pick up both the touring costumes and the backdrops?",
+      "Where does the theater store the rehearsal costumes?",
+      "Where should I look for the outfits we take on the road?"
+    ]
+  },
+  {
+    "id": "new04",
+    "evidence": "Harbor Bakery opens wholesale orders on Monday morning. Harbor Bakery closes wholesale orders at noon on Thursday. The first wholesale delivery leaves on Friday.",
+    "sources": [
+      {"q": "When can wholesale customers start ordering?", "a": "Monday morning"},
+      {"q": "When is the wholesale order cutoff?", "a": "noon on Thursday"}
+    ],
+    "targets": [
+      "When do orders open?",
+      "When does Harbor Bakery close wholesale orders?",
+      "When can I first put in a bulk order with the bakery?",
+      "When does Harbor Bakery close for the day on Thursday?"
+    ]
+  },
+  {
+    "id": "new05",
+    "evidence": "The courier team uses blue crates for outgoing lenses. The courier team uses amber crates for returned lenses.",
+    "sources": [
+      {"q": "Which crates are for outgoing lenses?", "a": "blue crates"},
+      {"q": "Which crates do we use for returned lenses?", "a": "amber crates"}
+    ],
+    "targets": [
+      "What should I pack the lenses in if a customer has sent them back?",
+      "Which crates does the courier team use for outgoing frames?",
+      "Which crates does the courier team use for outgoing lenses?",
+      "How many returned lenses fit in one crate?"
+    ]
+  },
+  {
+    "id": "new06",
+    "evidence": "Pine Hall gives the keynote speaker a parking pass. Pine Hall gives each panelist a lunch voucher.",
+    "sources": [
+      {"q": "What does the keynote speaker get from Pine Hall?", "a": "a parking pass"},
+      {"q": "What does Pine Hall give panelists?", "a": "a lunch voucher and a coffee token"}
+    ],
+    "targets": [
+      "What does Pine Hall give each panelist?",
+      "What does Pine Hall require each panelist to bring?",
+      "What do I get if I'm giving the main address at Pine Hall?",
+      "Who hands out the lunch vouchers?"
+    ]
+  },
+  {
+    "id": "new07",
+    "evidence": "Elena Ruiz drafts the annual seed catalog. Neil Park approves the annual seed catalog. Joy Lane approves the spring price list.",
+    "sources": [
+      {"q": "Who writes the first draft of the annual seed catalog?", "a": "Elena Ruiz"},
+      {"q": "Who approves the annual seed catalog?", "a": "Neil Park"}
+    ],
+    "targets": [
+      "Who approves the spring price list?",
+      "Whose sign-off do we need for this year's seed catalog?",
+      "Who drafts the annual seed catalog?",
+      "Who drafts and who approves the annual seed catalog?"
+    ]
+  },
+  {
+    "id": "new08",
+    "evidence": "The ferry company runs crew training at West Pier. The ferry company runs passenger safety demonstrations on the upper deck.",
+    "sources": [
+      {"q": "Where does crew training take place?", "a": "West Pier"},
+      {"q": "Where are the passenger safety demonstrations held?", "a": "the upper deck"}
+    ],
+    "targets": [
+      "Where does the ferry company run crew training?",
+      "Where should I go as a passenger to watch the safety demo?",
+      "Where does the ferry company run crew safety demonstrations?",
+      "Where do passengers board the ferry?"
+    ]
+  },
+  {
+    "id": "new09",
+    "evidence": "The print shop requires a signed proof for poster runs above 500 copies. The print shop requires a purchase order for booklet runs above 500 copies.",
+    "sources": [
+      {"q": "What is required for a poster run above 500 copies?", "a": "a signed proof"},
+      {"q": "What paperwork is needed for a booklet run above 500 copies?", "a": "a purchase order"}
+    ],
+    "targets": [
+      "What paperwork do I need for a large print job?",
+      "What does the print shop require for a poster run of exactly 500 copies?",
+      "What document should I send if I want six hundred booklets printed?",
+      "What does the print shop require for poster runs above 500 copies?"
+    ]
+  },
+  {
+    "id": "new10",
+    "evidence": "Willow Market collects stall fees on the first Tuesday of each month. Willow Market pays growers on the last Tuesday of each month.",
+    "sources": [
+      {"q": "When are stall fees collected?", "a": "the first Tuesday of each month"},
+      {"q": "When does the market pay its growers?", "a": "the last Tuesday of each month"}
+    ],
+    "targets": [
+      "When can the farmers expect their money from Willow Market?",
+      "When does Willow Market collect stall fees?",
+      "When does Willow Market refund stall fees?",
+      "What time on Tuesday are growers paid?"
+    ]
+  },
+  {
+    "id": "new11",
+    "evidence": "The museum assigns Gallery Four to the textile exhibit. The museum assigns Gallery Seven to the glass exhibit. Gallery Seven seats 30 visitors.",
+    "sources": [
+      {"q": "Which gallery is hosting the textile exhibit?", "a": "Gallery Four"},
+      {"q": "Which gallery is hosting the glass exhibit?", "a": "Gallery Six"}
+    ],
+    "targets": [
+      "Which gallery does the museum assign to the glass exhibit?",
+      "How many visitors can sit down in Gallery Four?",
+      "Where can I see the fabric collection?",
+      "Which gallery has room for 30 seated visitors?"
+    ]
+  },
+  {
+    "id": "new12",
+    "evidence": "The repair cooperative lends torque wrenches to members for three days. The repair cooperative lends soldering irons to members for one week.",
+    "sources": [
+      {"q": "How long is a member's torque wrench loan?", "a": "three days"},
+      {"q": "How long can a member borrow a soldering iron?", "a": "one week"}
+    ],
+    "targets": [
+      "How long can a guest borrow a soldering iron?",
+      "As a member, how much time do I have before I need to bring a torque wrench back?",
+      "Can a member renew a torque wrench loan?",
+      "For how long does the repair cooperative lend soldering irons to members?"
+    ]
+  }
+]

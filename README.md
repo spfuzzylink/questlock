@@ -20,7 +20,7 @@ with optional SGLang and Langfuse integration. A worker can use an approved answ
 start fresh work within an explicit budget.
 
 [Try an approved reply](#start-the-quest) · [Connect agents](docs/local-agent-teams.md) ·
-[Use Go](#use-it-from-your-go-app) · [Inspect the evidence](docs/benchmarks/reuse-qualification/bound.md)
+[Use Go](#use-it-from-your-go-app) · [Audit reuse costs](docs/reuse-audit.md)
 
 **Our goal is a lower cost per accepted task, including human rework.**
 
@@ -32,7 +32,7 @@ start fresh work within an explicit budget.
 
 **What should an agent reuse?** Suppose a workspace member reports a
 problem with an invitation. Try the offline demo with a
-[native download](https://github.com/spfuzzylink/questlock/releases/tag/v0.19.0).
+[native download](https://github.com/spfuzzylink/questlock/releases/tag/v0.20.0).
 
 ```sh
 ./questlock question quest
@@ -41,7 +41,7 @@ problem with an invitation. Try the offline demo with a
 Or use the published container.
 
 ```sh
-docker run --rm --network=none ghcr.io/spfuzzylink/questlock:v0.19.0 question quest
+docker run --rm --network=none ghcr.io/spfuzzylink/questlock:v0.20.0 question quest
 ```
 
 | What the member says | What the support agent gets |
@@ -58,6 +58,21 @@ identifies each subject, the [reviewed catalog](examples/approved-replies/questi
 can answer directly. When current role and ticket facts decide the answer,
 use [approved replies](examples/approved-replies/README.md) to select or
 verify a draft. The application controls authorization and sending.
+
+### Would checking an old answer save work?
+
+Run `questlock semantic audit --demo` offline. In the example, the cheaper
+workflow gives the wrong answer to a customer who needed clarification.
+The [v0.20 audit](docs/reuse-audit.md) counts those mistakes and tests whether
+even perfect selection could cover the cost of verification. You can supply
+redacted measurements without sending prompts or answers to a provider.
+
+On [56 synthetic questions](docs/benchmarks/reuse-qualification/shadow/README.md),
+one joint verifier proposed 17 reuses, six wrong. Perfect selection could have saved
+at most 160 weighted token units before indexing with no coverage minimum.
+At the study's illustrative 20% pooled coverage, even perfect selection
+would have cost at least 279 extra units. A cheaper check would need its own evaluation.
+Open-ended answers stay in shadow mode by default.
 
 ### How a team shares model work
 

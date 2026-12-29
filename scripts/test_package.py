@@ -181,7 +181,9 @@ class PackageTests(unittest.TestCase):
                 expected.update(f"{example}/shadow/{name}" for name in (
                     "README.md", "protocol.md", "testdata/train.json", "testdata/calibrate.json",
                     "testdata/select.json", "testdata/audit.json", "testdata/labels.txt",
-                    "testdata/review.txt", "testdata/resolved.txt"))
+                    "testdata/review.txt", "testdata/resolved.txt", "testdata/novel.json",
+                    "testdata/novel.txt", "testdata/hold.json", "testdata/hold.txt",
+                    "testdata/final.json", "testdata/final.txt"))
                 expected.update(f"{example}/{name}" for name in (
                     "README.md", "plan.md", "continuation.md", "selector-plan.md",
                     "workload.json", "fresh.json", "body-plan.md", "body.json",
@@ -200,7 +202,7 @@ class PackageTests(unittest.TestCase):
                     "report.md", "selector.md", "selector-observations.json", "selector-report.md"))
                 self.assertEqual({name for name in names if name.startswith(
                     (example + "/", evidence + "/"))}, expected)
-                expected.update(("questions/topic.go", "examples/approved-replies/questions.md",
+                expected.update(("docs/reuse-audit.md", "semantic/audit.go", "questions/topic.go", "examples/approved-replies/questions.md",
                                  "examples/approved-replies/invitation-topic.json",
                                  "examples/approved-replies/README.md", "examples/approved-replies/invitations.json",
                                  "examples/approved-replies/invitations-reviewed.json"))
