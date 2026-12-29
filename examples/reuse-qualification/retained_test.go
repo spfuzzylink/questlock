@@ -252,3 +252,61 @@ func TestBodyHoldout(t *testing.T) {
 		}
 	}
 }
+
+func TestInterruptedQuestionTrial(t *testing.T) {
+	cs, err := intentCases()
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw := retainedFile(t, "intent-interrupted.json")
+	var rs []row
+	if hash(string(raw)) != "a8b7b981c35ceecf76a8b0366d7acce77ae5d75afba3320d0e1a520bf0e71bcf" || json.Unmarshal(raw, &rs) != nil || len(rs) != 112 {
+		t.Fatal("interrupted evidence changed")
+	}
+	plan := planned(cs)
+	seen := receipts{}
+	var runs map[string]row
+	var input, output int64
+	var attempted, withheld, controls, rework int
+	for i, r := range rs {
+		want := plan.Rows[i]
+		if want.Cell != r.Cell || want.Case != r.Case || want.Phase != r.Phase || want.Worker != r.Worker {
+			t.Fatal("wrong recorded position")
+		}
+		c := cs[i/len(bodyPhases)]
+		if r.Phase == "source" {
+			runs = map[string]row{}
+		}
+		switch r.Status {
+		case "started":
+			if i != 111 || r.Phase != "negative" || r.Case != "onboarding-long" {
+				t.Fatal("lost the pending claim")
+			}
+		case "withheld":
+			if !dependentPhase(r.Phase) || runs["source"].correct(c) {
+				t.Fatal("incorrect withholding")
+			}
+			withheld++
+		case "complete":
+			attempted++
+			if !validIntent(c, r, runs, seen) {
+				t.Fatalf("invalid completed row %d", i)
+			}
+			if r.Phase == "unsupported" {
+				controls++
+			} else if !r.correct(c) {
+				rework++
+			}
+			if r.Generated {
+				input += *r.Input
+				output += *r.OutputTokens
+			}
+		default:
+			t.Fatal(r.Status)
+		}
+		runs[r.Phase] = r
+	}
+	if attempted != 101 || withheld != 10 || controls != 9 || rework != 6 || input != 8120 || output != 70 {
+		t.Fatal("interruption totals changed")
+	}
+}
