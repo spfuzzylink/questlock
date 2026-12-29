@@ -66,12 +66,8 @@ func intentCases() ([]example, error) {
 // and snapshot. Only its cache identity also includes the raw input hash.
 // No expected passage, question classification or phase reaches the model.
 func (c example) intentRequest(phase string) (delegation.Request, questions.Decision, error) {
-	_, input, fresh := c.bodyRequest(phase)
-	task := "topic-" + c.id()
-	if fresh {
-		task += "-raw-" + hash(input)
-	}
-	return c.record.TopicRequest(c.topic, task, input, model, budget)
+	_, req, d, err := c.prepareQuestion(phase)
+	return req, d, err
 }
 
 // Validate the observable paths separately. A local refusal has neither a
@@ -86,7 +82,7 @@ func validIntent(c example, r row, runs map[string]row, seen receipts) bool {
 	if len(r.Decisions) > 0 {
 		return false
 	}
-	_, d, err := c.intentRequest(r.Phase)
+	rec, req, d, err := c.prepareQuestion(r.Phase)
 	if err != nil {
 		return false
 	}
@@ -97,11 +93,12 @@ func validIntent(c example, r row, runs map[string]row, seen receipts) bool {
 		return false
 	}
 	if r.Phase == "exact" || r.Phase == "fresh_exact" {
-		return validComplete(r, runs, seen, c.record)
+		return validComplete(r, runs, seen, rec)
 	}
 	if r.Route == "key" {
 		prior := runs["source"]
-		return r.Phase == "positive" && c.topic.Normalize(c.Source) == d && r.WaitMS == 0 && r.Reason == "" && r.Job == prior.Job && r.Output == prior.Output && prior.Recorded && prior.Generated && !r.Generated && r.Input == nil && r.OutputTokens == nil
+		_, src, sourceDecision, err := c.prepareQuestion("source")
+		return err == nil && r.Phase == "positive" && sourceDecision == d && req.Spec.Revision == src.Spec.Revision && r.WaitMS == 0 && r.Reason == "" && r.Job == prior.Job && r.Output == prior.Output && prior.Recorded && prior.Generated && !r.Generated && r.Input == nil && r.OutputTokens == nil
 	}
 	if r.Route != "fresh" || !r.Generated || seen[r.Job] != "" || !validCounts(r.Input, r.OutputTokens) || *r.OutputTokens > 16 {
 		return false
@@ -113,7 +110,7 @@ func validIntent(c example, r row, runs map[string]row, seen receipts) bool {
 	case "invalid_choice":
 		return r.Output == hash(invalidChoice)
 	case "":
-		for _, p := range c.Passages {
+		for _, p := range []string{rec.Render("A"), rec.Render("B"), rec.Render("C")} {
 			if r.Output == hash(p) {
 				return true
 			}

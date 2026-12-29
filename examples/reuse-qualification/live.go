@@ -37,6 +37,9 @@ func planned(cs []example) evidence {
 	}
 	if len(cs) > 0 && cs[0].topic != nil {
 		e.Workload = intentHash
+		if cs[0].layoutTrial {
+			e.Workload = layoutHash
+		}
 	}
 	phases := phasesFor(cs)
 	for _, cell := range cells {
@@ -239,7 +242,14 @@ func live(dir string, cs []example) error {
 	e := planned(cs)
 	now := time.Now().UTC()
 	midnight := now.Truncate(24 * time.Hour).Add(24 * time.Hour)
-	ctx, stop := context.WithDeadline(context.Background(), minTime(now.Add(2*time.Hour), midnight.Add(-time.Minute)))
+	deadline := minTime(now.Add(2*time.Hour), midnight.Add(-time.Minute))
+	if len(cs) > 0 && cs[0].layoutTrial {
+		deadline = minTime(deadline, time.Date(2026, 12, 29, 11, 27, 0, 0, time.UTC))
+		if !now.Before(deadline) {
+			return errors.New("layout trial window closed")
+		}
+	}
+	ctx, stop := context.WithDeadline(context.Background(), deadline)
 	defer stop()
 	ctx, cancel := context.WithCancelCause(ctx)
 	defer cancel(nil)

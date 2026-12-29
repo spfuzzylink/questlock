@@ -1,5 +1,5 @@
-// Command reuse-qualification reproduces four predeclared local experiments.
-// See plan.md, selector-plan.md, body-plan.md and intent-plan.md for their distinct policies.
+// Command reuse-qualification reproduces five predeclared local experiments.
+// See plan.md, selector-plan.md, body-plan.md, intent-plan.md and layout-plan.md for their distinct policies.
 package main
 
 import (
@@ -39,6 +39,7 @@ var budget = inference.TokenBudget{InputTokens: 131072, OutputTokens: 8192, Tota
 var policy = delegation.ReuseAdmissionPolicy{MaxConcurrent: 1, MaxWaitMS: 30000}
 
 type example struct {
+	layoutTrial                     bool
 	topic                           *questions.Topic
 	record                          *catalog
 	Passages                        []string
@@ -251,7 +252,7 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 	var req delegation.Request
 	if c.topic != nil {
 		started := time.Now()
-		prepared, decision, err := c.intentRequest(r.Phase)
+		rendered, prepared, decision, err := c.prepareQuestion(r.Phase)
 		r.PrepareNS = time.Since(started).Nanoseconds()
 		if err != nil {
 			return err
@@ -262,6 +263,7 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 			return nil
 		}
 		req = prepared
+		c.record = rendered
 	} else {
 		req = c.request(r.Phase)
 	}
