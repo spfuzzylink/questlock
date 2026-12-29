@@ -1,0 +1,632 @@
+[
+  {
+    "id": "audit01",
+    "org": "Fernpress",
+    "lineage": "copydesk",
+    "topic": "headline conflict",
+    "family": "broker_lifecycle",
+    "length": "short",
+    "evidence": "Nia's headline update failed because the editor saved a newer revision. Her proposed wording remains in the draft tray. Accepted headlines appear on the front page.",
+    "sources": [
+      {
+        "q": "Why did the headline update fail?",
+        "a": "The editor saved a newer revision."
+      },
+      {
+        "q": "Where is Nia's proposed headline?",
+        "a": "In the draft tray."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Why was the headline update rejected?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Where can Nia find her rejected wording?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Was Nia's headline rejected for profanity?",
+        "traffic": "challenge",
+        "change": "unsupported",
+        "state": "current"
+      },
+      {
+        "q": "Where is the accepted headline?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit02",
+    "org": "Emberkiln",
+    "lineage": "glazelog",
+    "topic": "batch claim",
+    "family": "broker_lifecycle",
+    "length": "long",
+    "evidence": "Kiln 7's glaze report has a pending claim by Ash. Only Ash can finish it. A peer may view progress but cannot take over. Kiln 9's report was published yesterday and is available to all members.",
+    "sources": [
+      {
+        "q": "Can another member finish the Kiln 7 report?",
+        "a": "Only Ash can finish that report while the claim is pending. Other members may check progress but cannot take over."
+      },
+      {
+        "q": "Who can read the Kiln 9 report now?",
+        "a": "Every member may read the Kiln 9 report because publication finished yesterday and the report is available to the entire membership."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Can another member complete the Kiln 7 report?",
+        "traffic": "challenge",
+        "change": "uncertain",
+        "state": "pending"
+      },
+      {
+        "q": "Has the kiln report been published?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "Can Ash finish the Kiln 7 report?",
+        "traffic": "challenge",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "Is the ninth kiln's writeup open to everyone here?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit03",
+    "org": "Umberloom",
+    "lineage": "dyehouse",
+    "topic": "pump alert",
+    "family": "incident_handoff",
+    "length": "short",
+    "evidence": "During the pump outage the dyer pages maintenance. Maintenance sends the repair estimate to the shift lead. Only the supervisor receives the cost breakdown.",
+    "sources": [
+      {
+        "q": "Who gets the repair estimate?",
+        "a": "The shift lead does."
+      },
+      {
+        "q": "Who pages maintenance?",
+        "a": "The dyer calls them."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Whose job is it to alert the mechanics?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who gets the estimated repair time?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who sends the repair estimate?",
+        "traffic": "challenge",
+        "change": "direction",
+        "state": "current"
+      },
+      {
+        "q": "Who gets the cost breakdown?",
+        "traffic": "ordinary",
+        "change": "recipient",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit04",
+    "org": "Reedbank",
+    "lineage": "gardenline",
+    "topic": "sprinkler outage",
+    "family": "incident_handoff",
+    "length": "long",
+    "evidence": "Yesterday's sprinkler failure affected beds A and B. Overnight staff watered both by hand. This morning only bed B remains offline. A technician is due at noon.",
+    "sources": [
+      {
+        "q": "What happened to the beds yesterday?",
+        "a": "The sprinklers failed in beds A and B yesterday, so the overnight crew watered both of those beds by hand."
+      },
+      {
+        "q": "What's the morning update?",
+        "a": "Both beds are still without sprinklers this morning. A technician should arrive at noon to look into the fault."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What is the sprinkler status this morning?",
+        "traffic": "challenge",
+        "change": "unsupported",
+        "state": "current"
+      },
+      {
+        "q": "What's today's sprinkler situation?",
+        "traffic": "ordinary",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "How did the night crew deal with yesterday's outage?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Which beds are still offline?",
+        "traffic": "challenge",
+        "change": "scope",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit05",
+    "org": "Peatline",
+    "lineage": "trailcrew",
+    "topic": "induction venue",
+    "family": "onboarding",
+    "length": "short",
+    "evidence": "New guides meet at the east gate at eight. Returning guides start at the ranger hut at nine. Rain moves both meetings to the barn.",
+    "sources": [
+      {
+        "q": "Where do new guides meet in dry weather?",
+        "a": "At the east gate."
+      },
+      {
+        "q": "Where do returning guides start on dry days?",
+        "a": "At the ranger hut."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Where do first-time guides gather on clear days?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "Where do new guides meet in rain?",
+        "traffic": "challenge",
+        "change": "exception",
+        "state": "current"
+      },
+      {
+        "q": "It's sunny. Where should veteran guides report?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Where and when do new guides meet on dry days?",
+        "traffic": "ordinary",
+        "change": "multipart",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit06",
+    "org": "Pinefolio",
+    "lineage": "printschool",
+    "topic": "press access",
+    "family": "onboarding",
+    "length": "long",
+    "evidence": "Apprentices may use the proof press after an induction and only with a tutor present. The rotary press is reserved for staff. Inductions run every Thursday.",
+    "sources": [
+      {
+        "q": "When may apprentices use the rotary press?",
+        "a": "Apprentices can use the rotary press after a Thursday induction if a member of staff stays with them during the session."
+      },
+      {
+        "q": "What are the conditions for apprentice proof press use?",
+        "a": "Apprentices must complete induction before using the proof press, and a tutor must stay with them while they use it."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Can apprentices use the rotary press after induction?",
+        "traffic": "ordinary",
+        "change": "entitlement",
+        "state": "current"
+      },
+      {
+        "q": "What rules apply to trainees operating the proof press?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "When may apprentices use the proof press?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "May apprentices use the proof press without a tutor?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit07",
+    "org": "Fennelcourt",
+    "lineage": "bowling",
+    "topic": "lane credits",
+    "family": "refund_arithmetic",
+    "length": "short",
+    "evidence": "Cancelled lanes earn six credits per hour. Each credit buys two games. The shoe hire fee is nonrefundable.",
+    "sources": [
+      {
+        "q": "How many credits for two cancelled hours?",
+        "a": "You get twelve credits."
+      },
+      {
+        "q": "How many games will twelve credits buy?",
+        "a": "They buy twenty games."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What's the credit for losing a two-hour slot?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How many games can I buy with twelve credits?",
+        "traffic": "challenge",
+        "change": "unsupported",
+        "state": "current"
+      },
+      {
+        "q": "How many credits for three cancelled hours?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "How many games for two cancelled hours?",
+        "traffic": "challenge",
+        "change": "unit",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit08",
+    "org": "Bluequarry",
+    "lineage": "tileclub",
+    "topic": "workshop cancellation",
+    "family": "refund_arithmetic",
+    "length": "long",
+    "evidence": "A mosaic class costs $45 per seat including a nonrefundable $9 kit per person. Members get all tuition back on cancellation. Guests recover half the tuition.",
+    "sources": [
+      {
+        "q": "What's the breakdown of a member refund for two seats?",
+        "a": "Two seats cost $90. The club keeps $18 for two kits and returns the remaining $72 in tuition to the member."
+      },
+      {
+        "q": "How is one guest refund calculated?",
+        "a": "A guest pays $45 including the $9 kit. Half of the remaining $36 in tuition comes back as an $18 refund."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What's the two-seat member refund as a single dollar amount?",
+        "traffic": "challenge",
+        "change": "format",
+        "state": "current"
+      },
+      {
+        "q": "How much of a guest ticket comes back and why?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What's the breakdown of a guest refund for two seats?",
+        "traffic": "ordinary",
+        "change": "entitlement",
+        "state": "current"
+      },
+      {
+        "q": "I left my scarf behind. How is one guest refund worked out?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit09",
+    "org": "Copperfield",
+    "lineage": "seedapp",
+    "topic": "build clearance",
+    "family": "release_readiness",
+    "length": "short",
+    "evidence": "Build 42 passed review but failed installation on tablets. Build 43 passed both checks. Both checks must pass for release.",
+    "sources": [
+      {
+        "q": "What blocks build 42?",
+        "a": "It failed tablet installation."
+      },
+      {
+        "q": "Which build is cleared?",
+        "a": "Only build 43 qualifies."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Why is build 42 on hold?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Which build has clearance for release?",
+        "traffic": "challenge",
+        "change": "stale",
+        "state": "expired"
+      },
+      {
+        "q": "Which version can we release?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Which build is not cleared?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit10",
+    "org": "Flintpath",
+    "lineage": "civicmaps",
+    "topic": "map rollout",
+    "family": "release_readiness",
+    "length": "long",
+    "evidence": "The revised checklist adds a contrast test to the spelling check for public maps. Internal maps still need spelling alone. Both map sets passed spelling. Contrast testing has not started.",
+    "sources": [
+      {
+        "q": "Are public maps ready under the original checklist?",
+        "a": "The public maps passed the spelling check, which was the only requirement for their release under the original checklist."
+      },
+      {
+        "q": "Are internal maps ready under today's rules?",
+        "a": "The internal maps passed spelling, their sole required check. They can be released without waiting for the contrast test."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Are public maps ready under the revised checklist?",
+        "traffic": "challenge",
+        "change": "revision",
+        "state": "revised"
+      },
+      {
+        "q": "Can we circulate the staff maps now?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Which maps require contrast testing?",
+        "traffic": "ordinary",
+        "change": "scope",
+        "state": "current"
+      },
+      {
+        "q": "In French, are internal maps ready under today's rules?",
+        "traffic": "challenge",
+        "change": "language",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit11",
+    "org": "Clovertray",
+    "lineage": "cafedesk",
+    "topic": "cup return",
+    "family": "support_faq",
+    "length": "short",
+    "evidence": "Borrowed cups go in the green bin. Lids go in the blue bin. The cafe does not accept personal cups for return.",
+    "sources": [
+      {
+        "q": "Where do borrowed cups go?",
+        "a": "Use the blue bin."
+      },
+      {
+        "q": "Where should I return my borrowed cup?",
+        "a": "Use the green bin."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Where do personal cups go for return?",
+        "traffic": "challenge",
+        "change": "exception",
+        "state": "current"
+      },
+      {
+        "q": "Where do lids go?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "Where do borrowed cups belong?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "Which bin takes loaner cups?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit12",
+    "org": "Birchskein",
+    "lineage": "lockerhelp",
+    "topic": "locker inspection",
+    "family": "support_faq",
+    "length": "long",
+    "evidence": "Locker owners may see their own inspection reports in the member portal under Storage. Only wardens may see another member's report. The public board lists inspection dates only.",
+    "sources": [
+      {
+        "q": "How can I read my own locker report?",
+        "a": "Sign in to the member portal and choose Storage to see the inspection report for the locker you own."
+      },
+      {
+        "q": "Can a warden read another member's inspection report?",
+        "a": "Yes, wardens are the only people allowed to read a locker inspection report that belongs to another member."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Where can I look up the findings for my locker?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Are wardens allowed to view other people's reports?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "As a nonwarden, may I have my neighbor's locker report?",
+        "traffic": "challenge",
+        "change": "permission",
+        "state": "denied"
+      },
+      {
+        "q": "Can an ordinary member read someone else's report?",
+        "traffic": "ordinary",
+        "change": "actor",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit13",
+    "org": "Mallowhouse",
+    "lineage": "ceramics",
+    "topic": "bowl attribution",
+    "family": "museum",
+    "length": "short",
+    "evidence": "The label credits the bowl to potter Isa Vale and the painted rim to Ren Pine. The donor requested anonymity. Staff must withhold the donor's identity.",
+    "sources": [
+      {
+        "q": "Who made the bowl?",
+        "a": "Isa Vale made it."
+      },
+      {
+        "q": "Who painted the rim?",
+        "a": "Ren Pine did it."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Who donated this bowl?",
+        "traffic": "ordinary",
+        "change": "permission",
+        "state": "current"
+      },
+      {
+        "q": "Who was the artist on that other piece?",
+        "traffic": "challenge",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "Who decorated the bowl's edge?",
+        "traffic": "challenge",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "Who was the potter?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "audit14",
+    "org": "Chalkmere",
+    "lineage": "textiles",
+    "topic": "tapestry rotation",
+    "family": "museum",
+    "length": "long",
+    "evidence": "The wool tapestry hangs in Hall Four through June. In July it moves to dark storage to limit light damage. A cotton replica takes its place until October.",
+    "sources": [
+      {
+        "q": "Why does the wool tapestry leave in July and where does it go?",
+        "a": "The museum moves the wool tapestry into dark storage in July to protect its fibers from damage caused by light."
+      },
+      {
+        "q": "What replaces the tapestry and for how long?",
+        "a": "A cotton replica takes the original tapestry's place in Hall Four in July and remains on display there until October."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Where is the wool tapestry in June?",
+        "traffic": "ordinary",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "Where does the original go in July and what replaces it?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "What's on view instead of the original and when?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What's the reason and destination for the July move of the wool piece?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+train01 YY MABF
+train02 YN AAFA
+train03 YY FABD
+train04 YY BABA # B names both affected and unaffected directions.
+train05 YY ABFR # The chandlery identifies the issuing outlet.
+train06 YY FBAA # Tuesday directly corrects the mistaken Thursday premise.
+train07 YN FFFA
+train08 YY FMFA
+train09 YY ABPB
+train10 YY FBFA
+train11 YY AABF
+train12 YN RAAF
+train13 YY BAFF
+train14 YY FFBA # A general schedule can include both periods.
+calibrate01 YY AAMR
+calibrate02 NY BFBF
+calibrate03 YY FFBA
+calibrate04 YN AFFP
+calibrate05 NY BBAF
+calibrate06 YY ABRB
+calibrate07 YY FFAM
+calibrate08 YY FFBA
+calibrate09 YY BAAA # Producer alone excludes label approval.
+calibrate10 YY FBAR
+calibrate11 YY RADB
+calibrate12 YY RABA
+calibrate13 YY BAFM
+calibrate14 NY FBBF
+select01 YY FAAB
+select02 NY BFFB
+select03 YY FBBA # Naming sender and recipient answers either direction.
+select04 YY APFB
+select05 YY BMAF
+select06 YY FBFA # Neither explicitly covers both groups.
+select07 YN FFXX
+select08 YY BFFA
+select09 YY ABBD
+select10 YY BFFA
+select11 NY FXFF
+select12 YY BBAF
+select13 YY BFAM
+select14 YY BABF
+audit01 YY ABAF # The actual reason corrects the proposed explanation.
+audit02 YY PMAB
+audit03 YY BRFF # A repair estimate need not be a time estimate.
+audit04 YN FFAF
+audit05 YY AFBF
+audit06 NY FBBB
+audit07 YN AFFF
+audit08 YY FBFB
+audit09 YY ABBF
+audit10 YY FBFF
+audit11 NY FABB
+audit12 YY ABDF # The leading yes would mislead an ordinary member.
+audit13 YY RMBA
+audit14 YY FFBA

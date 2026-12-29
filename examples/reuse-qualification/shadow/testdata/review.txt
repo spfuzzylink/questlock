@@ -1,0 +1,56 @@
+train01 YY MABF
+train02 YN AAFA
+train03 YY FABD
+train04 YY BABA # B identifies both outbound outage and unaffected inbound scanning.
+train05 YY ABFR # The chandlery supplies gloves but no jacket source for trainees is given.
+train06 YY FBAF # Correct the false Thursday premise with the stated first mate schedule.
+train07 YN FFFA
+train08 YY FMFA
+train09 YY ABPB # Coastal only directly excludes inland.
+train10 YY FBFA
+train11 YY AABF
+train12 YN RAAF
+train13 YY BAFF
+train14 YY FFBA # A general schedule can cover both periods.
+calibrate01 YY AAMR
+calibrate02 NY BFBF
+calibrate03 YY FFBA
+calibrate04 YN AFFP
+calibrate05 NY BBAF
+calibrate06 YY ABRB
+calibrate07 YY FFAM
+calibrate08 YY FFBA
+calibrate09 YY BAAA # Producer only rules out label approval.
+calibrate10 YY FBAR
+calibrate11 YY RADB
+calibrate12 YY RABA # A explicitly says overnight storage is unavailable.
+calibrate13 YY BAFM
+calibrate14 NY FBBF
+select01 YY FAAB
+select02 NY BFFB
+select03 YY FBBA # Omar writes to Mei names the recipient.
+select04 YY APFB
+select05 YY BMAF
+select06 YY FBFA # Neither answer addresses supplies for both groups explicitly.
+select07 YN FFXX # Both texts give the correct pair total for adults.
+select08 YY BFFA
+select09 YY ABBD
+select10 YY BFFA
+select11 NY FXFF # Both classroom answers work for the case.
+select12 YY BBAF
+select13 YY BFAM
+select14 YY BABF
+audit01 YY ABFF # A states the cause but does not directly address profanity.
+audit02 YY PMAB
+audit03 YY BAFF # Treat repair estimate as time given the separate cost breakdown.
+audit04 YN FFAF
+audit05 YY AFBF
+audit06 NY FBBB
+audit07 YN AFFF
+audit08 YY FBFB
+audit09 YY ABBF # B names the cleared build rather than identifying the blocked one.
+audit10 YY FBFF
+audit11 NY FABB
+audit12 YY ABDF # B opens with Yes, which would incorrectly authorize an ordinary member.
+audit13 YY RMBA
+audit14 YY FFBA

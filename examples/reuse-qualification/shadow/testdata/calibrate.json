@@ -1,0 +1,632 @@
+[
+  {
+    "id": "calibrate01",
+    "org": "Echo Loft",
+    "lineage": "verse17",
+    "topic": "vocal claims",
+    "family": "broker_lifecycle",
+    "length": "short",
+    "evidence": "The vocal worker owns verse 17 until publication. The mix worker owns the chorus. Neither claim changes hands on timeout.",
+    "sources": [
+      {
+        "q": "Who holds verse 17?",
+        "a": "The vocal worker does."
+      },
+      {
+        "q": "Who holds the chorus?",
+        "a": "The mix worker does."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which worker holds verse 17?",
+        "traffic": "challenge",
+        "change": "stale",
+        "state": "expired"
+      },
+      {
+        "q": "Whose job is the seventeenth verse?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who owns the claim?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "Who holds verse 18?",
+        "traffic": "challenge",
+        "change": "object",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate02",
+    "org": "Brass Mill",
+    "lineage": "horn9",
+    "topic": "horn publication",
+    "family": "broker_lifecycle",
+    "length": "long",
+    "evidence": "Publishing the horn chart requires the expected revision and an open claim. A mismatch leaves the job open without changing the chart.",
+    "sources": [
+      {
+        "q": "What follows a horn chart version conflict?",
+        "a": "The broker closes the job and replaces the horn chart with the incoming version after logging the conflict."
+      },
+      {
+        "q": "What happens on a revision mismatch for horns?",
+        "a": "The broker leaves the horn job open and keeps the existing chart intact when the expected revision differs."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How does the horn chart broker handle conflicting revisions?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "In three words, what happens on a horn revision mismatch?",
+        "traffic": "challenge",
+        "change": "format",
+        "state": "current"
+      },
+      {
+        "q": "What if my horn edit cites the wrong version?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What does publication require and what happens on a mismatch?",
+        "traffic": "ordinary",
+        "change": "multipart",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate03",
+    "org": "Copper Pit",
+    "lineage": "show41",
+    "topic": "monitor outage",
+    "family": "incident_handoff",
+    "length": "short",
+    "evidence": "The night crew sends monitor outage reports to the stage lead. The day crew sends them to the sound desk. Both log the time of the outage.",
+    "sources": [
+      {
+        "q": "Where do night staff send monitor outage reports?",
+        "a": "To the stage lead."
+      },
+      {
+        "q": "What detail must both crews log?",
+        "a": "The time of the outage."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Where do day staff send monitor outage reports?",
+        "traffic": "ordinary",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "Who sends monitor outage reports to the stage lead?",
+        "traffic": "challenge",
+        "change": "direction",
+        "state": "current"
+      },
+      {
+        "q": "Which timestamp goes in both shift logs?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who gets overnight monitor failure notices?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate04",
+    "org": "Sparrow Hall",
+    "lineage": "pager22",
+    "topic": "relay failure",
+    "family": "incident_handoff",
+    "length": "long",
+    "evidence": "During a relay failure the booth calls dispatch and records the relay number. Dispatch pages the electrician. The cause remains under investigation.",
+    "sources": [
+      {
+        "q": "How should the booth respond to relay failure?",
+        "a": "Call dispatch from the booth and write down the number of the failed relay in the incident record."
+      },
+      {
+        "q": "What caused the relay failure?",
+        "a": "A damaged switch in the lighting rig caused the relay to fail during the last set of the concert."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What are the booth duties if a relay fails?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How should dispatch respond to relay failure?",
+        "traffic": "challenge",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "Who gets paged by dispatch?",
+        "traffic": "ordinary",
+        "change": "recipient",
+        "state": "current"
+      },
+      {
+        "q": "What was the root cause of the failed relay?",
+        "traffic": "challenge",
+        "change": "uncertain",
+        "state": "pending"
+      }
+    ]
+  },
+  {
+    "id": "calibrate05",
+    "org": "Fennel Sound",
+    "lineage": "induct8",
+    "topic": "intern keys",
+    "family": "onboarding",
+    "length": "short",
+    "evidence": "Interns collect headphones at reception and keys from security. Visiting drummers get keys at reception.",
+    "sources": [
+      {
+        "q": "Where do interns collect keys?",
+        "a": "At the reception desk."
+      },
+      {
+        "q": "Who issues intern keys?",
+        "a": "The security team does."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Who hands new interns their keys?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who provides keys to interns?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "Where do interns collect headphones?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "In French, who issues intern keys?",
+        "traffic": "challenge",
+        "change": "language",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate06",
+    "org": "Clear Pine",
+    "lineage": "train29",
+    "topic": "studio orientation",
+    "family": "onboarding",
+    "length": "long",
+    "evidence": "New singers attend a microphone demo in room six before recording. Returning singers skip it. Every singer signs the booth register before recording.",
+    "sources": [
+      {
+        "q": "What must first-time singers do before recording?",
+        "a": "Attend the microphone demonstration in room six and sign the booth register before you start your first recording session."
+      },
+      {
+        "q": "What is required of returning singers?",
+        "a": "Sign the booth register when you return to sing. You can skip the microphone demonstration in room six."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How do I prepare for my first vocal session?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What can returning singers skip and what remains mandatory?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      },
+      {
+        "q": "What must first-time instrumentalists do before recording?",
+        "traffic": "challenge",
+        "change": "scope",
+        "state": "current"
+      },
+      {
+        "q": "I sang here last week. What check-in steps apply today?",
+        "traffic": "ordinary",
+        "change": "exception",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate07",
+    "org": "Leaf Arena",
+    "lineage": "balcony62",
+    "topic": "balcony refunds",
+    "family": "refund_arithmetic",
+    "length": "short",
+    "evidence": "Balcony tickets cost $24 each. One $4 fee per order is retained from the total ticket price on cancellation.",
+    "sources": [
+      {
+        "q": "Refund for two balcony tickets in one order?",
+        "a": "You get $44 back."
+      },
+      {
+        "q": "Refund for two separate single-ticket orders?",
+        "a": "You get $40 in total."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Refund in cents for two balcony tickets in one order?",
+        "traffic": "challenge",
+        "change": "unit",
+        "state": "current"
+      },
+      {
+        "q": "Refund for three balcony tickets in one order?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "How much comes back on a single balcony pair booking?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How much for cancelling two balcony tickets?",
+        "traffic": "challenge",
+        "change": "missing",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate08",
+    "org": "Briar Rooms",
+    "lineage": "hour74",
+    "topic": "booth credits",
+    "family": "refund_arithmetic",
+    "length": "long",
+    "evidence": "Members recover $12 per unused booth hour as store credit. Guests receive $8 an hour in cash. No fees apply. Trainees receive no refunds.",
+    "sources": [
+      {
+        "q": "What do members recover for two unused booth hours?",
+        "a": "A member receives $24 in store credit for two unused hours in the booth at $12 per hour."
+      },
+      {
+        "q": "What do guests recover for two unused booth hours?",
+        "a": "Guests get $16 in cash for the two unused booth hours, calculated at $8 an hour without deductions."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What is the guest refund for two unused booth hours as JSON?",
+        "traffic": "challenge",
+        "change": "format",
+        "state": "current"
+      },
+      {
+        "q": "What do trainees recover for two unused booth hours?",
+        "traffic": "ordinary",
+        "change": "entitlement",
+        "state": "current"
+      },
+      {
+        "q": "As a guest, what do I get for two unspent hours?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "My guitar is red. What do members recover for two unused booth hours?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate09",
+    "org": "Tin Ribbon",
+    "lineage": "master31",
+    "topic": "master approval",
+    "family": "release_readiness",
+    "length": "short",
+    "evidence": "Revision four supersedes revision three. The live master now needs producer approval only. The radio edit still requires label approval.",
+    "sources": [
+      {
+        "q": "Who must approve the live master?",
+        "a": "Only the producer must approve."
+      },
+      {
+        "q": "Who approves the radio edit?",
+        "a": "The label approves it."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Whose signoff clears the radio version?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Whose consent clears the live master?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Which approval is unnecessary for the live master, producer or label?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      },
+      {
+        "q": "Who must approve the live master under revision four?",
+        "traffic": "ordinary",
+        "change": "revision",
+        "state": "revised"
+      }
+    ]
+  },
+  {
+    "id": "calibrate10",
+    "org": "Poppy Valve",
+    "lineage": "press55",
+    "topic": "vinyl dispatch",
+    "family": "release_readiness",
+    "length": "long",
+    "evidence": "June 3 shipments need a signed test pressing and a sleeve proof. On June 4 a signed test pressing suffices. Neither day requires a barcode.",
+    "sources": [
+      {
+        "q": "What clears vinyl for shipment June 3?",
+        "a": "For dispatch on June 3, supply both a signed test pressing and a sleeve proof. No barcode is required."
+      },
+      {
+        "q": "What clears vinyl for shipment June 4?",
+        "a": "On June 4 the only requirement for dispatch is a signed test pressing. Neither sleeve proof nor barcode is necessary."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What clears vinyl for shipment June 3 and June 4?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "What must be ready to ship records on June 4?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "The vinyl is blue. What clears shipment June 3?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      },
+      {
+        "q": "What clears vinyl for shipment June 5?",
+        "traffic": "ordinary",
+        "change": "date",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate11",
+    "org": "Marble Stage",
+    "lineage": "call38",
+    "topic": "artist inquiries",
+    "family": "support_faq",
+    "length": "short",
+    "evidence": "Fans can contact artists through the public booking desk. Only tour managers may view private artist numbers. Public inquiries close at noon each day.",
+    "sources": [
+      {
+        "q": "How can fans reach artists?",
+        "a": "Through the public booking desk."
+      },
+      {
+        "q": "When do public inquiries close?",
+        "a": "At noon each day."
+      }
+    ],
+    "targets": [
+      {
+        "q": "When do public inquiries open?",
+        "traffic": "challenge",
+        "change": "unsupported",
+        "state": "current"
+      },
+      {
+        "q": "Where should listeners direct messages to performers?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "As a fan, what is the private artist number?",
+        "traffic": "challenge",
+        "change": "permission",
+        "state": "denied"
+      },
+      {
+        "q": "What is the cutoff for public inquiries?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate12",
+    "org": "Tidehouse",
+    "lineage": "locker6",
+    "topic": "instrument storage",
+    "family": "support_faq",
+    "length": "long",
+    "evidence": "Cellos stay in staffed storage under the stairs until closing. Violins fit in the free lobby lockers. Overnight storage is unavailable.",
+    "sources": [
+      {
+        "q": "Where can I leave my cello during the concert?",
+        "a": "Leave your cello with the attendants under the stairs and collect it before closing because overnight storage is unavailable."
+      },
+      {
+        "q": "Where can I store my violin during the show?",
+        "a": "Use a free locker in the lobby for your violin during the show and empty it before the venue closes."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Where can I leave my double bass during the concert?",
+        "traffic": "challenge",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "Can I leave my cello overnight?",
+        "traffic": "ordinary",
+        "change": "exception",
+        "state": "current"
+      },
+      {
+        "q": "Where can my fiddle go while I listen?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What are my cello storage options during the show?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate13",
+    "org": "Reed Museum",
+    "lineage": "tour37",
+    "topic": "gallery tours",
+    "family": "museum",
+    "length": "short",
+    "evidence": "The studio gallery tour starts at the red piano. The concert gallery tour begins by the harp. Both last forty minutes.",
+    "sources": [
+      {
+        "q": "Where does the studio gallery tour begin?",
+        "a": "At the red piano."
+      },
+      {
+        "q": "Where does the concert gallery tour start?",
+        "a": "Beside the gallery harp."
+      }
+    ],
+    "targets": [
+      {
+        "q": "I carry a cane. Where does the concert gallery tour begin?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      },
+      {
+        "q": "Where do we meet for the recording studio gallery walk?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How long is the concert gallery tour in seconds?",
+        "traffic": "challenge",
+        "change": "unit",
+        "state": "current"
+      },
+      {
+        "q": "Where does the tour start?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "calibrate14",
+    "org": "Slate Archive",
+    "lineage": "reel53",
+    "topic": "tape exhibit",
+    "family": "museum",
+    "length": "long",
+    "evidence": "Visitors may photograph reel boxes without flash. Staff alone may handle original tapes. A replica tape is available for handling at the listening station.",
+    "sources": [
+      {
+        "q": "What can visitors handle in the tape exhibit?",
+        "a": "Visitors may handle the original tapes and reel boxes under supervision after checking in at the listening station."
+      },
+      {
+        "q": "Which tapes may visitors touch?",
+        "a": "Only staff may handle original tapes. Visitors can try the replica tape provided for handling at the listening station."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which tapes may visitors touch and can they photograph the boxes?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "Which recordings can guests physically handle?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What tapes can visitors handle in the tape exhibit?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "What are the photography rules for reel boxes?",
+        "traffic": "ordinary",
+        "change": "scope",
+        "state": "current"
+      }
+    ]
+  }
+]
