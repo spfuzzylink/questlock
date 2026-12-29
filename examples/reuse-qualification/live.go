@@ -184,6 +184,16 @@ func watch(ctx context.Context, source admission.Source, cancel context.CancelCa
 }
 
 func runCell(ctx context.Context, cell string, cs []example, rows []row, j *journal, dir string) (int64, error) {
+	return withWorkers(ctx, cell, dir, len(cs) > 0 && cs[0].topic != nil, func(ws []*worker) error {
+		var pool []measureFunc
+		for _, w := range ws {
+			pool = append(pool, w.measure)
+		}
+		return schedule(ctx, cell, cs, rows, pool, j)
+	})
+}
+
+func withWorkers(ctx context.Context, cell, dir string, extended bool, run func([]*worker) error) (int64, error) {
 	db, err := store.Open(filepath.Join(dir, cell+".db"))
 	if err != nil {
 		return 0, err
@@ -192,7 +202,7 @@ func runCell(ctx context.Context, cell string, cs []example, rows []row, j *jour
 	server := httptest.NewTLSServer(httpapi.New(db))
 	defer server.Close()
 	ca := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: server.Certificate().Raw})
-	var pool []measureFunc
+	var pool []*worker
 	for i := range workers(cell) {
 		token, err := db.CreateToken(ctx, fmt.Sprintf("worker-%d", i+1), cell)
 		if err != nil {
@@ -214,7 +224,7 @@ func runCell(ctx context.Context, cell string, cs []example, rows []row, j *jour
 		if err != nil {
 			return 0, err
 		}
-		if len(cs) > 0 && cs[0].topic != nil {
+		if extended {
 			bounded := policy
 			bounded.MaxWaitMS = 180000
 			w.gate, err = delegation.NewResourceAdmission(bounded, admission.SystemSource())
@@ -222,10 +232,10 @@ func runCell(ctx context.Context, cell string, cs []example, rows []row, j *jour
 				return 0, err
 			}
 		}
-		pool = append(pool, w.measure)
+		pool = append(pool, w)
 	}
 	start := time.Now()
-	err = schedule(ctx, cell, cs, rows, pool, j)
+	err = run(pool)
 	return time.Since(start).Milliseconds(), err
 }
 

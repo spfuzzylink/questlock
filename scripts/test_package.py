@@ -189,6 +189,8 @@ class PackageTests(unittest.TestCase):
                     "layout-plan.md", "layout-topics.json", "layout.json", "layout-fresh.json",
                     "lookup-topics.json", "lookup.json",
                     "bound-plan.md", "bound-topics.json", "bound.json"))
+                expected.update(f"{evidence}/shadow/{name}" for name in (
+                    "README.md", "grades.json", "report.md", "trace.json"))
                 expected.update(f"{evidence}/{name}" for name in (
                     "README.md", "continuation.patch", "first-stop.json", "observations.json",
                     "body.md", "body-first-stop.json", "body-observations.json",

@@ -58,6 +58,9 @@ func checkRuntime(ctx context.Context, address string) error {
 }
 
 func run(args []string) error {
+	if len(args) == 2 && args[0] == "--shadow-live" {
+		return liveStudy(args[1])
+	}
 	cs, err := cases()
 	if err != nil {
 		return err
