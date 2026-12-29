@@ -310,3 +310,75 @@ func TestInterruptedQuestionTrial(t *testing.T) {
 		t.Fatal("interruption totals changed")
 	}
 }
+
+func TestRetainedLayout(t *testing.T) {
+	cs, err := layoutCases()
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw := retainedFile(t, "layout-observations.json")
+	if hash(string(raw)) != "dce5dd01464cc0abadd2dd371b3cfb60ece54285d96d704c59d78bb237d37b6a" {
+		t.Fatal("layout evidence changed")
+	}
+	e, err := decodeEvidence(bytes.NewReader(raw), cs)
+	if err != nil || len(e.Rows) != 576 {
+		t.Fatalf("bad retained layout evidence: %v", err)
+	}
+	var out bytes.Buffer
+	if err := intentReport(&out, cs, e); err != nil || !bytes.Equal(out.Bytes(), retainedFile(t, "layout-report.md")) {
+		t.Fatalf("layout report is not reproducible: %v", err)
+	}
+	var input, output int64
+	for _, cell := range cells {
+		var keys, exact, declines, calls, controls int
+		var in, generated int64
+		for _, r := range e.Rows {
+			if r.Cell != cell {
+				continue
+			}
+			if r.Status != "complete" || r.Embedding != nil || len(r.Work) != 0 {
+				t.Fatal("unexpected work or missing result", cell, r.Case, r.Phase)
+			}
+			switch r.Route {
+			case "key":
+				keys++
+			case "exact":
+				exact++
+			case "decline":
+				declines++
+			case "withheld":
+				controls++
+			case "fresh":
+				calls++
+				in += *r.Input
+				generated += *r.OutputTokens
+			}
+		}
+		if keys != 12 || exact != 24 || declines != 48 || controls != 12 || calls != 48 || in > layoutBudget.InputTokens || generated > layoutBudget.OutputTokens {
+			t.Fatal(cell, keys, exact, declines, controls, calls, in, generated)
+		}
+		input += in
+		output += generated
+	}
+	if input != 45512 || output != 384 || input+8120+8192 > 524288 || output+70+16 > 32768 {
+		t.Fatal("unexpected cumulative usage", input, output)
+	}
+	for _, mutate := range []func([]row){
+		func(rs []row) { rs[1].Job = rs[3].Job },
+		func(rs []row) { rs[1].Output = rs[3].Output },
+		func(rs []row) { rs[1].Generated = true },
+		func(rs []row) { rs[2].Recorded = false },
+		func(rs []row) { rs[3].Job = rs[0].Job },
+		func(rs []row) { rs[4].Guards = nil },
+		func(rs []row) { rs[6].Input = nil },
+		func(rs []row) { rs[7].Job = rs[0].Job },
+		func(rs []row) { rs[11].Decisions = []string{"accept"} },
+	} {
+		copy := e
+		copy.Rows = append([]row(nil), e.Rows...)
+		mutate(copy.Rows)
+		if validateEvidence(copy, cs) == nil {
+			t.Fatal("accepted invalid replay, usage or decline")
+		}
+	}
+}
