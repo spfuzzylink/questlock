@@ -8,22 +8,72 @@
 
 </div>
 
-Your AI team shouldn't repeat work or get stuck on one busy machine.
+# Coordinate inference across agents
 
-**Questlock** helps agents share completed work and coordinate new inference
-across one machine or several. Reuse exact results and make checked text edits
-without a model. Fresh self-hosted work can wait for capacity or be picked up by
-an eligible worker before it starts, keeping the approved model and quality
-checks intact during dispatch.
+**Two agents can spend twice the tokens answering the same question. A
+single changed fact can also make yesterday’s answer wrong.**
 
-A Go library and CLI with one shared SQLite broker. Use local models or explicit
-hosted routes, with optional SGLang and Langfuse integration.
+Questlock is an open-source Go library and CLI that lets agents check what
+they can reuse before starting a model. They share results and claims through
+one SQLite broker. Teams can use local models or explicit hosted routes,
+with optional SGLang and Langfuse integration. A worker can use an approved answer, wait for a peer or
+start fresh work within an explicit budget.
 
-**The mission: lower cost per accepted task, including the work a person has to redo.**
+[Try an approved reply](#start-the-quest) · [Connect agents](docs/local-agent-teams.md) ·
+[Use Go](#use-it-from-your-go-app) · [Inspect the evidence](docs/benchmarks/reuse-qualification/bound.md)
+
+**Our goal is a lower cost per accepted task, including human rework.**
 
 [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) ·
 [Maintainers](MAINTAINERS.md) · [Governance](GOVERNANCE.md) ·
 [Code of Conduct](CODE_OF_CONDUCT.md) · [Adopters](ADOPTERS.md)
+
+## Start the quest
+
+**What should an agent reuse?** Suppose a workspace member reports a
+problem with an invitation. Try the offline demo with a
+[native download](https://github.com/spfuzzylink/questlock/releases/tag/v0.19.0).
+
+```sh
+./questlock question quest
+```
+
+Or use the published container.
+
+```sh
+docker run --rm --network=none ghcr.io/spfuzzylink/questlock:v0.19.0 question quest
+```
+
+| What the member says | What the support agent gets |
+| --- | --- |
+| “My invitation never arrived.” | Approved instructions for finding a missing invite. |
+| “Please show me the guidance for a missing invite.” | The same reply, with no model call. |
+| “My link expired.” | Replacement instructions. |
+| “What should I do about my invitation?” | A `clarify` decision, with no answer text. |
+
+In v0.18, a local model could choose between two approved headings.
+In v0.19, the application can review a topic once, then recognize a range
+of phrasings without listing every possible sentence. When the text uniquely
+identifies each subject, the [reviewed catalog](examples/approved-replies/questions.md)
+can answer directly. When current role and ticket facts decide the answer,
+use [approved replies](examples/approved-replies/README.md) to select or
+verify a draft. The application controls authorization and sending.
+
+### How a team shares model work
+
+1. **Check for an answer.** Use the current catalog where it applies.
+   For a model-backed task, check the exact snapshot in the shared scope.
+2. **Check who is working.** If another agent owns the claim, wait within
+   the agreed limit or stop. An uncertain call stays with its owner.
+3. **Run a new task once claimed.** Keep the approved model and checks.
+   When a worker is busy, [wait or dispatch](docs/capacity-routing.md)
+   to an eligible worker before generation starts.
+4. **Check the result.** Record usage and outcomes. Count corrections and
+   human rework when deciding whether reuse helped.
+
+The standalone catalog needs no broker. Sharing model results across
+agents requires the same authorized scope and compatible snapshot.
+[Walk through a support handoff](docs/use-cases.md#two-agents-one-support-queue).
 
 ## Get going
 

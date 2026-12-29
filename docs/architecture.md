@@ -1,5 +1,22 @@
 # Architecture
 
+## Choose how to answer before coordinating work
+
+The application chooses the authorized scope, evidence and quality policy.
+There are three ways to handle a repeated request.
+
+| Input available to the application | Decision | Work shared between agents |
+| --- | --- | --- |
+| Trusted current facts and a reply catalog | Select or check an exact reply with [replies](../examples/approved-replies/README.md). | The published catalog and its revision. No broker call. |
+| A reviewed question vocabulary and one complete passage per subject | [Bind the catalog](../examples/approved-replies/questions.md) and look up the passage locally. | The same authorized vocabulary and text. No model call. |
+| An approved model task | Prepare a versioned request, check the broker, then claim and run on a miss. | Exact results, claims, usage and outcomes within scope. |
+
+A reviewed question can also prepare the model request when the application
+chooses model-backed selection. Unknown or conflicting input stops that
+lookup. There is no implicit paid fallback. The application must decide how
+to handle a refusal. [Open-ended verification](factorized-reuse.md) remains
+experimental.
+
 ## Coordinate work before starting inference
 
 Workers share claims and completed results through one authoritative broker.

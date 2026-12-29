@@ -1,5 +1,38 @@
 # Use cases
 
+## Two agents, one support queue
+
+A triage agent and a reply reviewer have access to the same workspace's
+member guidance. Neither agent can issue invitations. The application has
+already established the reader's role and authorized the three replies.
+
+- A member asks for help with an invitation that never arrived. The
+  [reviewed lookup](../examples/approved-replies/questions.md) identifies
+  the missing-invitation instructions. The reviewer can verify the draft
+  against the same current catalog. Neither step calls a model.
+- The member clarifies that the link expired. The earlier draft now fails
+  the check. The support team can give replacement instructions instead.
+  If the status remains unclear, the agent asks for the missing detail.
+- For work that requires a model, agents can share the same approved task
+  through the [broker](architecture.md). The first agent claims the task.
+  The second can reuse a compatible recorded result or wait within a
+  bound. An expired result, a changed policy or a different scope can
+  require a fresh call. An unknown pending call stays reserved.
+
+These are separate operations wired by the application. A refusal does
+not authorize a model fallback or a message to a customer. Track actual
+follow-ups, corrections, model usage and queue time to evaluate impact.
+
+```sh
+questlock question quest
+questlock reply quest
+questlock model quest
+```
+
+The first two demos exercise local lookups. The third shows how workers
+coordinate model work. See the [evaluation](benchmarks/reuse-qualification/bound.md)
+for measured results and the limits of the test population.
+
 ## One busy laptop shouldn't hold up the whole team
 
 Your development machine is short on memory while another worker has room for
