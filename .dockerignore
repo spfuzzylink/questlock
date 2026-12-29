@@ -88,6 +88,13 @@ worker/**
 !revision/
 revision/**
 !revision/*.go
+!examples/
+examples/**
+!examples/reuse-qualification/
+examples/reuse-qualification/**
+!examples/reuse-qualification/passage/
+examples/reuse-qualification/passage/**
+!examples/reuse-qualification/passage/*.go
 !questions/
 questions/**
 !questions/*.go

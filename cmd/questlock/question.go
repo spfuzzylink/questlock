@@ -6,17 +6,21 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/spfuzzylink/questlock/examples/reuse-qualification/passage"
 	"github.com/spfuzzylink/questlock/protocol"
 	"github.com/spfuzzylink/questlock/questions"
 )
 
 const questionHelp = `Usage: questlock question --topic PATH --input PATH
+       questlock question --reviewed PATH --input PATH
        questlock question quest
 
 Check a single read-only lookup against a trusted topic. The topic is a
 reviewed JSON vocabulary, the input is a short English question in a file.
-Only a matched decision contains a canonical question. No answer is served,
-model contacted or cache changed. A revision alone never authorizes access.`
+Use --topic to prepare a canonical question or --reviewed for a publisher-
+reviewed catalog of three complete, authorized passages. Only a matched
+catalog lookup supplies text. No model, network, cache or automatic sending.
+Authorize access to the entire current catalog before looking up a question.`
 
 func questionCommandIO(args []string, out, diagnostics io.Writer) error {
 	if len(args) == 1 {
@@ -32,20 +36,17 @@ func questionCommandIO(args []string, out, diagnostics io.Writer) error {
 		return errors.New("invalid question arguments, use question --help")
 	}
 	paths := map[string]string{args[0]: args[1], args[2]: args[3]}
-	if paths["--topic"] == "" || paths["--input"] == "" {
+	config := paths["--topic"]
+	reviewed := paths["--reviewed"] != ""
+	if reviewed {
+		config = paths["--reviewed"]
+	}
+	if config == "" || paths["--input"] == "" {
 		return errors.New("provide one topic and one question file")
 	}
-	data, err := replyFile(paths["--topic"], 65536)
+	data, err := replyFile(config, 65536)
 	if err != nil {
 		return errors.New("cannot read bounded UTF-8 topic file")
-	}
-	var d questions.Definition
-	if protocol.DecodeDataJSON(data, &d) != nil {
-		return errors.New("invalid topic JSON")
-	}
-	t, err := questions.Compile(d)
-	if err != nil {
-		return err
 	}
 	input, err := replyFile(paths["--input"], 2050)
 	if err != nil {
@@ -58,6 +59,34 @@ func questionCommandIO(args []string, out, diagnostics io.Writer) error {
 		if n > 0 && input[n-1] == '\r' {
 			n--
 		}
+	}
+	if reviewed {
+		var catalog struct {
+			Definition questions.Definition `json:"definition"`
+			Passages   []string             `json:"passages"`
+			Layouts    bool                 `json:"layouts"`
+		}
+		if protocol.DecodeDataJSON(data, &catalog) != nil {
+			return errors.New("invalid reviewed catalog JSON")
+		}
+		index, err := passage.BindReviewed(catalog.Definition, catalog.Passages, catalog.Layouts)
+		if err != nil {
+			return err
+		}
+		text, decision := index.Lookup(string(input[:n]))
+		return json.NewEncoder(out).Encode(struct {
+			questions.Decision
+			Revision string `json:"revision"`
+			Text     string `json:"text,omitempty"`
+		}{decision, index.Revision(), text})
+	}
+	var d questions.Definition
+	if protocol.DecodeDataJSON(data, &d) != nil {
+		return errors.New("invalid topic JSON")
+	}
+	t, err := questions.Compile(d)
+	if err != nil {
+		return err
 	}
 	return json.NewEncoder(out).Encode(struct {
 		questions.Decision
@@ -90,6 +119,18 @@ func questionQuest(out io.Writer) error {
 			return err
 		}
 	}
-	_, err = fmt.Fprintln(out, "Two wordings share one question. A changed fact stays separate. No model calls or messages sent.")
+	index, err := passage.BindReviewed(questions.Definition{
+		Topic: "member invitation guidance", Terms: []string{"invitation", "invite", "link"},
+		Concepts: []questions.Concept{{Name: "missing", Aliases: []string{"never arrived"}}, {Name: "expired", Aliases: []string{"timed out"}}, {Name: "already used"}},
+	}, []string{"An expired invitation needs a new link. Ask the workspace owner for a replacement.", "For a missing invitation, check your spam folder. Confirm the delivery address with the workspace owner.", "An invitation already used has been redeemed. Sign in with the account that accepted it."}, false)
+	if err != nil {
+		return err
+	}
+	missing, _ := index.Lookup(inputs[0])
+	expired, _ := index.Lookup(inputs[2])
+	if missing == "" || expired == "" || !index.Verify(inputs[1], missing) || index.Verify(inputs[2], missing) || index.Verify(inputs[3], expired) {
+		return errors.New("reviewed lookup failed")
+	}
+	_, err = fmt.Fprintf(out, "\n%s\n%s\nTwo wordings share one answer. A changed fact stays separate. No model calls or messages sent.\n", missing, expired)
 	return err
 }

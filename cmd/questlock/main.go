@@ -44,6 +44,7 @@ Usage:
   questlock revise run --request PATH [--broker URL] [--timeout 2m]
   questlock revise quest
   questlock question --topic PATH --input PATH
+  questlock question --reviewed PATH --input PATH
   questlock question quest
   questlock reply --catalog PATH --scope NAME [--fact key=value ...] [--candidate PATH]
   questlock reply quest

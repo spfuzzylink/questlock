@@ -16,6 +16,7 @@ COPY delegation/ ./delegation/
 COPY worker/ ./worker/
 COPY outcomes/ ./outcomes/
 COPY revision/ ./revision/
+COPY examples/reuse-qualification/passage/ ./examples/reuse-qualification/passage/
 COPY questions/ ./questions/
 COPY replies/ ./replies/
 COPY edge/ ./edge/
