@@ -38,6 +38,7 @@ var budget = inference.TokenBudget{InputTokens: 131072, OutputTokens: 8192, Tota
 var policy = delegation.ReuseAdmissionPolicy{MaxConcurrent: 1, MaxWaitMS: 30000}
 
 type example struct {
+	record                          *catalog
 	Family, Length                  string
 	Instructions, Evidence          string
 	Source, Answer                  string
@@ -94,7 +95,7 @@ func (c example) request(phase string) delegation.Request {
 			GenerationTimeoutSeconds: &timeout,
 		},
 	}}
-	return delegation.Request{
+	req := delegation.Request{
 		TrackOutcome: true, SemanticReuse: config,
 		Spec: inference.Spec{
 			Task: task, Revision: "screen-v1", Input: input, Instructions: c.Instructions,
@@ -103,6 +104,10 @@ func (c example) request(phase string) delegation.Request {
 		Policy: delegation.Policy{Local: tier},
 		Checks: []evaluation.Check{{ID: "nonempty", Kind: "character_count", Min: &minChars}},
 	}
+	if c.record != nil {
+		c.record.configure(&req)
+	}
+	return req
 }
 
 // One observation per planned request. No model text, tokens for authentication,
@@ -219,9 +224,28 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 	r.Status = "error"
 	defer func() { r.ElapsedMS = time.Since(start).Milliseconds(); r.WaitMS += w.waitMS }()
 	if r.Phase == "unsupported" {
+		if c.record != nil {
+			if c.record.supports(c.Unsupported) {
+				return errors.New("unsupported passage matched the catalog")
+			}
+			r.Status, r.Route, r.Decisions = "complete", "withheld", []string{"reject"}
+			return nil
+		}
 		return w.control(ctx, c, r)
 	}
 	req := c.request(r.Phase)
+	if c.record != nil {
+		// Each worker processes only one request at a time. Keep the application
+		// provider and verifier confined to this request.
+		base := w.Provider
+		old := w.router.Reuse.VerifierFactory
+		defer func() { w.Provider = base; w.router.Reuse.VerifierFactory = old }()
+		native := base.(*inference.OllamaProvider)
+		w.Provider = copyProvider{native, c.record}
+		w.router.Reuse.VerifierFactory = func(context.Context, semantic.ReuseConfig) (semantic.Verifier, error) {
+			return selectorVerifier{inference.Runner{Broker: w.broker, Provider: native}, c.record, req.Policy.Local.Spec}, nil
+		}
+	}
 	id, err := delegation.NewOutcomeRunID()
 	if err != nil {
 		return err
@@ -237,7 +261,11 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 		}
 		r.Guards = obs.Rejections
 		for _, d := range obs.Verifications {
-			r.decision(d)
+			if c.record != nil {
+				r.selection(d)
+			} else {
+				r.decision(d)
+			}
 		}
 	}
 	if len(result.Attempts) != 1 {
@@ -264,7 +292,12 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 	if result.Response != nil {
 		r.Output = hash(strings.TrimSpace(result.Response.Text))
 	}
-	if !r.Recorded || runErr != nil || result.Status != "completed" || !a.Result.Durable || a.Result.Measurement == nil {
+	refused := c.record != nil && errors.Is(runErr, delegation.ErrQualityFailed) && result.Status == "quality_failed" && a.OutputSHA256 == hash(abstain)
+	if refused {
+		r.Reason = "abstained"
+		r.Output = a.OutputSHA256
+	}
+	if !r.Recorded || !refused && (runErr != nil || result.Status != "completed") || !a.Result.Durable || a.Result.Measurement == nil {
 		return errors.New("answer unconfirmed")
 	}
 	if r.Phase == "exact" {
@@ -275,7 +308,7 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 			return errors.New("exact path performed work")
 		}
 		r.Route = "exact"
-	} else if r.Route == "exact" || r.Route == "" || (r.Generated && r.Input == nil) || (req.SemanticReuse != nil && (r.Embedding == nil || r.Generated && !r.Indexed)) {
+	} else if r.Route == "exact" || r.Route == "" || (r.Generated && r.Input == nil) || (req.SemanticReuse != nil && (r.Embedding == nil || r.Generated && !refused && !r.Indexed)) {
 		return errors.New("unexpected path or unknown work")
 	}
 	r.Status = "complete"

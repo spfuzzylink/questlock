@@ -62,12 +62,33 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
+	if len(args) == 2 && args[0] == "--live-selector" {
+		fresh, err := freshCases()
+		if err != nil {
+			return err
+		}
+		return live(args[1], fresh)
+	}
 	if len(args) == 0 {
-		fmt.Println("Offline validation passed. Review plan.md before using --live /new/private/directory. Use --report observations.json for offline analysis.")
+		if _, err := freshCases(); err != nil {
+			return err
+		}
+		fmt.Println("Offline validation passed. See plan.md (--live, --report) and selector-plan.md (--live-selector, --selector-report).")
 		return nil
 	}
 	if len(args) == 2 && args[0] == "--live" {
 		return live(args[1], cs)
+	}
+	if len(args) == 2 && args[0] == "--selector-report" {
+		fresh, err := freshCases()
+		if err != nil {
+			return err
+		}
+		e, err := readEvidence(args[1], fresh)
+		if err != nil {
+			return err
+		}
+		return selectorReport(os.Stdout, fresh, e)
 	}
 	if len(args) == 2 && args[0] == "--report" {
 		e, err := readEvidence(args[1], cs)

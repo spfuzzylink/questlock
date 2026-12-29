@@ -28,6 +28,9 @@ type evidence struct {
 
 func planned(cs []example) evidence {
 	e := evidence{Workload: workloadHash, Wall: map[string]int64{}}
+	if len(cs) > 0 && cs[0].record != nil {
+		e.Workload = selectorHash
+	}
 	for _, cell := range cells {
 		for i, c := range cs {
 			for _, phase := range phases {

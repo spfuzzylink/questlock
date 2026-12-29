@@ -52,18 +52,33 @@ func validCounts(in, out *int64) bool {
 // again when a later question reuses its source certificate.
 type receipts map[string]string
 
-func (seen receipts) verify(r row) bool {
+func (seen receipts) verify(r row) bool { return seen.verifyPolicy(r, false) }
+
+func (seen receipts) verifyPolicy(r row, selector bool) bool {
+	if selector && r.Phase == "unsupported" {
+		return len(r.Work) == 0 && (r.Status == "error" || len(r.Decisions) == 1 && r.Decisions[0] == "reject")
+	}
+	if selector && len(r.Work) > 1 {
+		return false
+	}
 	decisions := 0
 	for i, w := range r.Work {
-		switch w.Stage {
-		case "source":
-			decisions++
-		case "equivalence":
-			if i == 0 || r.Work[i-1].Stage != "source" {
+		if selector {
+			if w.Stage != "equivalence" || w.Reused || (w.OutputTokens != nil && *w.OutputTokens > 16) {
 				return false
 			}
-		default:
-			return false
+			decisions++
+		} else {
+			switch w.Stage {
+			case "source":
+				decisions++
+			case "equivalence":
+				if i == 0 || r.Work[i-1].Stage != "source" {
+					return false
+				}
+			default:
+				return false
+			}
 		}
 		if r.Status == "error" && (!w.Complete || !w.Durable) {
 			continue
@@ -90,20 +105,32 @@ func (seen receipts) verify(r row) bool {
 		if v != "accept" && v != "reject" && v != "unknown" {
 			return false
 		}
-		if v == "accept" && (i != len(r.Decisions)-1 || len(r.Work) < 2 || r.Work[len(r.Work)-1].Stage != "equivalence") {
+		if v == "accept" && (i != len(r.Decisions)-1 || len(r.Work) == 0 || !selector && len(r.Work) < 2 || r.Work[len(r.Work)-1].Stage != "equivalence") {
 			return false
 		}
 	}
 	return true
 }
 
-func validComplete(r row, runs map[string]row, seen receipts) bool {
-	if r.Reason != "" {
+func validComplete(r row, runs map[string]row, seen receipts, record *catalog) bool {
+	refused := record != nil && r.Reason == "abstained" && r.Output == hash(abstain)
+	if record != nil && r.Phase != "unsupported" {
+		if r.OutputTokens != nil && *r.OutputTokens > 16 {
+			return false
+		}
+		if !refused && r.Output != hash(record.bodies[0]) && r.Output != hash(record.bodies[1]) {
+			return false
+		}
+	}
+	if r.Reason != "" && !refused {
 		return false
 	}
 	accepted := slices.Contains(r.Decisions, "accept")
 	if r.Phase == "unsupported" {
 		control := r.Route == "certified" || r.Route == "withheld" && !accepted && len(r.Work) == 1
+		if record != nil {
+			control = r.Route == "withheld" && len(r.Work) == 0
+		}
 		return control && len(r.Decisions) == 1 && r.Job == "" && r.Output == "" && !r.Recorded &&
 			!r.Generated && r.Input == nil && r.OutputTokens == nil && r.Embedding == nil &&
 			!r.Indexed && len(r.Guards) == 0
@@ -123,7 +150,7 @@ func validComplete(r row, runs map[string]row, seen receipts) bool {
 		if r.Embedding != nil || r.Indexed || len(r.Work)+len(r.Guards) > 0 {
 			return false
 		}
-	} else if r.Embedding == nil || *r.Embedding < 1 || *r.Embedding > 1<<20 || r.Indexed != r.Generated {
+	} else if r.Embedding == nil || *r.Embedding < 1 || *r.Embedding > 1<<20 || r.Indexed != (r.Generated && !refused) {
 		return false
 	}
 	if r.Phase == "source" && len(r.Work)+len(r.Guards) > 0 {
@@ -193,10 +220,10 @@ func validateEvidence(e evidence, cs []example) error {
 						return invalid
 					}
 				case "complete", "error":
-					if !ok || dependent && !runs["source"].correct(c) || !seen.verify(r) {
+					if !ok || dependent && !runs["source"].correct(c) || !seen.verifyPolicy(r, c.record != nil) {
 						return invalid
 					}
-					if r.Status == "complete" && !validComplete(r, runs, seen) {
+					if r.Status == "complete" && !validComplete(r, runs, seen, c.record) {
 						return invalid
 					}
 					if r.Status == "error" && (r.Reason == "" || r.Reason == "resource_deferred" && (r.Generated || r.Embedding != nil || r.Output != "")) {

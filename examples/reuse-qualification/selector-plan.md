@@ -35,7 +35,8 @@ Pin the entire record and instructions, including the unrendered bodies.
 Answer hashes are scored against the original exact contract. Token counts
 cover native model work, excluding deterministic copies.
 
-Use the existing controlled index, 0.25 retrieval threshold, standalone
+Use the existing controlled index with one candidate at a 0.25 retrieval
+threshold, standalone
 protected-term guard, original-job validation and alias publication. Check
 the saved answer for exact membership in the approved record, then run
 one compact heading selection for the new question. No second source model,

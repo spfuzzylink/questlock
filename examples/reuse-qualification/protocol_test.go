@@ -34,7 +34,15 @@ func testLog(t *testing.T) *journal {
 // Exercise the adapters, shared SQLite accounting and router using synthetic
 // loopback replies. No installed server, weights or network access required.
 func TestPairedWorkflows(t *testing.T) {
+	t.Run("factorized", func(t *testing.T) { testPair(t, false) })
+	t.Run("selector", func(t *testing.T) { testPair(t, true) })
+}
+
+func testPair(t *testing.T, selector bool) {
 	cs, err := cases()
+	if selector {
+		cs, err = freshCases()
+	}
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -65,6 +73,26 @@ func TestPairedWorkflows(t *testing.T) {
 			}
 			text := ""
 			switch {
+			case selector:
+				for _, c := range cs {
+					if b.System != c.record.prompt {
+						continue
+					}
+					if strings.Contains(b.System, c.Answer) || strings.Contains(b.System, c.NegativeAnswer) {
+						t.Error("key leaked")
+					}
+					q := strings.TrimPrefix(b.Prompt, "\n\nTask:\n")
+					want := c.Answer
+					if q == c.Negative {
+						want = c.NegativeAnswer
+					} else if q != c.Source && q != c.Positive {
+						t.Error("unknown task")
+					}
+					text = "A"
+					if c.record.bodies[1] == want {
+						text = "B"
+					}
+				}
 			case strings.Contains(b.System, "source-answer validity checker"):
 				text = `{"verdict":"accept","supported":true,"complete":true}`
 				var data struct {
@@ -98,7 +126,11 @@ func TestPairedWorkflows(t *testing.T) {
 			if text == "" {
 				t.Error("missing fixture response")
 			}
-			json.NewEncoder(w).Encode(map[string]any{"model": model, "response": text, "done": true, "done_reason": "stop", "prompt_eval_count": 59, "eval_count": 19})
+			n := 19
+			if selector {
+				n = 2
+			}
+			json.NewEncoder(w).Encode(map[string]any{"model": model, "response": text, "done": true, "done_reason": "stop", "prompt_eval_count": 59, "eval_count": n})
 		default:
 			t.Errorf("unexpected endpoint %s", r.URL.Path)
 			w.WriteHeader(400)
