@@ -17,6 +17,7 @@ import (
 	"github.com/spfuzzylink/questlock/inference"
 	"github.com/spfuzzylink/questlock/internal/httpapi"
 	"github.com/spfuzzylink/questlock/internal/store"
+	"github.com/spfuzzylink/questlock/questions"
 )
 
 const sample = "[Dock | Incoming]\nKeep $17.\nCall Kim.\n\n[Dock | Outgoing]\nReturn $17."
@@ -58,7 +59,7 @@ func TestLocalExactOnly(t *testing.T) {
 		case "/api/generate":
 			calls.Add(1)
 			var b struct{ Prompt, System string }
-			if json.NewDecoder(r.Body).Decode(&b) != nil || strings.Contains(b.System+b.Prompt, "$") || !strings.Contains(b.System, "Dock | Incoming") {
+			if json.NewDecoder(r.Body).Decode(&b) != nil || strings.Contains(b.System+b.Prompt, "$") || (!strings.Contains(b.System, "Dock | Incoming") && !strings.Contains(b.System, "Inspect the dock.")) {
 				t.Error("unexpected prompt")
 			}
 			label := "A"
@@ -147,6 +148,53 @@ func TestLocalExactOnly(t *testing.T) {
 		t.Fatal(err)
 	}
 	check(question, "Keep $17.\nCall Sam.", false)
+	topic, err := questions.Compile(questions.Definition{
+		Topic: "dock instructions", Terms: []string{"dock", "shift"},
+		Concepts: []questions.Concept{{Name: "incoming", Aliases: []string{"opening"}}, {Name: "outgoing"}, {Name: "night"}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	bodies, err := FromBodies([]string{"Inspect the dock.\nOpen.", "Close.\nReturn keys.", "Keep watch.\nFile report."})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tt := range []struct {
+		q, want        string
+		format, reused bool
+	}{
+		{"Dock shift?", "", false, false},
+		{"Who is incoming?", "", false, false},
+		{"Incoming instructions", "Inspect the dock.\nOpen.", false, false},
+		{"What should I do for the opening shift?", "Inspect the dock.\nOpen.", false, true},
+		{"Outgoing instructions", "Close.\nReturn keys.", false, false},
+		{"Incoming instructions", "", true, false},
+		{"Opening shift in prose", "Inspect the dock. Open.", true, false},
+		{"Incoming shift in a paragraph", "Inspect the dock. Open.", true, true},
+		{"Opening shift in bullets", "- Inspect the dock.\n- Open.", true, false},
+	} {
+		n := calls.Load()
+		answer := bodies.AnswerTopic
+		if tt.format {
+			answer = bodies.AnswerLayout
+		}
+		r, decision, err := answer(t.Context(), local, topic, "dock", tt.q)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if tt.want == "" {
+			if r.Response != nil || decision.Status == "matched" || len(r.Attempts) != 0 || r.OutcomeTracking != nil || calls.Load() != n || admissions != int(n) {
+				t.Fatal("decline did work or returned text", tt.q)
+			}
+			continue
+		}
+		if !tt.reused {
+			n++
+		}
+		if decision.Status != "matched" || r.Response == nil || r.Response.Text != tt.want || calls.Load() != n || admissions != int(n) || releases != admissions || len(r.Attempts) != 1 || r.Attempts[0].Result.Reused != tt.reused || r.OutcomeTracking == nil || r.OutcomeTracking.Status != "recorded" {
+			t.Fatal("wrong result or additional work", tt.q)
+		}
+	}
 	n := calls.Load()
 	for range 2 {
 		r, err := record.Answer(t.Context(), local, "dock", "offline")

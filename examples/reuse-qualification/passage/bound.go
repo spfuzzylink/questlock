@@ -145,3 +145,10 @@ func (b *Bound) Lookup(input string) (string, questions.Decision) {
 	}
 	return record.Render(label), d
 }
+
+// Verify checks the actual draft bytes against this request's current
+// answer. A refusal never verifies even an empty candidate.
+func (b *Bound) Verify(input, candidate string) bool {
+	text, decision := b.Lookup(input)
+	return decision.Status == "matched" && text == candidate
+}
