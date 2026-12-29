@@ -9,12 +9,20 @@ import (
 )
 
 func TestLayoutScreen(t *testing.T) {
-	cs, err := layoutCases()
+	checkLayout(t, layoutLabels, queriesPin)
+}
+
+func TestLayoutDevelopmentRegression(t *testing.T) {
+	checkLayout(t, developmentLabels, developmentPin)
+}
+
+func checkLayout(t *testing.T, raw []byte, pin string) {
+	cs, err := labelledCases(raw, pin)
 	if err != nil {
 		t.Fatal(err)
 	}
 	var labels []layoutLabel
-	if json.Unmarshal(layoutLabels, &labels) != nil {
+	if json.Unmarshal(raw, &labels) != nil {
 		t.Fatal("missing labels")
 	}
 	used := map[string]bool{"": true}
@@ -36,6 +44,17 @@ func TestLayoutScreen(t *testing.T) {
 	for _, l := range oldLabels {
 		for _, q := range l.Adversarial {
 			used[q] = true
+		}
+	}
+	if pin != developmentPin {
+		var dev []layoutLabel
+		if json.Unmarshal(developmentLabels, &dev) != nil {
+			t.Fatal("missing development requests")
+		}
+		for _, l := range dev {
+			for _, q := range append([]string{l.Source, l.Positive, l.Negative, l.Ambiguous, l.Unanswerable}, l.Adversarial...) {
+				used[q] = true
+			}
 		}
 	}
 	kinds, ids := map[string]int{}, map[string]bool{}
