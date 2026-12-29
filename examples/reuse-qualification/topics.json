@@ -249,8 +249,6 @@
       "instructions",
       "directions",
       "guide",
-      "decision",
-      "decisions",
       "procedure",
       "procedures",
       "policy",
@@ -345,7 +343,7 @@
     ],
     "passages": [
       "The illustrator compares each image in the final textbook proof with the approved drawing. Check the placement of every arrow and confirm that the labels remain readable at the printed size. Supply a corrected image for any figure that lost detail during reduction. Initial the illustration register when the final proof contains every approved replacement.",
-      "The proofreader reads the final textbook proof against the corrected manuscript, including the footnotes and captions. Record missing words and misplaced punctuation on the correction sheet with a page number for each entry. Review the pages returned by the typesetter and sign the proof only when every recorded correction appears in its intended place.",
+      "The proofreader reads the final textbook proof against the corrected manuscript, including the footnotes and captions. Record missing words and misplaced punctuation on the correction sheet with the exact page number for each entry. Review the pages returned by the typesetter and sign the proof only when every recorded correction appears in its intended place.",
       "The indexer checks each entry against the final page numbers in the textbook proof. Follow every cross reference to confirm that it points to an existing entry. Consolidate duplicate terms and add missing page ranges for discussions that span several pages. Send the finished index to the production editor with a note identifying the proof edition used."
     ]
   },
@@ -508,7 +506,7 @@
         "name": "porter",
         "aliases": [
           "bellhop",
-          "luggage attendant"
+          "luggage porter"
         ]
       },
       {
@@ -578,8 +576,8 @@
       {
         "name": "auditorium",
         "aliases": [
-          "assembly hall",
-          "lecture hall"
+          "lecture theater",
+          "lecture theatre"
         ]
       },
       {
@@ -638,8 +636,8 @@
         "name": "postponement",
         "aliases": [
           "postponed",
-          "new date",
-          "date change"
+          "rescheduling",
+          "deferment"
         ]
       },
       {
@@ -717,7 +715,7 @@
       }
     ],
     "passages": [
-      "The client paid a $600 deposit for the mural commission. The artist completed three hours of design work at $40 an hour, earning $120. The studio also spent $65 on custom pigments that cannot be returned. Subtract the combined cost of $185 from the deposit and refund the remaining $415 to the client.",
+      "The client paid an initial deposit of $600 for the mural commission. The artist completed three hours of design work at $40 an hour, earning $120. The studio also spent $65 on custom pigments that cannot be returned. Subtract the combined cost of $185 from the deposit and refund the remaining $415 to the original client account.",
       "1. Start with the $600 deposit paid by the client for the mural commission.\n2. Multiply three hours of completed design work by the hourly rate of $40 to obtain $120.\n3. Add $65 for the custom pigments that cannot be returned, bringing the deduction to $185.\n4. Deduct $185 from the original deposit and return $415 to the client.",
       "- The deposit received for the mural commission was $600.\n- The artist earned $120 for three hours of design work at $40 an hour.\n- Custom pigments that cannot be returned cost the studio a further $65.\n- Total deductions come to $185, leaving a refund of $415 from the deposit paid by the client."
     ]
