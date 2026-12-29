@@ -178,6 +178,10 @@ class PackageTests(unittest.TestCase):
                 evidence = "docs/benchmarks/reuse-qualification"
                 expected = {str(p.relative_to(package.ROOT))
                             for p in (package.ROOT / example).rglob("*.go")}
+                expected.update(f"{example}/shadow/{name}" for name in (
+                    "README.md", "protocol.md", "testdata/train.json", "testdata/calibrate.json",
+                    "testdata/select.json", "testdata/audit.json", "testdata/labels.txt",
+                    "testdata/review.txt", "testdata/resolved.txt"))
                 expected.update(f"{example}/{name}" for name in (
                     "README.md", "plan.md", "continuation.md", "selector-plan.md",
                     "workload.json", "fresh.json", "body-plan.md", "body.json",
