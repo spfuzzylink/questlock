@@ -13,12 +13,16 @@ use the [capacity dispatcher](capacity-routing.md). It is additive to this
 coordinator: keep your approved model and quality checks, and choose when or
 where new work can start.
 
+For approved wording selected by trusted application facts, the
+[replies package](../examples/approved-replies/README.md) runs entirely
+in process. It requires no broker, provider or model.
+
 ## Wire it once in your service
 
 From your application module, with Go 1.26 or newer:
 
 ```sh
-go get github.com/spfuzzylink/questlock@v0.18.0
+go get github.com/spfuzzylink/questlock@v0.19.0
 ```
 
 

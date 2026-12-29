@@ -20,7 +20,7 @@ import (
 	"github.com/spfuzzylink/questlock/internal/store"
 )
 
-var version = "0.18.0" // Release builds set this from VERSION using -ldflags.
+var version = "0.19.0" // Release builds set this from VERSION using -ldflags.
 const defaultDB = ".questlock/state.db"
 
 func main() {
@@ -43,6 +43,8 @@ Usage:
   questlock revise plan --request PATH [--broker URL]
   questlock revise run --request PATH [--broker URL] [--timeout 2m]
   questlock revise quest
+  questlock reply --catalog PATH --scope NAME [--fact key=value ...] [--candidate PATH]
+  questlock reply quest
   questlock worker run --request PATH [--broker URL] [--allow-paid]
   questlock worker serve --workspace ROOT [--broker URL] [--allow-paid]
   questlock writing init|plan|record|show [flags]
@@ -117,6 +119,8 @@ func run(args []string) error {
 			return errors.New("invalid config watchdog invocation")
 		}
 		return configguard.Watch(args[1])
+	case "reply":
+		return replyCommandIO(args[1:], os.Stdout, os.Stderr)
 	case "revise":
 		return reviseCommand(args[1:])
 	case "worker":

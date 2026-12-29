@@ -165,7 +165,9 @@ func readOutcomeJSON(path string, target any) error {
 
 // encoding/json otherwise silently accepts duplicate keys. Validate the full
 // token stream before decoding a typed, explicitly supplied metadata snapshot.
-func uniqueOutcomeJSON(data []byte) error {
+func uniqueOutcomeJSON(data []byte) error { return uniqueJSONFields(data, nil) }
+
+func uniqueJSONFields(data []byte, valid func(string) bool) error {
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.UseNumber()
 	var value func(int) error
@@ -190,7 +192,7 @@ func uniqueOutcomeJSON(data []byte) error {
 					return err
 				}
 				name, ok := key.(string)
-				if !ok || seen[name] {
+				if !ok || seen[name] || valid != nil && !valid(name) {
 					return errors.New("duplicate key")
 				}
 				seen[name] = true

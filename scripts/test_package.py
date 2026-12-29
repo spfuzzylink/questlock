@@ -157,7 +157,7 @@ class PackageTests(unittest.TestCase):
                      for name in package.PUBLIC_FILES}
         with tempfile.TemporaryDirectory() as temp:
             output, unpacked = Path(temp) / "release.tar.gz", Path(temp) / "unpacked"
-            package.archive(output, b"binary fixture", documents, {"version": "0.18.0"})
+            package.archive(output, b"binary fixture", documents, {"version": "0.19.0"})
             with tarfile.open(output) as bundle:
                 names = set(bundle.getnames())
                 self.assertIn("docs/capacity-routing.md", names)
@@ -173,19 +173,22 @@ class PackageTests(unittest.TestCase):
                             self.assertIn(name, names)
                             self.assertEqual(bundle.extractfile(name).read(), source.read_bytes())
                 # The audit links to tests and a nested Go package. Include the
-                # embedded inputs, frozen plans and evidence for both studies.
+                # embedded inputs, frozen plans and evidence for all three studies.
                 example = "examples/reuse-qualification"
                 evidence = "docs/benchmarks/reuse-qualification"
                 expected = {str(p.relative_to(package.ROOT))
                             for p in (package.ROOT / example).rglob("*.go")}
                 expected.update(f"{example}/{name}" for name in (
                     "README.md", "plan.md", "continuation.md", "selector-plan.md",
-                    "workload.json", "fresh.json"))
+                    "workload.json", "fresh.json", "body-plan.md", "body.json"))
                 expected.update(f"{evidence}/{name}" for name in (
                     "README.md", "continuation.patch", "first-stop.json", "observations.json",
+                    "body.md", "body-first-stop.json", "body-observations.json",
+                    "body-remaining.patch", "body-report.md",
                     "report.md", "selector.md", "selector-observations.json", "selector-report.md"))
                 self.assertEqual({name for name in names if name.startswith(
                     (example + "/", evidence + "/"))}, expected)
+                expected.update(("examples/approved-replies/README.md", "examples/approved-replies/invitations.json"))
                 for name in expected:
                     self.assertEqual(bundle.extractfile(name).read(), (package.ROOT / name).read_bytes())
                 # Exercise the published verifier from archived files only. It

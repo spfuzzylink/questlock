@@ -16,6 +16,7 @@ COPY delegation/ ./delegation/
 COPY worker/ ./worker/
 COPY outcomes/ ./outcomes/
 COPY revision/ ./revision/
+COPY replies/ ./replies/
 COPY edge/ ./edge/
 COPY systemone/ ./systemone/
 COPY admission/ ./admission/
