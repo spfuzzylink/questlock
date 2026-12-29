@@ -40,3 +40,15 @@ func TestShadowLock(t *testing.T) {
 		t.Fatal("sample sizes")
 	}
 }
+
+func TestRetainedOfflineFailure(t *testing.T) {
+	s, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := Score(s, nil)
+	g := r.Audit.Groups["all"]
+	if len(r.Grid) != 64 || len(r.AuditAttempts) != 56 || r.Locked == nil || r.Locked.Model != "logistic" || g.Wrong != 5 || g.Served != 6 || g.Eligible != 25 || g.FalseReturns != 4 || g.Retrieved != 13 || g.Missed != 24 {
+		t.Fatalf("offline evidence changed: %+v", g)
+	}
+}

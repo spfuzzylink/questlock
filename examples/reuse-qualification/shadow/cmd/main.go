@@ -1,4 +1,4 @@
-// Command cmd replays the locked lexical and learned retrieval probes offline.
+// This command replays the locked lexical and learned retrieval probes offline.
 package main
 
 import (

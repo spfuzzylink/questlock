@@ -218,7 +218,7 @@ func Summary(w io.Writer, r Report) {
 		fmt.Fprintln(w, "No nonempty error-free selection. Abstain on audit.")
 	} else {
 		p := r.Locked
-		fmt.Fprintf(w, "Locked on Q3 with %d correct returns and zero errors using %s, K=%d, calibrated=%t, threshold %.2f.\n", p.Groups["all"].Correct, p.Model, p.K, p.Calibrated, p.Threshold)
+		fmt.Fprintf(w, "Locked on Q3 with %d correct and zero wrong using %s, K=%d, calibrated=%t, threshold %.2f.\n", p.Groups["all"].Correct, p.Model, p.K, p.Calibrated, p.Threshold)
 	}
 	fmt.Fprintln(w, "\n| Q4 audit | retrieved/eligible | wrong/served | false/ineligible | missed/eligible | served/total |")
 	fmt.Fprintln(w, "|---|---|---|---|---|---|")
