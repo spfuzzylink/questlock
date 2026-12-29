@@ -8,11 +8,14 @@ dates or promises of accuracy, savings or foundation acceptance. Public
 ## Qualify reuse before expanding its claims
 
 Exact task snapshots and explicitly approved question forms are the established
-reuse paths. Free-form related-question reuse remains experimental. The next
-work is to qualify it against independently labelled workloads, changed facts
-and constraints, unsupported sources, abstentions and failures. Measure total
-source, embedding and verifier work against a matched fresh-answer baseline.
-Retain incorrect acceptances, unknown outcomes and unfinished work.
+reuse paths. Free-form related-question reuse remains experimental. The
+[matched local screen](docs/benchmarks/reuse-qualification/README.md) found
+fresh source errors and substantial verifier overhead. The
+[follow-up](docs/benchmarks/reuse-qualification/selector.md) isolates a narrower
+task where approved text can be copied directly after heading selection.
+For broader use, test ambiguous and unsupported questions, synthesis and
+changed constraints on independent workloads. Compare against efficient fresh
+answers with exact replay. Preserve abstentions, failures and unfinished work.
 
 The active qualification tracker is
 [#44](https://github.com/spfuzzylink/questlock/issues/44). Existing failed cases

@@ -128,6 +128,8 @@ class PackageTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(("public fixture: " + name).encode())
             for name in ("scripts/langfuse/private.env", "scripts/langfuse/request.json",
+                         "examples/reuse-qualification/journal.jsonl",
+                         "docs/benchmarks/reuse-qualification/private.db",
                          "evaluation/fixtures/private-request.json", "evaluation/fixtures/nested/quickstart.json"):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -149,12 +151,12 @@ class PackageTests(unittest.TestCase):
             with tarfile.open(output) as bundle:
                 self.assertEqual(bundle.extractfile("THIRD_PARTY_NOTICES.md").read(), notice)
 
-    def test_archived_examples_and_linked_factorized_evidence_are_complete(self):
+    def test_archived_examples_and_linked_evidence_are_complete(self):
         documents = {name: package.public_file(package.ROOT, name)
                      for name in package.PUBLIC_FILES}
         with tempfile.TemporaryDirectory() as temp:
             output, unpacked = Path(temp) / "release.tar.gz", Path(temp) / "unpacked"
-            package.archive(output, b"binary fixture", documents, {"version": "0.17.0"})
+            package.archive(output, b"binary fixture", documents, {"version": "0.18.0"})
             with tarfile.open(output) as bundle:
                 names = set(bundle.getnames())
                 self.assertIn("docs/capacity-routing.md", names)
@@ -169,6 +171,22 @@ class PackageTests(unittest.TestCase):
                             name = f"{directory}/{source.name}"
                             self.assertIn(name, names)
                             self.assertEqual(bundle.extractfile(name).read(), source.read_bytes())
+                # The audit links to tests and a nested Go package. Include the
+                # embedded inputs, frozen plans and evidence for both studies.
+                example = "examples/reuse-qualification"
+                evidence = "docs/benchmarks/reuse-qualification"
+                expected = {str(p.relative_to(package.ROOT))
+                            for p in (package.ROOT / example).rglob("*.go")}
+                expected.update(f"{example}/{name}" for name in (
+                    "README.md", "plan.md", "continuation.md", "selector-plan.md",
+                    "workload.json", "fresh.json"))
+                expected.update(f"{evidence}/{name}" for name in (
+                    "README.md", "continuation.patch", "first-stop.json", "observations.json",
+                    "report.md", "selector.md", "selector-observations.json", "selector-report.md"))
+                self.assertEqual({name for name in names if name.startswith(
+                    (example + "/", evidence + "/"))}, expected)
+                for name in expected:
+                    self.assertEqual(bundle.extractfile(name).read(), (package.ROOT / name).read_bytes())
                 # Exercise the published verifier from archived files only. It
                 # follows index/derivation references and checks all twelve reports.
                 for name in names:

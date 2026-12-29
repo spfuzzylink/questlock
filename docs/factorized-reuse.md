@@ -1,12 +1,27 @@
 # Check the answer once. Check each new question separately.
 
-**Experimental policy: not qualified for production reuse.** The assessment-enabled pilot stopped under critical
+**Experimental policy. Production qualification failed.** In the
+[independent local screen](benchmarks/reuse-qualification/README.md), six of
+12 fresh sources missed the required wording in the one-worker idle profile.
+The other six supported exact replays with zero new model work. Checking a
+new wording took more Qwen tokens than the matched fresh workflow. Keep this
+policy opt-in. The [full report](benchmarks/reuse-qualification/report.md)
+shows what was actually attempted by family and how much work it took.
+
+The [heading selection study](benchmarks/reuse-qualification/selector.md)
+uses a different contract and verifier. When two trusted headings suffice,
+an application can select once, copy the approved body locally and use
+ordinary exact replay. The factorized policy and its earlier failures remain
+unchanged.
+
+## Earlier fixed-source diagnostics
+
+The assessment-enabled pilot stopped under critical
 memory pressure before making a semantic decision. All 24 requests remain
 unscored; one source attempt is uncertain and the other 23 requests were not run.
 The earlier nonthinking pilot reused only six of 12 valid answers and served one
 stale answer after the facts changed. An older thinking pilot passed 20 requests,
-then failed its larger regression. Fresh independent qualification and matched
-cost measurements have not run. These fixed-source checks do not measure fresh
+then failed its larger regression. Those fixed-source checks did not measure fresh
 answer generation or alias publication.
 
 This optional verifier ships for evaluation alongside the independently tested

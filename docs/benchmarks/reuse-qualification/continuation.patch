@@ -1,0 +1,105 @@
+--- a/examples/reuse-qualification/live.go
++++ b/examples/reuse-qualification/live.go
+@@ -8,0 +9,2 @@
++	"github.com/spfuzzylink/questlock/delegation"
++	"net/http"
+@@ -162,0 +165,26 @@
++var carried bool
++var original row
++
++func releaseLocal(ctx context.Context) error {
++	req, err := http.NewRequestWithContext(ctx, "POST", endpoint+"/api/generate", strings.NewReader(`{"model":"qwen2.5:7b","keep_alive":0,"stream":false}`))
++	if err != nil {
++		return err
++	}
++	req.Header.Set("Content-Type", "application/json")
++	cl := &http.Client{Transport: &http.Transport{}, Timeout: 10 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
++	res, err := cl.Do(req)
++	if err != nil {
++		return err
++	}
++	defer res.Body.Close()
++	var data struct {
++		Reason   string `json:"done_reason"`
++		Response string
++		Done     bool
++	}
++	if res.StatusCode != 200 || json.NewDecoder(res.Body).Decode(&data) != nil || !data.Done || data.Reason != "unload" || data.Response != "" {
++		return errors.New("unconfirmed unload")
++	}
++	return nil
++}
++
+@@ -163,0 +192 @@
++	carried = cell == "idle-1"
+@@ -174 +203 @@
+-		token, err := db.CreateToken(ctx, fmt.Sprintf("worker-%d", i+1), cell)
++		token, err := db.CreateToken(ctx, fmt.Sprintf("continuation-%d", i+1), cell)
+@@ -194 +223,25 @@
+-		pool = append(pool, w.measure)
++		pool = append(pool, func(ctx context.Context, c example, r *row) error {
++			if !carried || c.id() != original.Case {
++				return w.measure(ctx, c, r)
++			}
++			if r.Phase == "source" {
++				req := c.request("source")
++				spec, err := delegation.SpecForTier(req, "local", false)
++				if err != nil {
++					return err
++				}
++				hit, ok, err := w.Lookup(ctx, spec)
++				if err != nil || !ok || hit.Fingerprint != original.Job || hash(strings.TrimSpace(hit.Response.Text)) != original.Output || !hit.ExpiresAt.After(time.Now()) {
++					return errors.New("source not reusable")
++				}
++				*r = original
++				return nil
++			}
++			if err := w.measure(ctx, c, r); err != nil {
++				return err
++			}
++			if r.Generated {
++				return releaseLocal(ctx)
++			}
++			return nil
++		})
+@@ -198 +251,5 @@
+-	return time.Since(start).Milliseconds(), err
++	elapsed := time.Since(start).Milliseconds()
++	if carried {
++		elapsed += original.ElapsedMS
++	}
++	return elapsed, err
+@@ -205,4 +262,13 @@
+-	if err := os.Mkdir(dir, 0700); err != nil {
+-		return err
+-	}
+-	j, err := os.OpenFile(filepath.Join(dir, "journal.jsonl"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
++	data, err := os.ReadFile(filepath.Join(dir, "observations.json"))
++	var prior evidence
++	if err != nil || hash(string(data)) != "4100998fa0de04cf2de7905050ccd8e0339bf47db6da6e2632734589c53c232d" || json.Unmarshal(data, &prior) != nil {
++		return errors.New("original stop required")
++	}
++	original = prior.Rows[0]
++	if !original.correct(cs[0]) || !original.Recorded || prior.Rows[1].Reason != "resource_deferred" || !prior.Rows[1].Recorded {
++		return errors.New("refuse continuation")
++	}
++	if _, err := os.Stat(filepath.Join(dir, "idle-1.db")); err != nil {
++		return err
++	}
++	j, err := os.OpenFile(filepath.Join(dir, "continuation.jsonl"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+@@ -217 +283 @@
+-	ctx, stop := context.WithDeadline(context.Background(), minTime(now.Add(2*time.Hour), midnight.Add(-time.Minute)))
++	ctx, stop := context.WithDeadline(context.Background(), minTime(time.Date(2026, 12, 28, 23, 20, 0, 0, time.UTC), midnight.Add(-time.Minute)))
+@@ -240 +306 @@
+-	if writeErr := os.WriteFile(filepath.Join(dir, "observations.json"), append(data, '\n'), 0600); writeErr != nil {
++	if writeErr := os.WriteFile(filepath.Join(dir, "continuation.json"), append(data, '\n'), 0600); writeErr != nil {
+--- a/examples/reuse-qualification/protocol.go
++++ b/examples/reuse-qualification/protocol.go
+@@ -64,0 +65,4 @@
++	retention := &zero
++	if carried && c.id() == "broker_lifecycle-short" {
++		retention = nil
++	}
+@@ -81 +85 @@
+-		Policy: delegation.Policy{Local: delegation.Tier{ID: "local", Spec: inference.Spec{Provider: "ollama", Model: model, MaxContextBytes: 16384, MaxInputTokens: 8192, MaxOutputTokens: 256, ReuseForSeconds: 3600, DailyTokenBudget: &budget, Ollama: &inference.OllamaOptions{KeepAliveSeconds: &zero, Think: &think, Temperature: &temp, GenerationTimeoutSeconds: &timeout}}}},
++		Policy: delegation.Policy{Local: delegation.Tier{ID: "local", Spec: inference.Spec{Provider: "ollama", Model: model, MaxContextBytes: 16384, MaxInputTokens: 8192, MaxOutputTokens: 256, ReuseForSeconds: 3600, DailyTokenBudget: &budget, Ollama: &inference.OllamaOptions{KeepAliveSeconds: retention, Think: &think, Temperature: &temp, GenerationTimeoutSeconds: &timeout}}}},

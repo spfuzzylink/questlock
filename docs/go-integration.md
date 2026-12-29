@@ -18,7 +18,7 @@ where new work can start.
 From your application module, with Go 1.26 or newer:
 
 ```sh
-go get github.com/spfuzzylink/questlock@v0.17.0
+go get github.com/spfuzzylink/questlock@v0.18.0
 ```
 
 
