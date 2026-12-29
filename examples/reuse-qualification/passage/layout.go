@@ -68,8 +68,24 @@ func (d *Record) WithLayout(layout Layout) (*Record, error) {
 // that request so the broker stores the approved rendered text.
 func (d *Record) LayoutRequest(t *questions.Topic, task, input, model string, limits inference.TokenBudget) (*Record, delegation.Request, questions.Decision, error) {
 	var empty delegation.Request
+	layout, body, status := splitLayout(input)
+	if status != "" {
+		return nil, empty, questions.Decision{Status: status}, nil
+	}
+	rendered, err := d.WithLayout(layout)
+	if err != nil {
+		return nil, empty, questions.Decision{}, err
+	}
+	req, decision, err := rendered.TopicRequest(t, task, body, model, limits)
+	if err != nil || decision.Status != "matched" {
+		return nil, empty, decision, err
+	}
+	return rendered, req, decision, nil
+}
+
+func splitLayout(input string) (Layout, string, string) {
 	if len(input) > 2048 {
-		return nil, empty, questions.Decision{Status: "unsupported"}, nil
+		return "", "", "unsupported"
 	}
 	matches := layoutPhrase.FindAllStringIndex(input, 2)
 	if len(matches) != 1 {
@@ -77,7 +93,7 @@ func (d *Record) LayoutRequest(t *questions.Topic, task, input, model string, li
 		if len(matches) > 1 {
 			status = "conflict"
 		}
-		return nil, empty, questions.Decision{Status: status}, nil
+		return "", "", status
 	}
 	i, j := matches[0][0], matches[0][1]
 	layout := Paragraph
@@ -89,13 +105,5 @@ func (d *Record) LayoutRequest(t *questions.Topic, task, input, model string, li
 	}
 	// Retain a boundary so that removing a format cannot join two words.
 	body := input[:i] + " " + input[j:]
-	rendered, err := d.WithLayout(layout)
-	if err != nil {
-		return nil, empty, questions.Decision{}, err
-	}
-	req, decision, err := rendered.TopicRequest(t, task, body, model, limits)
-	if err != nil || decision.Status != "matched" {
-		return nil, empty, decision, err
-	}
-	return rendered, req, decision, nil
+	return layout, body, ""
 }
