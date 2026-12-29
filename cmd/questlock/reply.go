@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -11,6 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/spfuzzylink/questlock/protocol"
 	"github.com/spfuzzylink/questlock/replies"
 )
 
@@ -19,6 +19,7 @@ const replyHelp = `Usage: questlock reply --catalog PATH --scope NAME [--fact ke
 
 Use an authorized local catalog and trusted application facts. Only a ready
 decision contains text. An optional candidate file must match byte for byte.
+Catalog limit: 256 rules in 2 MiB. Candidate limit: 16 KiB.
 No model, broker or network connection is used. No message is sent.`
 
 func replyFile(path string, limit int64) ([]byte, error) {
@@ -87,15 +88,9 @@ func replyCommandIO(args []string, out, diagnostics io.Writer) error {
 		Scope string         `json:"scope"`
 		Rules []replies.Rule `json:"rules"`
 	}
-	dec := json.NewDecoder(bytes.NewReader(data))
-	dec.DisallowUnknownFields()
-	if uniqueJSONFields(data, func(key string) bool {
-		switch key {
-		case "scope", "rules", "id", "when", "text", "key", "value":
-			return true
-		}
-		return false
-	}) != nil || dec.Decode(&policy) != nil {
+	// The shared decoder rejects unpaired surrogate escapes, duplicate keys
+	// and noncanonical field names before Go can normalize the approved text.
+	if protocol.DecodeDataJSON(data, &policy) != nil {
 		return errors.New("invalid reply catalog JSON")
 	}
 	c, err := replies.New(policy.Scope, policy.Rules)

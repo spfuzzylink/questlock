@@ -78,3 +78,28 @@ func TestReplyCLIRejectsUntrustedInput(t *testing.T) {
 		}
 	}
 }
+
+func TestReplyCatalogUnicode(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "catalog")
+	for escaped, want := range map[string]string{
+		`ask\ud800 now`: "", `\udfff`: "", `\ud83d\ude00`: "😀",
+		`\\ud800`: `\ud800`, `\ufffd`: "�", "café": "café",
+	} {
+		data := `{"scope":"test","rules":[{"id":"a","when":[{"key":"k","value":"v"}],"text":"` + escaped + `"}]}`
+		if err := os.WriteFile(path, []byte(data), 0600); err != nil {
+			t.Fatal(err)
+		}
+		var output bytes.Buffer
+		err := replyCommandIO([]string{"--catalog", path, "--scope", "test", "--fact", "k=v"}, &output, &output)
+		if want == "" {
+			if err == nil || output.Len() != 0 {
+				t.Errorf("accepted invalid Unicode %q", escaped)
+			}
+			continue
+		}
+		var d replies.Decision
+		if err != nil || json.Unmarshal(output.Bytes(), &d) != nil || d.Status != replies.Ready || d.Text != want {
+			t.Errorf("%q did not round trip: %s, %v", escaped, output.String(), err)
+		}
+	}
+}

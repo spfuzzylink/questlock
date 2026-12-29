@@ -47,7 +47,7 @@ draft by adding `--candidate PATH`. Even a trailing newline matters.
 **Only use text when the process succeeds and the JSON status is `ready`.**
 A valid decision, including a refusal, exits successfully. Bad flags, file
 errors and malformed catalogs fail the command. Use regular UTF-8 files
-in a trusted directory. The CLI limits catalog JSON to 2 MiB and a candidate
+in a trusted directory. The CLI limits catalog JSON to 256 rules in 2 MiB and a candidate
 to 16 KiB. Use non-sensitive identifiers on the command line. Other local
 users or logs may see arguments. No ticket, model or messaging system is contacted.
 
@@ -78,7 +78,7 @@ func main() {
 }
 ```
 
-Build one immutable catalog per authorized scope. Use 1–1,024 rules with
+Build one immutable catalog per authorized scope. The Go API accepts 1–1,024 rules with
 unique IDs and unique combinations of the same 1–16 keys. Include **every**
 fact that can change the instruction. There are no defaults or wildcards.
 Keys, values and IDs use 1–64 lowercase ASCII letters, digits, periods,
