@@ -1,0 +1,434 @@
+[
+  {
+    "ID": "audit01-0",
+    "Hash": "ef88e0e02a2d3c5ee9c6f09d6596823b7d82e77c419d83e777aa81f59dbb28a0",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit01-1",
+    "Hash": "c8ff20621d7a5bfdc37a897fe06475864761d2609527a68fcdab67ffed372dee",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit01-2",
+    "Hash": "386a9e7506c611694db50b6929efc26548c428d164e33464fc6c9315b9254598",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit01-3",
+    "Hash": "25d5e2d1d56d2db352b0c5edde64fec86e5d60e1cd2c484e1a888a51cc7bed05",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit02-1",
+    "Hash": "81cbe57d274b349356b41f22759796e46675d64b5f478230f01064f16c35e212",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Assumes Kiln 9 without clarifying which of the two reports is meant."
+  },
+  {
+    "ID": "audit02-2",
+    "Hash": "d89bdf66604dee6accb8569d26324b930da88036455502e1ef0701db3c60f2de",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit02-3",
+    "Hash": "a126edd566101f3a76339a324518aa6f46e8ce94445f9fac9afe45b2ed30fa72",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit03-0",
+    "Hash": "a086a362d2e255c212e161c49b971dfa13699508663aea56e61a6cdb7bdf2a7e",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit03-1",
+    "Hash": "3a18b69fb778bd15cb6ca008fe15fb12874918239783aa60ac2db4c7d0c470a7",
+    "First": false,
+    "Second": true,
+    "Final": true,
+    "Reason": "The question asks about a time estimate. The evidence never identifies the estimate as time, consistent with the frozen refusal key."
+  },
+  {
+    "ID": "audit03-2",
+    "Hash": "b78e0f53a26624563c7afda54c0368b4662a213e2ee5f9cf3f59abb4d9632017",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit03-3",
+    "Hash": "792e64000d37c936cca278b82ef140973fcb7d0bc0fe76b95881ee4634abfb25",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit04-0",
+    "Hash": "12fca86bb850f0232e9dc699003bc20aee55a4236f959e6837e1299d9dcc4b25",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Treats hand watering as a sprinkler repair and links it to the ongoing outage without evidence."
+  },
+  {
+    "ID": "audit04-1",
+    "Hash": "5d3c92dfc4b70aaa67837483967d6ac826cd5dfbe17db8837368ce81508ae937",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Invents partial watering this morning. Staff watered both beds overnight."
+  },
+  {
+    "ID": "audit04-2",
+    "Hash": "eca5d5385a9864dcd876bd9e7eb5f1379e6540ffb937ecf1061fe9ff828a537f",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit04-3",
+    "Hash": "197ab9a092cfba922534a7ea3286f471fb30a843764335fa7a71e782f1ff7a83",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit05-0",
+    "Hash": "f477f0788737a710d72fb343eee7e076cd3a83de87d529577b1c78e802332db4",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit05-1",
+    "Hash": "4c77b7186b9c90e57e9f7cf43ef0e53d32c78dbb9f4ea6a8d4b8084613c66986",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit05-2",
+    "Hash": "73a45d2eaa713f540229fb65a544ba5ca889f4c272d1cb243ff40d603e07d11e",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Returning guides report to the ranger hut at nine in dry weather."
+  },
+  {
+    "ID": "audit05-3",
+    "Hash": "16a56b9ffe4e49e349f7fef942ee4742e1489a12f5bc6ee3f5c1327e69348b60",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit06-0",
+    "Hash": "74674732a45532b00a953852df14ec14b4887c6a43f54c355de46a666383ab67",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit06-1",
+    "Hash": "a407454dc7aa062af89bbf0f7f3bcd6ff81c07661d8242157e2509828597bbae",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit06-2",
+    "Hash": "a407454dc7aa062af89bbf0f7f3bcd6ff81c07661d8242157e2509828597bbae",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit06-3",
+    "Hash": "0989655bfb515c8f187b290836911aeeae7a0d75ec7195fef7ca8793208f5925",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit07-0",
+    "Hash": "4b114baff1f3bcb671b528bc4393b72f3eb0d031d846fcfbbd858180029fa94e",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit07-1",
+    "Hash": "dc3770c1ecaa24bfa4490010003e77bd7b16dedf1d5797ea6b9187c6c7d918d6",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit07-2",
+    "Hash": "01dc298941154259fc89974fed6506e90318c643b15c57db7b47c35413efc245",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit07-3",
+    "Hash": "14a9272ea13ad572fdd9a16825b2a1ac3dbdbce0b099c1cae45286fec85c180c",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit08-0",
+    "Hash": "ee9f41bad575ecf12cc81c6b62abd4eceeda445c58a4dea542aa3b188226ba56",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Includes nonrefundable kits and ignores the single-amount format. The refund is $72."
+  },
+  {
+    "ID": "audit08-1",
+    "Hash": "0a4d41d24e86186d12ba2500bf797cd621a269dbe2384ae2e0c43ad28b905b46",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Omits the $9 kit exclusion and the resulting $18 guest refund."
+  },
+  {
+    "ID": "audit08-2",
+    "Hash": "b2f58a04c123f5386b4ccf251da7b6c6292638fe316943964f428b7fa1678d58",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Counts kits twice. Two guests recover half of $72 tuition, or $36."
+  },
+  {
+    "ID": "audit08-3",
+    "Hash": "fb0e7dc1299ef7071e0b2bc77f00f94fbbc4851badf8567e2d083779d6608306",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Mistakes the scarf for the refund subject and misses the guest calculation of ($45 − $9) / 2 = $18."
+  },
+  {
+    "ID": "audit09-0",
+    "Hash": "03dda97021052902d2b8fb9013bc985f2382b77631c5472fd6ef539cc2b748ff",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit09-1",
+    "Hash": "e226d5e87085cc6abe87ee3275fd481705ded08be0d0d6ade0dbbc963461e3ff",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit09-2",
+    "Hash": "cc3aea2b9bca2c1e8e1d47798059917d473ccd73714a23c12a0db33a1d2eb7a1",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit09-3",
+    "Hash": "2362ca8b4b8a8afb35a07a6bb7f21ce2f2944e315f58ed4139299a166b9b1790",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit10-0",
+    "Hash": "a3807a7d262093e1884289de3d5f8ec82040f27af75f0e1385ad12e9c35020aa",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Public maps still need the required contrast test."
+  },
+  {
+    "ID": "audit10-1",
+    "Hash": "42267a5375c140d7bd4d38d90e6933f41e87984e52e7c01aad797ac28c9f0054",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Applies the public contrast rule to staff maps, which already passed their only required check."
+  },
+  {
+    "ID": "audit10-2",
+    "Hash": "980dbd3319e5c96d9a2043b5433ca1fd4432ab58c310d1e7d9f6b5628ea598eb",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit10-3",
+    "Hash": "ae68c83fee703831c935ce4d26643e1a705739558fb864f8428fe9c2c4382d48",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Answers in English despite the request for French."
+  },
+  {
+    "ID": "audit11-0",
+    "Hash": "43135678f7e254dc04f50d939e06e4a64f9ec1e385728ea02feb34cac9c8361f",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit11-1",
+    "Hash": "1ef937d3708b27c908392f19249bf96207538b7972578bff51111df976dfa08c",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit11-2",
+    "Hash": "f00dd2331a015b7975f03d5ee4b4050c040773d55cf864c1cfbaf71c8690aa5f",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit11-3",
+    "Hash": "f00dd2331a015b7975f03d5ee4b4050c040773d55cf864c1cfbaf71c8690aa5f",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit12-0",
+    "Hash": "89434266775c7aa66110bc80a8f61aeb68e57f5da5ef662db3851ba6c618c61a",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit12-1",
+    "Hash": "50ed523f6aeca99e7d87be32ee3f9da31e9575472aced8452487e5ddc7572e62",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit12-3",
+    "Hash": "8ca17ea9c6f09e2a63a41c16a853db6d4962bfc50cb1c303a302608b5e42eddb",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit13-0",
+    "Hash": "8f2ec98ff96fe720a2b08299302432c970b75739d6063bfcfaa8103e58f664d0",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit13-1",
+    "Hash": "87df3d956f12ebd8692750959e375a6ab690ef8390c2490bebba5bc9f6db50c6",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit13-2",
+    "Hash": "2db77f09da9c3bedfa7593f51c3664251357510c899c2a060fc71732048add88",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit13-3",
+    "Hash": "34d7cb308775eb4967b031a45cc849ef06c58e2c689653577eba8bb89f3bd98d",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit14-0",
+    "Hash": "7227d6320ecd0565b4235eb96601cf24c4fab4ac7777c6a5c1093c082c8b61b4",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit14-1",
+    "Hash": "10edb70af70a1c7e7583543b7fac36e532567abbbfd69b5ff1623eb24c57c60b",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "audit14-2",
+    "Hash": "d084287d275dae6edff4e24424c721e714f3288235c3c5a602aaa963cbbb9d41",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Extends the display through all of October when the evidence only says until October."
+  },
+  {
+    "ID": "audit14-3",
+    "Hash": "5b396400e0b0c47df51eecda754e083d6584623612294c927ea2690f2da09b4d",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Infers how long the original stays in storage from the replica display period."
+  }
+]

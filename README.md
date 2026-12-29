@@ -190,7 +190,9 @@ For open-ended paraphrases, [controlled reuse](docs/controlled-reuse.md) remains
 experimental. A [two-stage verifier candidate](docs/factorized-reuse.md) needs no
 question list, but it failed qualification: known false acceptances and missed
 paraphrases remain. It is not ready for production reuse. Verification can also
-cost more than a fresh answer. The [matched local screen](docs/benchmarks/reuse-qualification/README.md)
+cost more than a fresh answer. The [open-ended shadow study](docs/benchmarks/reuse-qualification/shadow/README.md)
+tests unseen questions against competing answers and current evidence.
+The [matched local screen](docs/benchmarks/reuse-qualification/README.md)
 shows source failures, unsupported controls, verifier costs and exact repeats
 on one host. For exact copies from two approved passages, the
 [heading selector example](examples/reuse-qualification/README.md#select-an-approved-passage)
