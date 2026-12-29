@@ -99,3 +99,21 @@ func TestRequestCannotAddressAnotherPerson(t *testing.T) {
 		}
 	}
 }
+
+func TestLookupActIsIndependentOfSubject(t *testing.T) {
+	d := questions.Definition{Topic: "onboarding duties", Terms: []string{"onboarding", "duties", "who", "why", "when", "where"}, Concepts: []questions.Concept{{Name: "designer"}, {Name: "engineer"}}}
+	topic, err := questions.Compile(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, q := range []string{"Who is the designer?", "Who's our engineer?", "Please, am I the engineer?", "When is designer onboarding?", "Where is the designer?", "Why is the designer here?", "Can I be the engineer?", "Does the designer have onboarding duties?", "Please give the designer instructions"} {
+		if got := topic.Normalize(q); got.Status != "unsupported" || got.Question != "" {
+			t.Errorf("misread %q as %+v", q, got)
+		}
+	}
+	for _, q := range []string{"What are the designer's duties?", "Could you please show me the designer duties?", "May I see the designer procedure?", "Designer onboarding"} {
+		if got := topic.Normalize(q); got.Status != "matched" {
+			t.Errorf("unexpected refusal %q", q)
+		}
+	}
+}

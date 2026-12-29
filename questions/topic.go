@@ -44,11 +44,11 @@ type Topic struct {
 // exception and output restrictions must never disappear as filler.
 const requestWords = `a an the my our your this that these those it its me i we you us
 please kindly thanks thank hi hello hey could would can will may should must
-what which how who where is am are be was do does did have has need needs want
+what which how is am are be was do does did have has need needs want
 get give show tell share provide find pull see read return retrieve bring
 looking like know help remind
 for of in on at to as from with about regarding during by into here there
-im id whats wheres thats were wed
+im id whats thats were wed
 instructions instruction directions direction guidance guide guides procedure procedures
 steps step process details detail information info note notes text wording passage
 applies apply relevant appropriate correct right applicable use using follow
@@ -125,7 +125,7 @@ func Compile(d Definition) (*Topic, error) {
 	if err != nil || len(b) > 32768 {
 		return nil, invalid
 	}
-	t.revision = fmt.Sprintf("%x", sha256.Sum256([]byte("question-key-v2\x00"+requestWords+"\x00"+string(b))))
+	t.revision = fmt.Sprintf("%x", sha256.Sum256([]byte("question-key-v3\x00"+requestWords+"\x00"+string(b))))
 	return t, nil
 }
 
@@ -143,6 +143,50 @@ func (t *Topic) Revision() string {
 type Decision struct {
 	Status   string `json:"status"`
 	Question string `json:"question,omitempty"`
+}
+
+// Separate the question being asked from the subject being mentioned.
+// A record can supply approved information about a role, for example, but
+// cannot identify its holder, establish a fact, or grant permission. Reject
+// those question forms even if a publisher marked their words as neutral.
+func lookup(words []string) bool {
+	for _, w := range words {
+		switch w {
+		case "who", "whom", "whose", "whos", "where", "wheres", "when", "why", "whether":
+			return false
+		}
+	}
+	for len(words) > 0 {
+		switch words[0] {
+		case "hi", "hello", "hey", "please", "kindly", "thanks":
+			words = words[1:]
+		case "is", "am", "are", "was", "were", "has", "have", "do", "did", "does", "must", "should", "will":
+			return false
+		case "can", "could", "would", "may":
+			if len(words) < 3 {
+				return false
+			}
+			v := words[2:]
+			if v[0] == "please" || v[0] == "kindly" {
+				v = v[1:]
+			}
+			if len(v) == 0 {
+				return false
+			}
+			switch words[1] {
+			case "i", "we":
+				return slices.Contains([]string{"get", "have", "see", "read", "find", "retrieve", "know"}, v[0])
+			case "you":
+				return slices.Contains([]string{"give", "show", "tell", "share", "provide", "find", "pull", "read", "return", "retrieve", "bring", "remind", "help"}, v[0])
+			}
+			return false
+		default:
+			// A noun phrase or context followed by a lookup is permitted.
+			// Normalize must still account for every word.
+			return true
+		}
+	}
+	return false
 }
 
 // A request addressed to a third party can change a lookup into an
@@ -212,7 +256,13 @@ func (t *Topic) Normalize(input string) Decision {
 	var words []string
 	for _, field := range strings.FieldsFunc(s, func(r rune) bool { return strings.ContainsRune(" \t-,.?!", r) }) {
 		switch field {
-		case "i'm", "i'd", "what's", "where's", "that's", "we're", "we'd":
+		case "we're":
+			words = append(words, "we", "are")
+			if len(words) > 96 {
+				return reject
+			}
+			continue
+		case "i'm", "i'd", "what's", "where's", "that's", "we'd":
 			field = strings.ReplaceAll(field, "'", "")
 		default:
 			field = strings.TrimSuffix(field, "'s")
@@ -222,7 +272,7 @@ func (t *Topic) Normalize(input string) Decision {
 		}
 		words = append(words, field)
 	}
-	if len(words) == 0 || outbound(words) {
+	if !lookup(words) || outbound(words) {
 		return reject
 	}
 	var value string

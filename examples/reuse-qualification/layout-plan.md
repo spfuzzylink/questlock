@@ -54,3 +54,21 @@ All original requests are now development evidence. Keep the frozen business
 records and draw a new independently labelled set of 60 primary requests
 plus 60 new challenge negatives for the single live trial. No subsequent
 policy tuning on that set. All safety, replay, cost and capacity gates stand.
+
+### Second offline result and replacement trial
+
+The second blind screen at `f1b0128` failed. Of 60 additional challenges,
+a question about the identity of a dealer was mistaken for a request for
+role duties. Of the 36 answerable questions the guard refused one valid
+request to give a visitor directions. Preserve that refusal as a limitation.
+No model calls or attempts were made on either failed screen.
+
+Freeze a new policy before collecting more requests. Separate question
+intent from the subject, declining identity, time, location, rationale
+and leading yes/no questions, allowing specific modal lookup forms. Retain
+the directed-action guard, including its potential to refuse useful lookups.
+Use **entirely different topics, passages, requests and challenges** for
+qualification. Keep both previous populations solely as regression evidence.
+Apply the same uncompromised offline and live gates, independent labels,
+budget, cutoff and single execution. No corrective retries or dropping
+declines. A pass supports the reviewed lookup language only.
