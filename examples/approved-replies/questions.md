@@ -130,6 +130,13 @@ func lookup(ctx context.Context, local passage.Local, d questions.Definition,
 }
 ```
 
+This example uses `FromBodies`, which asks the model to check whether a
+unique supported answer exists. The [final comparison](../../docs/benchmarks/reuse-qualification/bound.md)
+instead used `FromExhaustiveBodies` with a different selection prompt.
+That research contract requires the publisher to guarantee exactly one
+complete answer for each recognized subject before selection. Its measured
+quality does not apply to the general `FromBodies` example.
+
 Use this helper only after authorizing **all three** alternatives and
 selecting the correct topic. The two-value CLI vocabulary is a parsing
 demo. For three-way examples see the
