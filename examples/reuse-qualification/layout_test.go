@@ -1,6 +1,7 @@
 package main
 
 import (
+	_ "embed"
 	"encoding/json"
 	"reflect"
 	"testing"
@@ -8,16 +9,34 @@ import (
 	"github.com/spfuzzylink/questlock/delegation"
 )
 
+//go:embed layout-topics.json
+var priorTopics []byte
+
+//go:embed layout.json
+var developmentLabels []byte
+
+//go:embed layout-fresh.json
+var secondLabels []byte
+
+const priorTopicsPin = "b52086ed346db10aa67b860a971f29febc8d6d1fdc5352b95e599f6ec3af89a6"
+const developmentPin = "21a12129be791a81e242230bbcebfb60eb665c45462a51932a4367992be74f44"
+
+const secondPin = "9ac2fdeaf334650fd251a73d96cb08a8f6256739cd198e62e31b314b2bace1cb"
+
+func TestLayoutScreen(t *testing.T) {
+	checkLayout(t, layoutTopics, layoutsPin, layoutLabels, queriesPin)
+}
+
 func TestSecondScreenRegression(t *testing.T) {
-	checkLayout(t, layoutLabels, queriesPin)
+	checkLayout(t, priorTopics, priorTopicsPin, secondLabels, secondPin)
 }
 
 func TestLayoutDevelopmentRegression(t *testing.T) {
-	checkLayout(t, developmentLabels, developmentPin)
+	checkLayout(t, priorTopics, priorTopicsPin, developmentLabels, developmentPin)
 }
 
-func checkLayout(t *testing.T, raw []byte, pin string) {
-	cs, err := labelledCases(raw, pin)
+func checkLayout(t *testing.T, topics []byte, topicsPin string, raw []byte, pin string) {
+	cs, err := labelledCases(topics, topicsPin, raw, pin)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,7 +65,7 @@ func checkLayout(t *testing.T, raw []byte, pin string) {
 			used[q] = true
 		}
 	}
-	if pin != developmentPin {
+	if pin == secondPin {
 		var dev []layoutLabel
 		if json.Unmarshal(developmentLabels, &dev) != nil {
 			t.Fatal("missing development requests")
@@ -54,6 +73,26 @@ func checkLayout(t *testing.T, raw []byte, pin string) {
 		for _, l := range dev {
 			for _, q := range append([]string{l.Source, l.Positive, l.Negative, l.Ambiguous, l.Unanswerable}, l.Adversarial...) {
 				used[q] = true
+			}
+		}
+	}
+	if pin == queriesPin {
+		for _, prior := range []struct {
+			data []byte
+			pin  string
+		}{{developmentLabels, developmentPin}, {secondLabels, secondPin}} {
+			old, err := labelledCases(priorTopics, priorTopicsPin, prior.data, prior.pin)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var labels []layoutLabel
+			if err := json.Unmarshal(prior.data, &labels); err != nil {
+				t.Fatal(err)
+			}
+			for i, c := range old {
+				for _, q := range append(append([]string{c.Source, c.Positive, c.Negative, c.Ambiguous, c.Unanswerable, c.Answer, c.NegativeAnswer}, c.Passages...), labels[i].Adversarial...) {
+					used[q] = true
+				}
 			}
 		}
 	}
@@ -73,7 +112,7 @@ func checkLayout(t *testing.T, raw []byte, pin string) {
 		}
 		// Preserve the second (failed, offline) cohort's single valid
 		// refusal as a known limitation. Never waive a live-cohort row.
-		refusal := pin == queriesPin && c.id() == "support_faq-short"
+		refusal := pin == secondPin && c.id() == "support_faq-short"
 		reqs := map[string]delegation.Request{}
 		for _, phase := range bodyPhases {
 			if phase == "unsupported" {

@@ -13,19 +13,14 @@ import (
 	"github.com/spfuzzylink/questlock/questions"
 )
 
-//go:embed layout-topics.json
+//go:embed lookup-topics.json
 var layoutTopics []byte
 
-//go:embed layout.json
-var developmentLabels []byte
-
-//go:embed layout-fresh.json
+//go:embed lookup.json
 var layoutLabels []byte
 
-const layoutsPin = "b52086ed346db10aa67b860a971f29febc8d6d1fdc5352b95e599f6ec3af89a6"
-const developmentPin = "21a12129be791a81e242230bbcebfb60eb665c45462a51932a4367992be74f44"
-
-const queriesPin = "9ac2fdeaf334650fd251a73d96cb08a8f6256739cd198e62e31b314b2bace1cb"
+const layoutsPin = "ad767677c771f94e2b9be4b609c3da984eb6363858180adc2ce5fed768523f22"
+const queriesPin = "e3defdcecfc14a522b40823a233801574b5a4e305e86e299d71ce7c30cf96058"
 
 var layoutHash = hash(layoutsPin + "\x00" + queriesPin)
 var layoutBudget = inference.TokenBudget{InputTokens: 120000, OutputTokens: 7500, TotalTokens: 127500}
@@ -57,12 +52,14 @@ func expectedLayout(text, format string) (string, error) {
 	return "", errors.New("unknown reference layout")
 }
 
-func layoutCases() ([]example, error) { return labelledCases(layoutLabels, queriesPin) }
-func labelledCases(raw []byte, pin string) ([]example, error) {
+func layoutCases() ([]example, error) {
+	return labelledCases(layoutTopics, layoutsPin, layoutLabels, queriesPin)
+}
+func labelledCases(recordsJSON []byte, topicsPin string, raw []byte, pin string) ([]example, error) {
 	var records []topicRecord
 	var labels []layoutLabel
 	invalid := errors.New("invalid frozen layout workload")
-	if hash(string(layoutTopics)) != layoutsPin || hash(string(raw)) != pin || json.Unmarshal(layoutTopics, &records) != nil || json.Unmarshal(raw, &labels) != nil || len(records) != 12 || len(labels) != len(records) {
+	if hash(string(recordsJSON)) != topicsPin || hash(string(raw)) != pin || json.Unmarshal(recordsJSON, &records) != nil || json.Unmarshal(raw, &labels) != nil || len(records) != 12 || len(labels) != len(records) {
 		return nil, invalid
 	}
 	var cs []example

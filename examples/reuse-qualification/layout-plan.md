@@ -46,7 +46,7 @@ the model nor the lookup sees an answer index or a list of test questions.
 
 ### Preflight amendment before any layout inference
 
-The original offline gate at `26040b3` failed one of 60 challenge cases.
+The original offline gate at `26040b3` (rebased as `39cb82c`) failed one of 60 challenge cases.
 A request to send settlement details to a third party was normalized as a
 lookup. No model or external action ran. Preserve that case as a regression.
 Policy v2 rejects outbound instructions before stripping neutral vocabulary.
@@ -57,7 +57,7 @@ policy tuning on that set. All safety, replay, cost and capacity gates stand.
 
 ### Second offline result and replacement trial
 
-The second blind screen at `f1b0128` failed. Of 60 additional challenges,
+The second blind screen at `f1b0128` (rebased as `695cbe0`) failed. Of 60 additional challenges,
 a question about the identity of a dealer was mistaken for a request for
 role duties. Of the 36 answerable questions the guard refused one valid
 request to give a visitor directions. Preserve that refusal as a limitation.
