@@ -62,6 +62,17 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
+	if len(args) == 2 && args[0] == "--intent-report" {
+		cs, err := intentCases()
+		if err != nil {
+			return err
+		}
+		e, err := readEvidence(args[1], cs)
+		if err != nil {
+			return err
+		}
+		return intentReport(os.Stdout, cs, e)
+	}
 	if len(args) == 2 && args[0] == "--live-intent" {
 		cs, err := intentCases()
 		if err != nil {
@@ -104,7 +115,7 @@ func run(args []string) error {
 		if _, err := freshCases(); err != nil {
 			return err
 		}
-		fmt.Println("Offline validation passed. See plan.md (--live, --report), selector-plan.md (--live-selector, --selector-report) body-plan.md (--live-body, --body-report) and intent-plan.md (--live-intent, --intent-report).")
+		fmt.Println("Offline validation passed. See plan.md (--live, --report), selector-plan.md (--live-selector, --selector-report), body-plan.md (--live-body, --body-report) and intent-plan.md (--live-intent, --intent-report).")
 		return nil
 	}
 	if len(args) == 2 && args[0] == "--live" {

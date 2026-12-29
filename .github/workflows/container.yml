@@ -162,6 +162,9 @@ jobs:
             docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges \
               --memory=256m --cpus=1 --pids-limit=128 \
               --tmpfs /data:rw,nosuid,nodev,noexec,size=64m,mode=1777 "$image" reply quest
+            docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges \
+              --memory=256m --cpus=1 --pids-limit=128 \
+              --tmpfs /data:rw,nosuid,nodev,noexec,size=64m,mode=1777 "$image" question quest
           fi
           if python3 -c 'import sys; sys.exit(tuple(map(int, sys.argv[1].split("."))) < (0, 14, 0))' "$RELEASE_VERSION"; then
             docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges \

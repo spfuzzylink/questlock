@@ -13,7 +13,9 @@ use the [capacity dispatcher](capacity-routing.md). It is additive to this
 coordinator: keep your approved model and quality checks, and choose when or
 where new work can start.
 
-For approved wording selected by trusted application facts, the
+For questions within a reviewed business topic, [prepare one request per
+deciding concept](../examples/approved-replies/questions.md) and use the
+ordinary scoped exact cache. For approved wording selected by trusted application facts, the
 [replies package](../examples/approved-replies/README.md) runs entirely
 in process. It requires no broker, provider or model.
 

@@ -16,6 +16,10 @@ missing, an agent can ask for that one detail before giving instructions.
 The caller still owns authorization, fact accuracy, catalog review, and
 the decision to send. Never promote a model's guess to a trusted fact.
 
+For different phrasings inside a reviewed topic, see
+[question keys](questions.md). That check prepares a lookup from a
+request. It cannot establish ticket facts or permissions.
+
 ## How
 
 Try the self-contained demo with `questlock reply quest`. To use the

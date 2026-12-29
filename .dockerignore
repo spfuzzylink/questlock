@@ -88,6 +88,9 @@ worker/**
 !revision/
 revision/**
 !revision/*.go
+!questions/
+questions/**
+!questions/*.go
 !replies/
 replies/**
 !replies/*.go

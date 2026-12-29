@@ -16,6 +16,7 @@ COPY delegation/ ./delegation/
 COPY worker/ ./worker/
 COPY outcomes/ ./outcomes/
 COPY revision/ ./revision/
+COPY questions/ ./questions/
 COPY replies/ ./replies/
 COPY edge/ ./edge/
 COPY systemone/ ./systemone/

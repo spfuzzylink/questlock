@@ -1,7 +1,8 @@
 # Audit an experimental reuse decision
 
-This example measures the [factorized verifier](../../docs/factorized-reuse.md), a [heading selection policy](selector-plan.md) and a
-[body-dependent policy](body-plan.md) with a scoped
+This example measures the [factorized verifier](../../docs/factorized-reuse.md), a
+[heading selection policy](selector-plan.md), a [body-dependent policy](body-plan.md)
+and [question keys](intent-plan.md) with a scoped
 broker and a local Ollama server. It makes no change to production
 routing. Read the [frozen plan](plan.md), [capacity amendment](continuation.md)
 and [retained results](../../docs/benchmarks/reuse-qualification/README.md)
@@ -23,7 +24,7 @@ go run ./examples/reuse-qualification --selector-report docs/benchmarks/reuse-qu
 go run ./examples/reuse-qualification --body-report docs/benchmarks/reuse-qualification/body-observations.json
 ```
 
-The first command checks all three embedded workloads and their request configurations.
+The first command checks all four embedded workloads and their request configurations.
 The reporter accepts the runner's canonical JSON with optional whitespace.
 It checks population order, worker assignment, routes, recorded outcomes, exact
 identity, receipt reuse, usage bounds and matched arms. A valid file can describe
@@ -110,7 +111,9 @@ go run ./examples/reuse-qualification --live /absolute/new/private-run
 
 The separate heading and body experiments use `--live-selector` and
 `--live-body` respectively in place of `--live`. Each needs its own approval
-and a new private directory. All three populations have been consumed.
+and a new private directory. The [question key experiment](intent-plan.md)
+uses `--live-intent` under the same approval requirements. All four
+populations have been consumed.
 The [body screen](../../docs/benchmarks/reuse-qualification/body.md) stopped
 early and failed. None of the live commands run as part of the tests.
 

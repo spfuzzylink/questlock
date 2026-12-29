@@ -43,6 +43,8 @@ Usage:
   questlock revise plan --request PATH [--broker URL]
   questlock revise run --request PATH [--broker URL] [--timeout 2m]
   questlock revise quest
+  questlock question --topic PATH --input PATH
+  questlock question quest
   questlock reply --catalog PATH --scope NAME [--fact key=value ...] [--candidate PATH]
   questlock reply quest
   questlock worker run --request PATH [--broker URL] [--allow-paid]
@@ -119,6 +121,8 @@ func run(args []string) error {
 			return errors.New("invalid config watchdog invocation")
 		}
 		return configguard.Watch(args[1])
+	case "question":
+		return questionCommandIO(args[1:], os.Stdout, os.Stderr)
 	case "reply":
 		return replyCommandIO(args[1:], os.Stdout, os.Stderr)
 	case "revise":

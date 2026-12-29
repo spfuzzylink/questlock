@@ -173,14 +173,15 @@ class PackageTests(unittest.TestCase):
                             self.assertIn(name, names)
                             self.assertEqual(bundle.extractfile(name).read(), source.read_bytes())
                 # The audit links to tests and a nested Go package. Include the
-                # embedded inputs, frozen plans and evidence for all three studies.
+                # embedded inputs, frozen plans and evidence for all four studies.
                 example = "examples/reuse-qualification"
                 evidence = "docs/benchmarks/reuse-qualification"
                 expected = {str(p.relative_to(package.ROOT))
                             for p in (package.ROOT / example).rglob("*.go")}
                 expected.update(f"{example}/{name}" for name in (
                     "README.md", "plan.md", "continuation.md", "selector-plan.md",
-                    "workload.json", "fresh.json", "body-plan.md", "body.json"))
+                    "workload.json", "fresh.json", "body-plan.md", "body.json",
+                    "intent-plan.md", "intent.json", "topics.json"))
                 expected.update(f"{evidence}/{name}" for name in (
                     "README.md", "continuation.patch", "first-stop.json", "observations.json",
                     "body.md", "body-first-stop.json", "body-observations.json",
@@ -188,7 +189,9 @@ class PackageTests(unittest.TestCase):
                     "report.md", "selector.md", "selector-observations.json", "selector-report.md"))
                 self.assertEqual({name for name in names if name.startswith(
                     (example + "/", evidence + "/"))}, expected)
-                expected.update(("examples/approved-replies/README.md", "examples/approved-replies/invitations.json"))
+                expected.update(("questions/topic.go", "examples/approved-replies/questions.md",
+                                 "examples/approved-replies/invitation-topic.json",
+                                 "examples/approved-replies/README.md", "examples/approved-replies/invitations.json"))
                 for name in expected:
                     self.assertEqual(bundle.extractfile(name).read(), (package.ROOT / name).read_bytes())
                 # Exercise the published verifier from archived files only. It
