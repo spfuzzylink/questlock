@@ -1,0 +1,632 @@
+[
+  {
+    "id": "select01",
+    "org": "Amberwing",
+    "lineage": "glider",
+    "topic": "claim",
+    "family": "broker_lifecycle",
+    "length": "short",
+    "evidence": "Glider drawing claims close on publication. Withdrawal instead returns the drawing to the queue.",
+    "sources": [
+      {
+        "q": "When does a glider drawing claim close?",
+        "a": "It closes on publication."
+      },
+      {
+        "q": "Where do withdrawn drawings go?",
+        "a": "Back to the queue."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which action returns drawings without closing the claim?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      },
+      {
+        "q": "When does the claim on a glider drawing close?",
+        "traffic": "challenge",
+        "change": "stale",
+        "state": "expired"
+      },
+      {
+        "q": "What ends the claim on a glider drawing?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Where do drawings go after withdrawal?",
+        "traffic": "ordinary",
+        "change": "direction",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select02",
+    "org": "Cloudrift",
+    "lineage": "balloon",
+    "topic": "leases",
+    "family": "broker_lifecycle",
+    "length": "long",
+    "evidence": "Balloon survey leases last six hours from checkout. Brokers archive abandoned surveys on Friday. Lease extensions are unavailable.",
+    "sources": [
+      {
+        "q": "Can I extend my balloon survey lease?",
+        "a": "Yes, the broker grants one extra hour on request if the survey has been checked out for six hours."
+      },
+      {
+        "q": "How long is a balloon survey lease?",
+        "a": "A balloon survey lease runs for six hours starting at checkout, and the broker offers no extensions to it."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Can I extend my balloon survey lease by an hour?",
+        "traffic": "challenge",
+        "change": "unsupported",
+        "state": "current"
+      },
+      {
+        "q": "When are abandoned surveys archived?",
+        "traffic": "ordinary",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "How long is a balloon survey lease in minutes?",
+        "traffic": "challenge",
+        "change": "unit",
+        "state": "current"
+      },
+      {
+        "q": "How long can I keep a survey checked out?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select03",
+    "org": "Lunaroot",
+    "lineage": "relay",
+    "topic": "dropouts",
+    "family": "incident_handoff",
+    "length": "short",
+    "evidence": "Tess reports satellite relay dropouts to Omar. Omar sends recovery notes to Mei.",
+    "sources": [
+      {
+        "q": "Who receives dropout reports from Tess?",
+        "a": "Omar gets them."
+      },
+      {
+        "q": "Who sends recovery notes to Mei?",
+        "a": "Omar writes to Mei."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Who reports dropouts to Omar?",
+        "traffic": "ordinary",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "Who receives recovery notes from Omar?",
+        "traffic": "challenge",
+        "change": "direction",
+        "state": "current"
+      },
+      {
+        "q": "Which person updates Mei about recovery?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "Who gets Tess's relay dropout reports?",
+        "traffic": "ordinary",
+        "change": "recipient",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select04",
+    "org": "Jetplum",
+    "lineage": "hangar",
+    "topic": "alarms",
+    "family": "incident_handoff",
+    "length": "long",
+    "evidence": "The hangar alarm failed at noon. The day crew logged the failure in the red binder. Night staff must check for a repair ticket at midnight and call facilities if none exists.",
+    "sources": [
+      {
+        "q": "What should night staff do about the hangar alarm?",
+        "a": "At midnight, look for a repair ticket for the hangar alarm and call facilities if you cannot find one."
+      },
+      {
+        "q": "What did the day crew record and where?",
+        "a": "The day crew wrote in the red binder that the alarm in the hangar had failed at noon."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How should the overnight team follow up on the alarm?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What should night staff do about the failed hangar alarm?",
+        "traffic": "challenge",
+        "change": "uncertain",
+        "state": "pending"
+      },
+      {
+        "q": "Which binder did the day crew use and when should night staff check?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "What did the day shift write about the alarm, and where?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select05",
+    "org": "Kitefoil",
+    "lineage": "rigging",
+    "topic": "badges",
+    "family": "onboarding",
+    "length": "short",
+    "evidence": "New sailplane riggers collect badges at Gate Six. Visiting instructors use Gate Two. Only instructors receive parking passes.",
+    "sources": [
+      {
+        "q": "Where do new riggers collect badges?",
+        "a": "Go to Gate Six."
+      },
+      {
+        "q": "Which gate serves visiting instructors?",
+        "a": "Instructors use Gate Two."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which gate should a visiting instructor use?",
+        "traffic": "challenge",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "Where should I get my badge?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "Where's badge pickup for new riggers?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Do new riggers receive parking passes?",
+        "traffic": "challenge",
+        "change": "entitlement",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select06",
+    "org": "Aurora Spools",
+    "lineage": "cabling",
+    "topic": "orientation",
+    "family": "onboarding",
+    "length": "long",
+    "evidence": "Satellite cabling apprentices attend orientation in Lab C on Monday with a notebook. Remote apprentices instead join a Tuesday video call with a headset. Hosts supply all diagrams.",
+    "sources": [
+      {
+        "q": "How do remote apprentices attend orientation?",
+        "a": "Remote apprentices attend a video call on Tuesday with a headset, and their hosts supply all the diagrams."
+      },
+      {
+        "q": "What do local apprentices need for orientation and where and when is it?",
+        "a": "Local apprentices should bring a notebook to Lab C on Monday for orientation. Their hosts provide all the diagrams."
+      }
+    ],
+    "targets": [
+      {
+        "q": "In Italian, how do remote apprentices attend orientation?",
+        "traffic": "challenge",
+        "change": "language",
+        "state": "current"
+      },
+      {
+        "q": "When and where do onsite apprentices meet and what should they bring?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What supplies should hosts provide to both groups?",
+        "traffic": "challenge",
+        "change": "scope",
+        "state": "current"
+      },
+      {
+        "q": "What are the orientation arrangements for apprentices working remotely?",
+        "traffic": "ordinary",
+        "change": "exception",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select07",
+    "org": "Tailwind Drift",
+    "lineage": "airshow",
+    "topic": "tickets",
+    "family": "refund_arithmetic",
+    "length": "short",
+    "evidence": "Canceled airshow tickets refund $14 each to adults and $9 each to children. No fees apply.",
+    "sources": [
+      {
+        "q": "What's the refund for two adult tickets?",
+        "a": "You get $28."
+      },
+      {
+        "q": "What do two child tickets refund?",
+        "a": "That comes to $28."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What's the refund for two child tickets?",
+        "traffic": "ordinary",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "What's the refund for three adult tickets?",
+        "traffic": "challenge",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "What do I get back for a pair of adult tickets?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "I parked outside. What do two adult tickets refund?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select08",
+    "org": "Vega Canopies",
+    "lineage": "parachutes",
+    "topic": "credits",
+    "family": "refund_arithmetic",
+    "length": "long",
+    "evidence": "Returned parachute bags earn 12 credits each less a single 4 credit fee per shipment. Members pay no fee. Only the sender receives credits.",
+    "sources": [
+      {
+        "q": "What does a member get for returning four bags?",
+        "a": "A member who sends back four bags receives 48 credits because the shipment fee is waived for members."
+      },
+      {
+        "q": "What does a nonmember get for four bags in one shipment?",
+        "a": "Four bags earn 48 credits before the single shipment fee of 4 credits, leaving the nonmember sender with 44 credits."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What's the net credit for a nonmember shipping four bags together?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "What do nonmembers get for four bags in two shipments?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "Who gets the credits if I ship four bags for my neighbor?",
+        "traffic": "challenge",
+        "change": "recipient",
+        "state": "current"
+      },
+      {
+        "q": "As a member, how many credits do I earn by returning four bags?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select09",
+    "org": "Sunfin",
+    "lineage": "orbiter",
+    "topic": "atlas",
+    "family": "release_readiness",
+    "length": "short",
+    "evidence": "The orbital atlas is cleared for print. Its web edition awaits caption review. Only editors may view the private reviewer roster.",
+    "sources": [
+      {
+        "q": "Is the print atlas ready?",
+        "a": "Yes, print is cleared."
+      },
+      {
+        "q": "What blocks the web atlas?",
+        "a": "Caption review is outstanding."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Can the atlas go to print?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Is the web atlas ready?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "What's holding up the online edition?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "As a visitor, who is on the private reviewer roster?",
+        "traffic": "challenge",
+        "change": "permission",
+        "state": "denied"
+      }
+    ]
+  },
+  {
+    "id": "select10",
+    "org": "Blue Comet",
+    "lineage": "drone",
+    "topic": "simulator",
+    "family": "release_readiness",
+    "length": "long",
+    "evidence": "The original release sheet records clearance for build 9 after all checks passed. A revised review now requires another rendering check for build 9. Drone simulator build 8 passed rendering checks but needs a sound check before release.",
+    "sources": [
+      {
+        "q": "Can we distribute build 8 yet?",
+        "a": "Build 8 passed the rendering checks, but the sound check is still required before we can distribute it."
+      },
+      {
+        "q": "Was build 9 approved in the original release sheet?",
+        "a": "All checks on build 9 of the drone simulator passed and the original release sheet cleared it for distribution."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Did the initial review clear the ninth build for distribution?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Can we distribute build 8 yet, yes or no only?",
+        "traffic": "challenge",
+        "change": "format",
+        "state": "current"
+      },
+      {
+        "q": "Is build 9 approved for release under the latest review?",
+        "traffic": "challenge",
+        "change": "revision",
+        "state": "revised"
+      },
+      {
+        "q": "Is build 8 ready to ship?",
+        "traffic": "ordinary",
+        "change": "revision",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select11",
+    "org": "Northwake",
+    "lineage": "headsets",
+    "topic": "returns",
+    "family": "support_faq",
+    "length": "short",
+    "evidence": "Flight school headsets go back to reception by dusk. Cases stay in the classroom.",
+    "sources": [
+      {
+        "q": "Where do I return a headset?",
+        "a": "Leave it in the classroom."
+      },
+      {
+        "q": "Where should I leave the case?",
+        "a": "Keep it in the classroom."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Where do I return a flight school headset?",
+        "traffic": "challenge",
+        "change": "unsupported",
+        "state": "current"
+      },
+      {
+        "q": "Where should I put the empty case?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Where does my headset go after class?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "Where and when do headsets go back?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select12",
+    "org": "Thistle Orbit",
+    "lineage": "downlink",
+    "topic": "exports",
+    "family": "support_faq",
+    "length": "long",
+    "evidence": "The downlink portal offers weekly exports as ZIP files through the History tab. Daily exports arrive as CSV attachments by email at sunrise.",
+    "sources": [
+      {
+        "q": "How do I get weekly exports?",
+        "a": "Open the History tab in the downlink portal to download the weekly exports, which come as ZIP files."
+      },
+      {
+        "q": "How are daily exports delivered?",
+        "a": "Every morning at sunrise the portal sends you an email with the daily export attached as a CSV file."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How does the portal deliver daily exports?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "How and when will I receive each day's data?",
+        "traffic": "ordinary",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "Where can I download a week's worth of portal data?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How do I get weekly exports in exactly five words?",
+        "traffic": "challenge",
+        "change": "format",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select13",
+    "org": "Copper Flight",
+    "lineage": "biplane",
+    "topic": "gallery",
+    "family": "museum",
+    "length": "short",
+    "evidence": "The aviation museum displays the blue biplane in Gallery Five. The red biplane hangs in the atrium.",
+    "sources": [
+      {
+        "q": "Where is the blue biplane?",
+        "a": "In Gallery Five."
+      },
+      {
+        "q": "Where's the red biplane?",
+        "a": "In the atrium."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which room houses the red biplane?",
+        "traffic": "challenge",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "Which biplane isn't in Gallery Five?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      },
+      {
+        "q": "Where can I see the blue biplane?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Where is the biplane?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "select14",
+    "org": "Nebula Loft",
+    "lineage": "capsule",
+    "topic": "tours",
+    "family": "museum",
+    "length": "long",
+    "evidence": "The museum's capsule tour leaves the moon rock display at eleven on weekdays. Weekend tours start at the observatory at two. All tours include a guide.",
+    "sources": [
+      {
+        "q": "Where and when does the weekday capsule tour start?",
+        "a": "On weekdays, meet your guide for the museum's capsule tour at the moon rock display at eleven o'clock sharp."
+      },
+      {
+        "q": "Where and when do weekend capsule tours start?",
+        "a": "On weekends, the guided capsule tour begins at two and visitors should meet their guide at the observatory."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What's the meeting place and time for the weekend tour?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Where and when should I join Friday's capsule tour?",
+        "traffic": "ordinary",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "I'm bringing binoculars. Where and when does Sunday's capsule tour begin?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      },
+      {
+        "q": "When do Monday and Saturday capsule tours leave?",
+        "traffic": "challenge",
+        "change": "date",
+        "state": "current"
+      }
+    ]
+  }
+]

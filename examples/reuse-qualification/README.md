@@ -1,5 +1,8 @@
 # Audit an experimental reuse decision
 
+See the [open-ended shadow study](shadow/README.md) for the frozen splits,
+offline scorer and held-out failures on unseen questions.
+
 This example measures the [factorized verifier](../../docs/factorized-reuse.md), a
 [heading selection policy](selector-plan.md), a [body-dependent policy](body-plan.md),
 [question keys](intent-plan.md), [explicit layouts](layout-plan.md) and [bound subjects](bound-plan.md) with a scoped

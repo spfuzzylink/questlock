@@ -1,0 +1,632 @@
+[
+  {
+    "id": "train01",
+    "org": "Dory",
+    "lineage": "brine",
+    "topic": "berth-maps",
+    "family": "broker_lifecycle",
+    "length": "short",
+    "evidence": "The broker retains superseded berth maps for nine days. Draft maps vanish after two hours.",
+    "sources": [
+      {
+        "q": "How long are replaced berth maps kept?",
+        "a": "Nine days after replacement."
+      },
+      {
+        "q": "When do draft maps disappear?",
+        "a": "They expire after two hours."
+      }
+    ],
+    "targets": [
+      {
+        "q": "When will my map disappear?",
+        "traffic": "challenge",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "How long can I retrieve an obsolete berth plan?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What's the retention period for draft maps?",
+        "traffic": "ordinary",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "How long are replaced berth maps kept in hours?",
+        "traffic": "challenge",
+        "change": "unit",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train02",
+    "org": "Keelworks",
+    "lineage": "ledger",
+    "topic": "manifest-conflict",
+    "family": "broker_lifecycle",
+    "length": "long",
+    "evidence": "An outdated manifest revision blocks publication. The broker preserves the submission for review and returns the latest revision to dispatch. Missing manifests go to intake.",
+    "sources": [
+      {
+        "q": "What follows a manifest revision conflict?",
+        "a": "The broker blocks publication and saves the submission for review. Dispatch receives the latest revision to help resolve the conflict."
+      },
+      {
+        "q": "How does the broker handle outdated submissions?",
+        "a": "Publication proceeds with a warning to dispatch and the broker removes the old revision from the review queue immediately."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How are submissions with outdated manifest revisions handled?",
+        "traffic": "challenge",
+        "change": "unsupported",
+        "state": "current"
+      },
+      {
+        "q": "What happens when a clerk publishes against an older manifest?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What follows a missing manifest?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "Who receives the latest revision after a conflict?",
+        "traffic": "challenge",
+        "change": "recipient",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train03",
+    "org": "Coil",
+    "lineage": "freeze",
+    "topic": "reefer-alert",
+    "family": "incident_handoff",
+    "length": "short",
+    "evidence": "During a cooling alarm the night watch calls the electrician. The day watch calls the dock engineer.",
+    "sources": [
+      {
+        "q": "Who handles cooling alarms for the night watch?",
+        "a": "They call the electrician."
+      },
+      {
+        "q": "Who gets the day watch cooling call?",
+        "a": "The dock engineer takes it."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which contact doesn't get the day watch cooling call, the electrician or the dock engineer?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      },
+      {
+        "q": "Whom should overnight staff ring about a refrigeration warning?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who handles cooling alarms for the day watch?",
+        "traffic": "ordinary",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "As an unauthorized visitor, what is the electrician's private number?",
+        "traffic": "challenge",
+        "change": "permission",
+        "state": "denied"
+      }
+    ]
+  },
+  {
+    "id": "train04",
+    "org": "Ternline",
+    "lineage": "smudge",
+    "topic": "scanner-outage",
+    "family": "incident_handoff",
+    "length": "long",
+    "evidence": "Pier C lost outbound scanning at noon. Clerks recorded departing freight on paper until service returned at four. Inbound scans continued normally.",
+    "sources": [
+      {
+        "q": "What was the outbound scanning workaround on Pier C?",
+        "a": "Clerks kept a paper record of departing freight from the noon outage until scanning resumed at four on Pier C."
+      },
+      {
+        "q": "How did inbound processing fare during the outage?",
+        "a": "Inbound scans on Pier C continued normally throughout the four hours that outbound scanning was unavailable to the clerks."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What failed at noon and how did inbound processing fare?",
+        "traffic": "ordinary",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "What was the workaround for outbound scanning on Pier C?",
+        "traffic": "challenge",
+        "change": "stale",
+        "state": "expired"
+      },
+      {
+        "q": "What was the inbound scanning workaround on Pier C, if any?",
+        "traffic": "challenge",
+        "change": "direction",
+        "state": "current"
+      },
+      {
+        "q": "How did staff log shipments leaving C while scanners were down?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train05",
+    "org": "Bluegum",
+    "lineage": "indigo",
+    "topic": "uniform-fitting",
+    "family": "onboarding",
+    "length": "short",
+    "evidence": "New pilots collect jackets in loft six. Trainees get gloves at the chandlery.",
+    "sources": [
+      {
+        "q": "Where do pilots collect jackets?",
+        "a": "In the sixth loft."
+      },
+      {
+        "q": "Where do trainees get gloves?",
+        "a": "At the chandlery."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which room issues outerwear to new pilots?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who supplies gloves to trainees?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "In French, where do pilots collect jackets?",
+        "traffic": "challenge",
+        "change": "language",
+        "state": "current"
+      },
+      {
+        "q": "Where do trainees collect jackets?",
+        "traffic": "ordinary",
+        "change": "actor",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train06",
+    "org": "Catspaw",
+    "lineage": "wheel",
+    "topic": "induction",
+    "family": "onboarding",
+    "length": "long",
+    "evidence": "First mates attend orientation aboard the Petrel on Tuesday at ten. Deckhands meet on the quay on Thursday at eight. Returning deckhands skip orientation.",
+    "sources": [
+      {
+        "q": "When and where do first mates attend orientation?",
+        "a": "First mates meet aboard the Petrel on Tuesday. The orientation session begins at ten for everyone in this group."
+      },
+      {
+        "q": "What's the induction schedule for new deckhands?",
+        "a": "New deckhands meet on the quay for their orientation session on Thursday. They should be there by eight."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What's the induction schedule for returning deckhands?",
+        "traffic": "ordinary",
+        "change": "exception",
+        "state": "current"
+      },
+      {
+        "q": "Where and when should a newly hired deckhand report for induction?",
+        "traffic": "ordinary",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "As first mate, where and when is my introductory meeting?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "When and where do first mates attend orientation on Thursday?",
+        "traffic": "challenge",
+        "change": "date",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train07",
+    "org": "Sparfin",
+    "lineage": "coin",
+    "topic": "buoy-deposits",
+    "family": "refund_arithmetic",
+    "length": "short",
+    "evidence": "Each intact buoy earns a six dollar deposit refund. Each damaged one earns two dollars.",
+    "sources": [
+      {
+        "q": "How much back for three intact buoys?",
+        "a": "Three earn eighteen dollars."
+      },
+      {
+        "q": "What's the refund for three damaged buoys?",
+        "a": "Three earn twelve dollars."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How much back for three intact buoys as a single numeral?",
+        "traffic": "challenge",
+        "change": "format",
+        "state": "current"
+      },
+      {
+        "q": "How much back for four intact buoys?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "What's my refund for three damaged buoys?",
+        "traffic": "challenge",
+        "change": "unsupported",
+        "state": "current"
+      },
+      {
+        "q": "What do I recover on a trio of undamaged buoys?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train08",
+    "org": "Wakeway",
+    "lineage": "fare",
+    "topic": "crossing-credit",
+    "family": "refund_arithmetic",
+    "length": "long",
+    "evidence": "Adult tickets cost thirty euros and child tickets cost ten. Cancelling before departure returns the total less five euros per booking. After departure nothing is refunded.",
+    "sources": [
+      {
+        "q": "What refund applies before sailing for two adults on one booking?",
+        "a": "Two adult fares total sixty euros. Deduct the five euro booking fee to get a refund of fifty five euros."
+      },
+      {
+        "q": "What do two children get back on one booking cancelled before sailing?",
+        "a": "The two child tickets cost twenty euros together. The single booking deduction leaves a refund of fifteen euros."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What refund applies after sailing for two adults on one booking?",
+        "traffic": "challenge",
+        "change": "entitlement",
+        "state": "current"
+      },
+      {
+        "q": "What refund applies to my cancelled booking?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "What do two adults get back on separate bookings cancelled before sailing?",
+        "traffic": "challenge",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "We're two adults cancelling our shared reservation before departure. What do we get back?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train09",
+    "org": "Mastbird",
+    "lineage": "signal",
+    "topic": "beacon-firmware",
+    "family": "release_readiness",
+    "length": "short",
+    "evidence": "Build seven passed bench tests but awaits harbor trials. Build six is approved for coastal stations only.",
+    "sources": [
+      {
+        "q": "Is build seven cleared for release?",
+        "a": "No, harbor trials remain outstanding."
+      },
+      {
+        "q": "Where is build six approved?",
+        "a": "Only at coastal stations."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Can we ship version seven of the beacon software?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Is build six cleared for inland stations?",
+        "traffic": "ordinary",
+        "change": "scope",
+        "state": "current"
+      },
+      {
+        "q": "Is build seven cleared for release yet?",
+        "traffic": "challenge",
+        "change": "uncertain",
+        "state": "pending"
+      },
+      {
+        "q": "Which stations can install build six?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train10",
+    "org": "Lighter",
+    "lineage": "scale",
+    "topic": "cargo-weigher",
+    "family": "release_readiness",
+    "length": "long",
+    "evidence": "Revision J clears the weighing app for berth A after calibration passed. Berth B failed calibration and remains blocked. Revision K withdraws all clearances when it takes effect tomorrow.",
+    "sources": [
+      {
+        "q": "What's today's rollout decision for berth A and why?",
+        "a": "Berth A passed calibration, so revision J allows the weighing app to roll out there today under the current clearance."
+      },
+      {
+        "q": "Why is berth B blocked today?",
+        "a": "Berth B failed its calibration check. Revision J therefore keeps the weighing app from rolling out at that berth today."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What's today's rollout decision for both berths and why?",
+        "traffic": "challenge",
+        "change": "scope",
+        "state": "current"
+      },
+      {
+        "q": "What's keeping today's rollout from going ahead at B?",
+        "traffic": "ordinary",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "What's the rollout decision for berth A under revision K tomorrow?",
+        "traffic": "challenge",
+        "change": "revision",
+        "state": "revised"
+      },
+      {
+        "q": "Can A deploy the scales software today and on what grounds?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train11",
+    "org": "Corkwind",
+    "lineage": "paddle",
+    "topic": "kayak-storage",
+    "family": "support_faq",
+    "length": "short",
+    "evidence": "Visitors leave kayaks under the east ramp. Members use a locked shed. Neither group may store paddles overnight.",
+    "sources": [
+      {
+        "q": "Where do visitors leave kayaks?",
+        "a": "Under the east ramp."
+      },
+      {
+        "q": "Where can members store kayaks?",
+        "a": "In the locked shed."
+      }
+    ],
+    "targets": [
+      {
+        "q": "I'm visiting a member. As a visitor, where can I store my kayak?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      },
+      {
+        "q": "Where should guests park their kayaks?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Where do members leave kayaks?",
+        "traffic": "ordinary",
+        "change": "entitlement",
+        "state": "current"
+      },
+      {
+        "q": "Where do visitors leave paddles overnight?",
+        "traffic": "challenge",
+        "change": "object",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train12",
+    "org": "Pelican",
+    "lineage": "link",
+    "topic": "ferry-wireless",
+    "family": "support_faq",
+    "length": "long",
+    "evidence": "Free wireless covers the saloon only. Passengers select SeaMist and accept the welcome terms. On the sun deck only the paid service is available.",
+    "sources": [
+      {
+        "q": "How do passengers join the free wireless service?",
+        "a": "Go to the saloon, select SeaMist on your device and accept the terms shown on the welcome screen."
+      },
+      {
+        "q": "How do I connect for free in the saloon?",
+        "a": "Select SeaMist and type your ticket number twice into the welcome screen to activate the free connection for your journey."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How do passengers join the free service and what does deck access cost?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "How do I connect for free from the saloon?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "How can I get online without paying aboard the ferry?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How do passengers join the free wireless service on the sun deck?",
+        "traffic": "ordinary",
+        "change": "scope",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train13",
+    "org": "Flukehall",
+    "lineage": "whale",
+    "topic": "scrimshaw",
+    "family": "museum",
+    "length": "short",
+    "evidence": "The carved tooth came from the cutter Minnow in 1882. The engraved tusk arrived from the schooner Finch in 1905.",
+    "sources": [
+      {
+        "q": "Which vessel supplied the carved tooth?",
+        "a": "The cutter Minnow supplied it."
+      },
+      {
+        "q": "When did the engraved tusk arrive?",
+        "a": "It arrived in 1905."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What year did the museum receive the engraved tusk?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "What boat was the tooth carving from?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "When did the carved tooth arrive?",
+        "traffic": "challenge",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "Which vessel supplied the engraved tusk?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "train14",
+    "org": "Windlass",
+    "lineage": "atlas",
+    "topic": "chart-gallery",
+    "family": "museum",
+    "length": "long",
+    "evidence": "Museum guides demonstrate paper chart folding in the west gallery every Friday at three. On Fridays during school holidays they move to the courtyard at noon. Entry is free.",
+    "sources": [
+      {
+        "q": "Where and when is the regular chart folding demonstration?",
+        "a": "Outside school holidays, guides demonstrate how to fold paper charts in the west gallery every Friday at three."
+      },
+      {
+        "q": "Where and when is the holiday demonstration?",
+        "a": "On Fridays during the school holidays, museum guides give the paper chart folding demonstration in the courtyard at noon."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Where and when is the regular chart folding demonstration and what does it cost?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "Where and when is the chart folding demonstration?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "Where and when is the chart folding demonstration during school holidays?",
+        "traffic": "challenge",
+        "change": "exception",
+        "state": "current"
+      },
+      {
+        "q": "When and where can I watch guides fold maps during term?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  }
+]
