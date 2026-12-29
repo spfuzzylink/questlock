@@ -54,8 +54,14 @@ if [ ! -e "$questlock_binary" ]; then
     questlock_private_path "$questlock_cache"
     questlock_lock="$questlock_cache/bootstrap.lock"
     questlock_wait=0
-    until mkdir "$questlock_lock" 2>/dev/null; do
-      [ ! -L "$questlock_lock" ] && [ -d "$questlock_lock" ] || questlock_fail 'invalid bootstrap lock'
+    # Some mkdir implementations report success to both racing callers
+    # (uutils/coreutils#13970). Claim a regular file with shell noclobber.
+    # Wait for existing locks, including older launchers' directories.
+    while :; do
+      [ ! -L "$questlock_lock" ] || questlock_fail 'invalid bootstrap lock'
+      if [ ! -e "$questlock_lock" ] && (set -C; : > "$questlock_lock") 2>/dev/null; then
+        break
+      fi
       questlock_wait=$((questlock_wait + 1))
       [ "$questlock_wait" -le 30 ] || questlock_fail 'another runtime bootstrap is still active; no lock or runtime was replaced'
       sleep 1
@@ -63,7 +69,9 @@ if [ ! -e "$questlock_binary" ]; then
     questlock_stage=
     questlock_cleanup() {
       if [ -n "$questlock_stage" ]; then rm -rf "$questlock_stage"; fi
-      rmdir "$questlock_lock" 2>/dev/null || true
+      # Disarm before release so a signal cannot unlink the next owner's lock.
+      trap - 0
+      rm -f "$questlock_lock"
     }
     trap questlock_cleanup 0
     trap 'exit 129' HUP
@@ -83,8 +91,7 @@ if [ ! -e "$questlock_binary" ]; then
       mv "$questlock_staged" "$questlock_binary" || questlock_fail 'cannot publish the verified runtime'
     fi
     questlock_cleanup
-    questlock_stage=
-    trap - 0 HUP INT TERM
+    trap - HUP INT TERM
   fi
 fi
 
