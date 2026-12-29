@@ -31,6 +31,10 @@ func planned(cs []example) evidence {
 	if len(cs) > 0 && cs[0].record != nil {
 		e.Workload = selectorHash
 	}
+	if len(cs) > 0 && cs[0].body() {
+		e.Workload = bodyHash
+	}
+	phases := phasesFor(cs)
 	for _, cell := range cells {
 		for i, c := range cs {
 			for _, phase := range phases {
@@ -66,13 +70,13 @@ type measureFunc func(context.Context, example, *row) error
 
 func runCase(ctx context.Context, c example, rows []row, measure measureFunc, j *journal) error {
 	var sourceOK bool
-	var positive row
+	var prior row
 	for i := range rows {
 		if err := ctx.Err(); err != nil {
 			return err
 		}
 		r := &rows[i]
-		if !sourceOK && (r.Phase == "positive" || r.Phase == "exact" || r.Phase == "negative") {
+		if !sourceOK && dependentPhase(r.Phase) {
 			r.Status, r.Reason = "withheld", "source_failed"
 			if err := j.write(*r); err != nil {
 				return err
@@ -87,10 +91,10 @@ func runCase(ctx context.Context, c example, rows []row, measure measureFunc, j 
 		switch r.Phase {
 		case "source":
 			sourceOK = r.correct(c)
-		case "positive":
-			positive = *r
-		case "exact":
-			if err == nil && (r.Job != positive.Job || r.Output != positive.Output) {
+		case "positive", "fresh":
+			prior = *r
+		case "exact", "fresh_exact":
+			if err == nil && (r.Job != prior.Job || r.Output != prior.Output) {
 				err = errors.New("exact identity mismatch")
 			}
 		}
@@ -114,6 +118,7 @@ func runCase(ctx context.Context, c example, rows []row, measure measureFunc, j 
 // With two workers each owns one stream, its own router and its own token.
 // No worker can borrow the other's capacity or take over a failed claim.
 func schedule(ctx context.Context, cell string, cs []example, rows []row, pool []measureFunc, j *journal) error {
+	phases := phasesFor(cs)
 	width := 1
 	if strings.HasPrefix(cell, "loaded-") {
 		width = 2
@@ -222,7 +227,7 @@ func live(dir string, cs []example) error {
 	ctx, cancel := context.WithCancelCause(ctx)
 	defer cancel(nil)
 	go watch(ctx, admission.SystemSource(), cancel)
-	size := len(cs) * len(phases)
+	size := len(cs) * len(phasesFor(cs))
 	for i, cell := range cells {
 		if ctx.Err() != nil {
 			err = context.Cause(ctx)

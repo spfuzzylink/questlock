@@ -39,6 +39,8 @@ var policy = delegation.ReuseAdmissionPolicy{MaxConcurrent: 1, MaxWaitMS: 30000}
 
 type example struct {
 	record                          *catalog
+	Passages                        []string
+	Ambiguous, Unanswerable         string
 	Family, Length                  string
 	Instructions, Evidence          string
 	Source, Answer                  string
@@ -86,6 +88,13 @@ func (c example) request(phase string) delegation.Request {
 	case "fresh", "fresh_repeat":
 		task += "-" + phase
 		config = nil
+	}
+	if c.body() {
+		var baseline bool
+		task, input, baseline = c.bodyRequest(phase)
+		if baseline {
+			config = nil
+		}
 	}
 	tier := delegation.Tier{ID: "local", Spec: inference.Spec{
 		Provider: "ollama", Model: model, MaxContextBytes: 16384,
@@ -138,8 +147,11 @@ type row struct {
 
 func (r row) correct(c example) bool {
 	expected := c.Answer
-	if r.Phase == "negative" {
+	switch strings.TrimPrefix(r.Phase, "fresh_") {
+	case "negative":
 		expected = c.NegativeAnswer
+	case "ambiguous", "unanswerable":
+		return c.body() && r.Status == "complete" && r.Reason == "abstained" && r.Output == hash(abstain)
 	}
 	return r.Status == "complete" && r.Output == hash(expected)
 }
@@ -243,7 +255,7 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 		native := base.(*inference.OllamaProvider)
 		w.Provider = c.record.Provider(native)
 		w.router.Reuse.VerifierFactory = func(context.Context, semantic.ReuseConfig) (semantic.Verifier, error) {
-			return selectorVerifier{inference.Runner{Broker: w.broker, Provider: native}, c.record, req.Policy.Local.Spec}, nil
+			return selectorVerifier{inference.Runner{Broker: w.broker, Provider: native}, c.record, req.Policy.Local.Spec, c.body()}, nil
 		}
 	}
 	id, err := delegation.NewOutcomeRunID()
@@ -292,21 +304,27 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 	if result.Response != nil {
 		r.Output = hash(strings.TrimSpace(result.Response.Text))
 	}
-	refused := c.record != nil && errors.Is(runErr, delegation.ErrQualityFailed) && result.Status == "quality_failed" && a.OutputSHA256 == hash(abstain)
+	refused := c.record != nil && errors.Is(runErr, delegation.ErrQualityFailed) && result.Status == "quality_failed" &&
+		(a.OutputSHA256 == hash(abstain) || c.body() && a.OutputSHA256 == hash(invalidChoice))
 	if refused {
 		r.Reason = "abstained"
+		if a.OutputSHA256 == hash(invalidChoice) {
+			r.Reason = "invalid_choice"
+		}
 		r.Output = a.OutputSHA256
 	}
 	if !r.Recorded || !refused && (runErr != nil || result.Status != "completed") || !a.Result.Durable || a.Result.Measurement == nil {
 		return errors.New("answer unconfirmed")
 	}
-	if r.Phase == "exact" {
+	if r.Phase == "exact" || r.Phase == "fresh_exact" {
 		obs := result.SemanticReuse
-		if !a.Result.Reused || a.Result.ThisRunUsage != (inference.Usage{}) || r.Generated ||
-			r.Embedding != nil || len(r.Decisions) > 0 || obs == nil || obs.Searches != 0 ||
-			obs.ResourceAdmission != nil || (obs.Status != "skipped_exact" && obs.Status != "reused" &&
+		noSearch := obs == nil && r.Phase == "fresh_exact"
+		if obs != nil && r.Phase == "exact" {
 			// A cached refusal fails the output check before controlled.finish.
-			!(refused && obs.Status == "not_called")) {
+			noSearch = obs.Searches == 0 && obs.ResourceAdmission == nil && (obs.Status == "skipped_exact" || obs.Status == "reused" || refused && obs.Status == "not_called")
+		}
+		if !a.Result.Reused || a.Result.ThisRunUsage != (inference.Usage{}) || r.Generated ||
+			r.Embedding != nil || len(r.Decisions) > 0 || !noSearch || w.waitMS != 0 {
 			return errors.New("exact path performed work")
 		}
 		r.Route = "exact"

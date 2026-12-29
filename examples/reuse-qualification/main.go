@@ -62,6 +62,13 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
+	if len(args) == 2 && args[0] == "--live-body" {
+		cs, err := bodyCases()
+		if err != nil {
+			return err
+		}
+		return live(args[1], cs)
+	}
 	if len(args) == 2 && args[0] == "--live-selector" {
 		fresh, err := freshCases()
 		if err != nil {
@@ -70,6 +77,9 @@ func run(args []string) error {
 		return live(args[1], fresh)
 	}
 	if len(args) == 0 {
+		if _, err := bodyCases(); err != nil {
+			return err
+		}
 		if _, err := freshCases(); err != nil {
 			return err
 		}

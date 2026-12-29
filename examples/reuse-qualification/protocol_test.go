@@ -34,15 +34,19 @@ func testLog(t *testing.T) *journal {
 // Exercise the adapters, shared SQLite accounting and router using synthetic
 // loopback replies. No installed server, weights or network access required.
 func TestPairedWorkflows(t *testing.T) {
-	t.Run("factorized", func(t *testing.T) { testPair(t, false) })
-	t.Run("selector", func(t *testing.T) { testPair(t, true) })
+	t.Run("body", func(t *testing.T) { testPair(t, true, true) })
+	t.Run("factorized", func(t *testing.T) { testPair(t, false, false) })
+	t.Run("selector", func(t *testing.T) { testPair(t, true, false) })
 }
 
-func testPair(t *testing.T, selector bool) {
+func testPair(t *testing.T, selector, body bool) {
 	cs, err := cases()
-	if selector {
+	if body {
+		cs, err = bodyCases()
+	} else if selector {
 		cs, err = freshCases()
 	}
+	phases := phasesFor(cs)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -74,6 +78,43 @@ func testPair(t *testing.T, selector bool) {
 			}
 			text := ""
 			switch {
+			case body && b.System == pairInstructions:
+				var pair [2]string
+				if json.Unmarshal([]byte(strings.TrimPrefix(b.Prompt, "\n\nTask:\n")), &pair) != nil {
+					t.Error("invalid question pair")
+				}
+				text = "NO"
+				for _, c := range cs {
+					if pair == [2]string{c.Source, c.Positive} {
+						text = "YES"
+					}
+					if strings.Contains(b.Prompt, c.Answer) || strings.Contains(b.Prompt, c.NegativeAnswer) {
+						t.Error("body leaked into pair check")
+					}
+				}
+			case body:
+				for _, c := range cs {
+					if b.System != c.record.Prompt() {
+						continue
+					}
+					q := strings.TrimPrefix(b.Prompt, "\n\nTask:\n")
+					want := c.Answer
+					switch q {
+					case c.Unanswerable, c.Ambiguous:
+						text = "X"
+						continue
+					case c.Negative:
+						want = c.NegativeAnswer
+					case c.Source, c.Positive:
+					default:
+						t.Error("unknown body question")
+					}
+					for _, choice := range []string{"A", "B", "C"} {
+						if c.record.Render(choice) == want {
+							text = choice
+						}
+					}
+				}
 			case selector:
 				for _, c := range cs {
 					if b.System != c.record.Prompt() {
@@ -203,18 +244,22 @@ func testPair(t *testing.T, selector bool) {
 		if r.Phase == "positive" && r.Route == "semantic" {
 			n++
 		}
-		if r.Phase == "exact" && (r.Route != "exact" || r.Generated || len(r.Work) != 0 || r.Embedding != nil) {
+		if (r.Phase == "exact" || r.Phase == "fresh_exact") && (r.Route != "exact" || r.Generated || len(r.Work) != 0 || r.Embedding != nil) {
 			t.Fatalf("exact replay %+v", r)
 		}
 		if r.Phase == "unsupported" && r.Route != "withheld" {
 			t.Fatalf("unsupported control %+v", r)
 		}
 	}
-	if n == 0 || embeds.Load() != 36 || calls.Load() < 60 {
+	expected := int64(36)
+	if body {
+		expected = 60
+	}
+	if n == 0 || embeds.Load() != expected || calls.Load() < 60 {
 		t.Fatalf("hits %d embeddings %d calls %d", n, embeds.Load(), calls.Load())
 	}
 
-	if selector {
+	if selector && !body {
 		// A refusal must not be exposed, indexed, repeated as a model call,
 		// or mistaken for a successful service or execution error.
 		c := cs[0]
