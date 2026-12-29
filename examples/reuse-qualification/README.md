@@ -9,8 +9,10 @@ before interpreting the measurements.
 
 ## Replay without a model
 
-Run these commands from the repository root. They require no credentials,
-weights or running services.
+Run these commands from a full source checkout at the matching tag. The
+native archives include the example and evidence for inspection. Building
+the runner also needs the rest of the Go module. No credentials, weights or
+running services are required.
 
 ```sh
 go run ./examples/reuse-qualification
@@ -38,6 +40,8 @@ The body may contain single newlines. The choice depends only on the headings
 and question. This cannot verify the truth of the record, authorize an action,
 answer from the bodies, or reliably detect a malicious or ambiguous question.
 
+Import `github.com/spfuzzylink/questlock/examples/reuse-qualification/passage`
+from the [Go module](../../docs/go-integration.md). This example API is experimental.
 Supply a scoped broker client, an approved local Ollama provider, its model
 name, a daily token budget and a resource admission callback in `passage.Local`.
 The caller owns the provider and must close it after use. With that setup,

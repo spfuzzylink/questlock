@@ -6,7 +6,7 @@ on:
       version:
         description: Published experimental release tag (vX.Y.Z)
         required: true
-        default: v0.17.0
+        default: v0.18.0
         type: string
   # release:published is suppressed when the CI release uses GITHUB_TOKEN.
   workflow_run:
@@ -246,7 +246,12 @@ jobs:
               manifests = json.load(stream)["manifests"]
           platforms = {(item["platform"]["os"], item["platform"]["architecture"]) for item in manifests}
           assert len(manifests) == 2 and platforms == {("linux", "amd64"), ("linux", "arm64")}, "Published index does not contain exactly the two tested Linux architectures"
-          print("Verified both native architectures in the published manifest.")
+          for item in manifests:
+              arch = item["platform"]["architecture"]
+              with open(arch + ".digest") as source:
+                  expected = source.read().strip().split("@", 1)[1]
+              assert item["digest"] == expected, f"Unexpected {arch} image digest"
+          print("Verified both native architectures and digests in the published manifest.")
           PY
       - name: Report publication and check anonymous access
         env:
@@ -259,7 +264,10 @@ jobs:
             echo "Moving experimental tag: \`$IMAGE:experimental\`"
             echo "Source commit: \`$RELEASE_COMMIT\`"
             if docker --config "$ANONYMOUS_CONFIG" manifest inspect "$IMAGE:$RELEASE_TAG" >/dev/null 2>&1; then
-              echo 'Anonymous access: verified (public).'
+              for arch in amd64 arm64; do
+                docker --config "$ANONYMOUS_CONFIG" pull --platform "linux/$arch" "$IMAGE:$RELEASE_TAG" >&2
+              done
+              echo 'Anonymous Docker pulls verified for Linux AMD64 and ARM64.'
             else
               echo 'Anonymous access: not yet available. The first GHCR publication may be private.'
               echo 'Set package visibility to Public once, then verify anonymous pulling before advertising it.'

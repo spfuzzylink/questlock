@@ -96,6 +96,7 @@ Read-only by default, with no imported provider credentials or paid fallback.
 | Repeated writing with changing facts | Combines an approved reference with today's evidence, checks length and keeps a reviewed answer index. |
 | Evidence about related questions | Observes possible semantic matches after fresh checked generation, without serving a candidate or avoiding generation. |
 | A related question whose answer is still valid | Opt-in controlled reuse checks source provenance, current constraints and a local verifier before serving the saved text. |
+| An approved support reply or handoff | The [Go example](examples/reuse-qualification/README.md#select-an-approved-passage) selects between two trusted headings and copies the approved wording unchanged. |
 | Different wording your app already treats as the same request | An explicit, versioned list maps approved questions to one exact task. No embedding or verifier call. |
 
 [Put a local agent team to work on your own machines](docs/use-cases.md#a-local-agent-team-using-the-machines-you-already-have).
@@ -262,6 +263,7 @@ fresh generation. Known usage settles the reservation; uncertain calls keep it.
 Per-task token limits, call/day dollar caps and local resource settings come from
 explicit configuration. CPU-only runtimes use the same coordination API.
 
+[Go package documentation](https://pkg.go.dev/github.com/spfuzzylink/questlock) ·
 [Complete Go example and configuration](docs/go-integration.md) ·
 [Runnable example](examples/execution/README.md) ·
 [Measured overhead and reuse](docs/execution-validation-v0.10.0.md)
