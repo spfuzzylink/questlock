@@ -15,6 +15,7 @@ import (
 
 	"github.com/spfuzzylink/questlock/admission"
 	"github.com/spfuzzylink/questlock/client"
+	"github.com/spfuzzylink/questlock/delegation"
 	"github.com/spfuzzylink/questlock/inference"
 	"github.com/spfuzzylink/questlock/internal/httpapi"
 	"github.com/spfuzzylink/questlock/internal/store"
@@ -31,6 +32,19 @@ func planned(cs []example) evidence {
 	if len(cs) > 0 && cs[0].record != nil {
 		e.Workload = selectorHash
 	}
+	if len(cs) > 0 && cs[0].body() {
+		e.Workload = bodyHash
+	}
+	if len(cs) > 0 && cs[0].topic != nil {
+		e.Workload = intentHash
+		if cs[0].layoutTrial {
+			e.Workload = layoutHash
+			if cs[0].boundTrial {
+				e.Workload = boundHash
+			}
+		}
+	}
+	phases := phasesFor(cs)
 	for _, cell := range cells {
 		for i, c := range cs {
 			for _, phase := range phases {
@@ -66,13 +80,13 @@ type measureFunc func(context.Context, example, *row) error
 
 func runCase(ctx context.Context, c example, rows []row, measure measureFunc, j *journal) error {
 	var sourceOK bool
-	var positive row
+	var prior row
 	for i := range rows {
 		if err := ctx.Err(); err != nil {
 			return err
 		}
 		r := &rows[i]
-		if !sourceOK && (r.Phase == "positive" || r.Phase == "exact" || r.Phase == "negative") {
+		if !sourceOK && dependentPhase(r.Phase) {
 			r.Status, r.Reason = "withheld", "source_failed"
 			if err := j.write(*r); err != nil {
 				return err
@@ -87,10 +101,10 @@ func runCase(ctx context.Context, c example, rows []row, measure measureFunc, j 
 		switch r.Phase {
 		case "source":
 			sourceOK = r.correct(c)
-		case "positive":
-			positive = *r
-		case "exact":
-			if err == nil && (r.Job != positive.Job || r.Output != positive.Output) {
+		case "positive", "fresh":
+			prior = *r
+		case "exact", "fresh_exact":
+			if err == nil && (r.Job != prior.Job || r.Output != prior.Output) {
 				err = errors.New("exact identity mismatch")
 			}
 		}
@@ -114,6 +128,7 @@ func runCase(ctx context.Context, c example, rows []row, measure measureFunc, j 
 // With two workers each owns one stream, its own router and its own token.
 // No worker can borrow the other's capacity or take over a failed claim.
 func schedule(ctx context.Context, cell string, cs []example, rows []row, pool []measureFunc, j *journal) error {
+	phases := phasesFor(cs)
 	width := 1
 	if strings.HasPrefix(cell, "loaded-") {
 		width = 2
@@ -154,6 +169,11 @@ func watch(ctx context.Context, source admission.Source, cancel context.CancelCa
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
+			// A suspended host can pause the monotonic clock.
+			if deadline, ok := ctx.Deadline(); ok && !time.Now().UTC().Before(deadline) {
+				cancel(context.DeadlineExceeded)
+				return
+			}
 			s, err := source.Sample(ctx)
 			if err != nil || !s.Known || s.MemoryPressure == admission.Critical {
 				cancel(errors.New("capacity watchdog stopped the run"))
@@ -194,6 +214,14 @@ func runCell(ctx context.Context, cell string, cs []example, rows []row, j *jour
 		if err != nil {
 			return 0, err
 		}
+		if len(cs) > 0 && cs[0].topic != nil {
+			bounded := policy
+			bounded.MaxWaitMS = 180000
+			w.gate, err = delegation.NewResourceAdmission(bounded, admission.SystemSource())
+			if err != nil {
+				return 0, err
+			}
+		}
 		pool = append(pool, w.measure)
 	}
 	start := time.Now()
@@ -217,12 +245,19 @@ func live(dir string, cs []example) error {
 	e := planned(cs)
 	now := time.Now().UTC()
 	midnight := now.Truncate(24 * time.Hour).Add(24 * time.Hour)
-	ctx, stop := context.WithDeadline(context.Background(), minTime(now.Add(2*time.Hour), midnight.Add(-time.Minute)))
+	deadline := minTime(now.Add(2*time.Hour), midnight.Add(-time.Minute))
+	if len(cs) > 0 && cs[0].layoutTrial {
+		deadline = minTime(deadline, time.Date(2026, 12, 29, 11, 27, 0, 0, time.UTC))
+		if !now.Before(deadline) {
+			return errors.New("layout trial window closed")
+		}
+	}
+	ctx, stop := context.WithDeadline(context.Background(), deadline)
 	defer stop()
 	ctx, cancel := context.WithCancelCause(ctx)
 	defer cancel(nil)
 	go watch(ctx, admission.SystemSource(), cancel)
-	size := len(cs) * len(phases)
+	size := len(cs) * len(phasesFor(cs))
 	for i, cell := range cells {
 		if ctx.Err() != nil {
 			err = context.Cause(ctx)

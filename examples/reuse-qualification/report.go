@@ -159,7 +159,7 @@ func (p *phaseCost) add(r row, c example) {
 	if r.Embedding != nil {
 		p.embeddings++
 		p.embedTokens += *r.Embedding
-	} else if (r.Phase == "source" || r.Phase == "positive" || r.Phase == "negative") &&
+	} else if c.topic == nil && (r.Phase == "source" || dependentPhase(r.Phase) && r.Phase != "exact") &&
 		(r.Status == "complete" || r.Status == "error" && r.Reason != "resource_deferred") {
 		p.missingEmbedding++
 	}

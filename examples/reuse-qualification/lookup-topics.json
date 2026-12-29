@@ -1,0 +1,583 @@
+[
+  {
+    "family": "broker_lifecycle",
+    "length": "short",
+    "kind": "role",
+    "topic": "property brokerage closing duties",
+    "terms": [
+      "property",
+      "real",
+      "estate",
+      "brokerage",
+      "broker",
+      "closing",
+      "completion",
+      "duties",
+      "duty",
+      "responsibilities",
+      "responsibility",
+      "tasks",
+      "checklist"
+    ],
+    "concepts": [
+      {
+        "name": "buyer",
+        "aliases": [
+          "purchaser",
+          "homebuyer"
+        ]
+      },
+      {
+        "name": "seller",
+        "aliases": [
+          "vendor",
+          "home seller"
+        ]
+      },
+      {
+        "name": "escrow officer",
+        "aliases": [
+          "escrow agent",
+          "settlement agent"
+        ]
+      }
+    ],
+    "passages": [
+      "The seller labels the keys by entrance.\nThe brokerage receives the key envelope and a signed inventory of fixtures.",
+      "The escrow officer reconciles the closing statement with the payment ledger.\nThe brokerage receives a copy of the final balance sheet.",
+      "The buyer checks the property address on the closing packet.\nThe buyer also confirms the preferred address for future correspondence."
+    ]
+  },
+  {
+    "family": "broker_lifecycle",
+    "length": "long",
+    "kind": "fact",
+    "topic": "ticket broker listing procedure",
+    "terms": [
+      "ticket",
+      "tickets",
+      "broker",
+      "brokerage",
+      "listing",
+      "listings",
+      "publication",
+      "setup",
+      "procedure",
+      "procedures",
+      "guidance"
+    ],
+    "concepts": [
+      {
+        "name": "postal delivery",
+        "aliases": [
+          "mail delivery",
+          "postal shipment"
+        ]
+      },
+      {
+        "name": "electronic download",
+        "aliases": [
+          "digital download",
+          "online download"
+        ]
+      },
+      {
+        "name": "counter collection",
+        "aliases": [
+          "box office pickup",
+          "box office collection"
+        ]
+      }
+    ],
+    "passages": [
+      "A counter collection listing identifies the venue counter where the customer collects the tickets on the event date.\nThe broker records the collection window and the venue entrance nearest the counter in the listing form.\nThe listing goes live when the venue confirms the seating allocation and provides a collection reference for the booking.",
+      "For postal delivery, the broker records the envelope size and the cost of tracked postage in the listing form.\nThe dispatch deadline leaves enough time for the carrier to complete delivery before the event.\nThe listing becomes visible when the broker confirms that the physical tickets are in the dispatch cabinet.",
+      "For electronic download, the broker attaches the original ticket file to the listing in the private inventory system.\nThe preview displays the event date and seat location while concealing the admission code from visitors.\nThe listing appears in the public catalog once the file opens successfully and the seat details match the venue allocation."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "short",
+    "kind": "scenario",
+    "topic": "bowling alley incident handoff",
+    "terms": [
+      "bowling",
+      "alley",
+      "lanes",
+      "lane",
+      "incident",
+      "incidents",
+      "shift",
+      "handoff",
+      "handover",
+      "briefing",
+      "report",
+      "update",
+      "fault",
+      "disruption"
+    ],
+    "concepts": [
+      {
+        "name": "pinsetter jam",
+        "aliases": [
+          "jammed pinsetter",
+          "pinsetter blockage"
+        ]
+      },
+      {
+        "name": "scoring outage",
+        "aliases": [
+          "scoreboard outage",
+          "scoring failure"
+        ]
+      },
+      {
+        "name": "stuck ball",
+        "aliases": [
+          "trapped ball",
+          "ball return obstruction"
+        ]
+      }
+    ],
+    "passages": [
+      "A stuck ball has blocked the return chute on lane eight.\nThe players have moved to the practice pair.",
+      "The pinsetter jam on lane four remains unresolved.\nThe desk has reserved a replacement lane for the league match.",
+      "The scoring outage affects both end lanes.\nThe next shift has paper scorecards and pencils at the shoe counter."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "long",
+    "kind": "format",
+    "topic": "convention center disruption handoff",
+    "terms": [
+      "convention",
+      "center",
+      "centre",
+      "venue",
+      "disruption",
+      "incident",
+      "shift",
+      "handoff",
+      "handover",
+      "report",
+      "update",
+      "briefing",
+      "summary"
+    ],
+    "concepts": [
+      {
+        "name": "badge shortage",
+        "aliases": [
+          "badge supply shortage",
+          "badge shortfall"
+        ]
+      },
+      {
+        "name": "cloakroom closure",
+        "aliases": [
+          "coat check closure",
+          "closed cloakroom"
+        ]
+      },
+      {
+        "name": "shuttle delay",
+        "aliases": [
+          "bus delay",
+          "late shuttle"
+        ]
+      }
+    ],
+    "passages": [
+      "The cloakroom closure has left visitors without the usual coat storage near the main auditorium.\nUshers are directing visitors to the staffed racks in the west lobby and issuing a matching claim slip for each garment.\nThe incoming supervisor will collect the unused slips and check the rack count with the lobby team at the shift change.",
+      "The shuttle delay has left a queue of delegates at the convention center pickup bay.\nThe transport desk is posting revised departure times on the display beside the main entrance and keeping the waiting area open.\nThe incoming supervisor will confirm the arrival of the replacement bus and update the delegates before boarding begins.",
+      "The badge shortage has interrupted registration at the convention center while the supplier delivers another carton of blank passes.\nDesk staff are recording arrivals on the printed attendance sheets and directing delegates to the waiting lounge.\nThe incoming supervisor will reconcile the sheets with the registration system before issuing the replacement badges."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "short",
+    "kind": "role",
+    "topic": "coffee batch release duties",
+    "terms": [
+      "coffee",
+      "batch",
+      "batches",
+      "release",
+      "readiness",
+      "duties",
+      "duty",
+      "responsibility",
+      "responsibilities",
+      "tasks",
+      "checklist",
+      "approval"
+    ],
+    "concepts": [
+      {
+        "name": "roaster",
+        "aliases": [
+          "roasting operator",
+          "roasting technician"
+        ]
+      },
+      {
+        "name": "taster",
+        "aliases": [
+          "cupper",
+          "sensory evaluator"
+        ]
+      },
+      {
+        "name": "distributor",
+        "aliases": [
+          "distribution partner",
+          "wholesale distributor"
+        ]
+      }
+    ],
+    "passages": [
+      "The taster compares a brewed sample with the approved flavor profile.\nThe tasting record includes any unusual aftertaste.",
+      "The roaster checks the batch log against the approved temperature curve.\nThe signed production sheet stays with the lot.",
+      "The distributor verifies the delivery addresses on the wholesale allocation sheet.\nThe dispatch desk receives the confirmed destination count."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "long",
+    "kind": "scenario",
+    "topic": "furniture catalog release procedure",
+    "terms": [
+      "furniture",
+      "catalog",
+      "catalogue",
+      "release",
+      "launch",
+      "publication",
+      "readiness",
+      "procedure",
+      "procedures",
+      "guidance"
+    ],
+    "concepts": [
+      {
+        "name": "duplicate codes",
+        "aliases": [
+          "repeated codes",
+          "duplicate identifiers"
+        ]
+      },
+      {
+        "name": "missing dimensions",
+        "aliases": [
+          "omitted dimensions",
+          "missing measurements"
+        ]
+      },
+      {
+        "name": "incorrect prices",
+        "aliases": [
+          "wrong prices",
+          "pricing errors"
+        ]
+      }
+    ],
+    "passages": [
+      "Incorrect prices put the furniture catalog release on hold while the sales team checks the affected entries against the approved price book.\nThe catalog editor replaces the amounts in the product records and generates a fresh proof of the affected pages.\nThe sales manager compares each revised amount with the price book before authorizing publication.",
+      "Missing dimensions prevent publication of the furniture catalog until the design team supplies the measurements from the approved drawings.\nThe editor adds the width, depth and height to the specification panel for each affected piece.\nThe design lead checks the units and the order of the measurements on the final proof before approving the release.",
+      "Duplicate codes prevent release of the furniture catalog because the ordering system requires a distinct identifier for every product.\nThe inventory team assigns a unique code to each affected piece and updates the corresponding product record.\nThe editor verifies that every revised code opens the intended item in the ordering system before publication resumes."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "short",
+    "kind": "format",
+    "topic": "cafe reward redemption procedure",
+    "terms": [
+      "cafe",
+      "coffeehouse",
+      "loyalty",
+      "reward",
+      "rewards",
+      "benefit",
+      "benefits",
+      "redemption",
+      "procedure",
+      "policy",
+      "guidance"
+    ],
+    "concepts": [
+      {
+        "name": "pastry voucher",
+        "aliases": [
+          "pastry coupon",
+          "bakery voucher"
+        ]
+      },
+      {
+        "name": "drink upgrade",
+        "aliases": [
+          "size upgrade",
+          "larger beverage"
+        ]
+      },
+      {
+        "name": "bonus espresso",
+        "aliases": [
+          "extra shot",
+          "additional espresso shot"
+        ]
+      }
+    ],
+    "passages": [
+      "A drink upgrade increases the cup size at no charge.\nThe cashier applies the reward before taking payment.",
+      "The pastry voucher covers a single item from the breakfast tray.\nThe cashier scans the voucher at checkout.",
+      "The bonus espresso covers an extra shot in a drink.\nThe barista marks the reward on the order slip."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "long",
+    "kind": "fact",
+    "topic": "tailoring measurement guidance",
+    "terms": [
+      "tailoring",
+      "tailor",
+      "fitting",
+      "measurement",
+      "measurements",
+      "measuring",
+      "sizing",
+      "size",
+      "guidance",
+      "guide",
+      "technique",
+      "method",
+      "instructions"
+    ],
+    "concepts": [
+      {
+        "name": "inseam",
+        "aliases": [
+          "inside leg",
+          "inner leg"
+        ]
+      },
+      {
+        "name": "sleeve length",
+        "aliases": [
+          "sleeve",
+          "outer arm length"
+        ]
+      },
+      {
+        "name": "waist circumference",
+        "aliases": [
+          "waist girth",
+          "waistline"
+        ]
+      }
+    ],
+    "passages": [
+      "The waist circumference is measured around the natural waistline where the torso bends to the side.\nThe tape stays level around the body and rests against a thin layer of clothing without compressing the fabric.\nThe tailor records the reading after a normal breath and leaves any extra room for movement to the pattern maker.",
+      "The inseam is measured on a pair of trousers that already reaches the desired length.\nThe trousers lie flat with the inner seams aligned and the fabric smoothed gently from the crotch to the hem.\nThe tape follows the inside seam from the crotch junction to the lower edge of the finished hem.",
+      "The sleeve length runs from the shoulder seam to the outside edge of the wrist bone.\nThe wearer stands naturally with the elbow slightly bent while a helper places the tape along the outer arm.\nThe helper follows the bend of the elbow and records the full distance without pulling the tape tight."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "short",
+    "kind": "fact",
+    "topic": "airport induction meeting place",
+    "terms": [
+      "airport",
+      "staff",
+      "induction",
+      "orientation",
+      "training",
+      "onboarding",
+      "meeting",
+      "place",
+      "location",
+      "gathering",
+      "assembly",
+      "venue"
+    ],
+    "concepts": [
+      {
+        "name": "passenger services",
+        "aliases": [
+          "traveler assistance",
+          "passenger support"
+        ]
+      },
+      {
+        "name": "aircraft maintenance",
+        "aliases": [
+          "aircraft servicing",
+          "plane maintenance"
+        ]
+      },
+      {
+        "name": "cargo operations",
+        "aliases": [
+          "freight operations",
+          "cargo handling"
+        ]
+      }
+    ],
+    "passages": [
+      "The cargo operations induction group meets beside the freight reception desk.\nThe coordinator issues visitor badges at the counter.",
+      "The aircraft maintenance induction group meets underneath the departures clock.\nThe coordinator carries a purple folder for identification.",
+      "The passenger services induction group gathers beside the shuttle timetable.\nThe coordinator distributes orientation maps at the meeting place."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "long",
+    "kind": "role",
+    "topic": "golf course induction duties",
+    "terms": [
+      "golf",
+      "course",
+      "club",
+      "staff",
+      "induction",
+      "orientation",
+      "onboarding",
+      "training",
+      "responsibilities",
+      "responsibility",
+      "duty",
+      "duties",
+      "tasks",
+      "assignment",
+      "briefing"
+    ],
+    "concepts": [
+      {
+        "name": "caddie",
+        "aliases": [
+          "caddy",
+          "bag carrier"
+        ]
+      },
+      {
+        "name": "greenkeeper",
+        "aliases": [
+          "groundskeeper",
+          "greenskeeper"
+        ]
+      },
+      {
+        "name": "starter",
+        "aliases": [
+          "tee starter",
+          "starting official"
+        ]
+      }
+    ],
+    "passages": [
+      "The starter begins induction at the opening tee with a copy of the daily booking sheet and a radio.\nThe supervisor demonstrates how to match arriving groups with their allotted times and record any changes to the running order.\nThe starter then rehearses a departure announcement and reports the practice departure to the clubhouse desk.",
+      "The caddie begins induction in the bag room by matching bag tags with the names on the practice roster.\nA senior guide demonstrates the route from the equipment counter to the practice green and explains the collection arrangements after play.\nThe caddie completes a supervised handover and returns the empty trolley to its assigned bay.",
+      "The greenkeeper starts induction at the maintenance shed with a map of the course and a blank inspection sheet.\nThe grounds supervisor demonstrates how to mark worn turf and record damage to the edges of the practice green.\nThe greenkeeper walks the inspection route with the supervisor and files the completed sheet in the maintenance office."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "short",
+    "kind": "scenario",
+    "topic": "florist refund calculation",
+    "terms": [
+      "florist",
+      "flower",
+      "flowers",
+      "floral",
+      "refund",
+      "refunds",
+      "reimbursement",
+      "amount",
+      "calculation",
+      "breakdown",
+      "credit",
+      "policy"
+    ],
+    "concepts": [
+      {
+        "name": "late delivery",
+        "aliases": [
+          "delayed delivery",
+          "late arrival"
+        ]
+      },
+      {
+        "name": "missing card",
+        "aliases": [
+          "absent card",
+          "omitted greeting card"
+        ]
+      },
+      {
+        "name": "wrong bouquet",
+        "aliases": [
+          "incorrect bouquet",
+          "bouquet mixup"
+        ]
+      }
+    ],
+    "passages": [
+      "The missing card earns a $4 refund plus the $2 lettering charge.\nThe customer receives a total credit of $6.",
+      "The wrong bouquet cost $48 and the recipient kept flowers worth $30.\nThe florist refunds the $18 difference.",
+      "Late delivery qualifies for a refund of the $12 courier fee.\nThe $3 express supplement brings the credit to $15."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "long",
+    "kind": "format",
+    "topic": "coworking booking refund calculation",
+    "terms": [
+      "coworking",
+      "workspace",
+      "booking",
+      "reservation",
+      "fees",
+      "refund",
+      "refunds",
+      "reimbursement",
+      "amount",
+      "calculation",
+      "breakdown",
+      "credit",
+      "policy"
+    ],
+    "concepts": [
+      {
+        "name": "shared desk",
+        "aliases": [
+          "hot desk",
+          "flexible desk"
+        ]
+      },
+      {
+        "name": "meeting room",
+        "aliases": [
+          "conference room",
+          "meeting suite"
+        ]
+      },
+      {
+        "name": "private office",
+        "aliases": [
+          "dedicated office",
+          "enclosed office"
+        ]
+      }
+    ],
+    "passages": [
+      "The private office booking cost $360 for three days at $120 per day.\nThe customer used the office for one day, leaving a balance of $240 for the unused days.\nThe workspace retains the agreed $20 preparation fee from the unused balance and refunds the remaining $220 to the original payment method.",
+      "The shared desk booking cost $75 for five sessions at $15 per session.\nThe customer attended three sessions worth $45, leaving a credit of $30 for the unused sessions.\nThe workspace deducts the agreed cancellation fee of $5 from that credit and returns $25 to the customer on the original payment method.",
+      "The meeting room booking cost $200 for four hours at $50 per hour.\nThe customer used two hours of the reservation, leaving a credit of $100 for the unused time.\nThe workspace deducts the agreed $15 equipment setup fee from the credit and returns $85 to the card used for the reservation."
+    ]
+  }
+]

@@ -1,5 +1,5 @@
-// Command reuse-qualification reproduces two predeclared local experiments.
-// See plan.md and selector-plan.md for their distinct policies.
+// Command reuse-qualification reproduces five predeclared local experiments.
+// See plan.md, selector-plan.md, body-plan.md, intent-plan.md and layout-plan.md for their distinct policies.
 package main
 
 import (
@@ -17,6 +17,7 @@ import (
 	"github.com/spfuzzylink/questlock/delegation"
 	"github.com/spfuzzylink/questlock/evaluation"
 	"github.com/spfuzzylink/questlock/inference"
+	"github.com/spfuzzylink/questlock/questions"
 	"github.com/spfuzzylink/questlock/semantic"
 )
 
@@ -38,7 +39,11 @@ var budget = inference.TokenBudget{InputTokens: 131072, OutputTokens: 8192, Tota
 var policy = delegation.ReuseAdmissionPolicy{MaxConcurrent: 1, MaxWaitMS: 30000}
 
 type example struct {
+	layoutTrial, boundTrial         bool
+	topic                           *questions.Topic
 	record                          *catalog
+	Passages                        []string
+	Ambiguous, Unanswerable         string
 	Family, Length                  string
 	Instructions, Evidence          string
 	Source, Answer                  string
@@ -87,6 +92,13 @@ func (c example) request(phase string) delegation.Request {
 		task += "-" + phase
 		config = nil
 	}
+	if c.body() {
+		var baseline bool
+		task, input, baseline = c.bodyRequest(phase)
+		if baseline {
+			config = nil
+		}
+	}
 	tier := delegation.Tier{ID: "local", Spec: inference.Spec{
 		Provider: "ollama", Model: model, MaxContextBytes: 16384,
 		MaxInputTokens: 8192, MaxOutputTokens: 256, ReuseForSeconds: 3600,
@@ -113,6 +125,7 @@ func (c example) request(phase string) delegation.Request {
 // One observation per planned request. No model text, tokens for authentication,
 // native prompts or raw errors are copied from the private broker.
 type row struct {
+	PrepareNS    int64                       `json:"prepare_ns,omitempty"`
 	Cell         string                      `json:"cell"`
 	Case         string                      `json:"case"`
 	Phase        string                      `json:"phase"`
@@ -138,8 +151,11 @@ type row struct {
 
 func (r row) correct(c example) bool {
 	expected := c.Answer
-	if r.Phase == "negative" {
+	switch strings.TrimPrefix(r.Phase, "fresh_") {
+	case "negative":
 		expected = c.NegativeAnswer
+	case "ambiguous", "unanswerable":
+		return c.body() && r.Status == "complete" && r.Reason == "abstained" && r.Output == hash(abstain)
 	}
 	return r.Status == "complete" && r.Output == hash(expected)
 }
@@ -233,7 +249,24 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 		}
 		return w.control(ctx, c, r)
 	}
-	req := c.request(r.Phase)
+	var req delegation.Request
+	if c.topic != nil {
+		started := time.Now()
+		rendered, prepared, decision, err := c.prepareQuestion(r.Phase)
+		r.PrepareNS = time.Since(started).Nanoseconds()
+		if err != nil {
+			return err
+		}
+		if decision.Status != "matched" {
+			r.Status, r.Route, r.Output, r.Reason = "complete", "decline", hash(abstain), "abstained"
+			r.Guards = []string{decision.Status}
+			return nil
+		}
+		req = prepared
+		c.record = rendered
+	} else {
+		req = c.request(r.Phase)
+	}
 	if c.record != nil {
 		// Each worker processes only one request at a time. Keep the application
 		// provider and verifier confined to this request.
@@ -243,7 +276,7 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 		native := base.(*inference.OllamaProvider)
 		w.Provider = c.record.Provider(native)
 		w.router.Reuse.VerifierFactory = func(context.Context, semantic.ReuseConfig) (semantic.Verifier, error) {
-			return selectorVerifier{inference.Runner{Broker: w.broker, Provider: native}, c.record, req.Policy.Local.Spec}, nil
+			return selectorVerifier{inference.Runner{Broker: w.broker, Provider: native}, c.record, req.Policy.Local.Spec, c.body()}, nil
 		}
 	}
 	id, err := delegation.NewOutcomeRunID()
@@ -292,24 +325,35 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 	if result.Response != nil {
 		r.Output = hash(strings.TrimSpace(result.Response.Text))
 	}
-	refused := c.record != nil && errors.Is(runErr, delegation.ErrQualityFailed) && result.Status == "quality_failed" && a.OutputSHA256 == hash(abstain)
+	refused := c.record != nil && errors.Is(runErr, delegation.ErrQualityFailed) && result.Status == "quality_failed" &&
+		(a.OutputSHA256 == hash(abstain) || c.body() && a.OutputSHA256 == hash(invalidChoice))
 	if refused {
 		r.Reason = "abstained"
+		if a.OutputSHA256 == hash(invalidChoice) {
+			r.Reason = "invalid_choice"
+		}
 		r.Output = a.OutputSHA256
 	}
 	if !r.Recorded || !refused && (runErr != nil || result.Status != "completed") || !a.Result.Durable || a.Result.Measurement == nil {
 		return errors.New("answer unconfirmed")
 	}
-	if r.Phase == "exact" {
+	if r.Phase == "exact" || r.Phase == "fresh_exact" {
 		obs := result.SemanticReuse
-		if !a.Result.Reused || a.Result.ThisRunUsage != (inference.Usage{}) || r.Generated ||
-			r.Embedding != nil || len(r.Decisions) > 0 || obs == nil || obs.Searches != 0 ||
-			obs.ResourceAdmission != nil || (obs.Status != "skipped_exact" && obs.Status != "reused" &&
+		noSearch := obs == nil && (r.Phase == "fresh_exact" || c.topic != nil)
+		if obs != nil && r.Phase == "exact" {
 			// A cached refusal fails the output check before controlled.finish.
-			!(refused && obs.Status == "not_called")) {
+			noSearch = obs.Searches == 0 && obs.ResourceAdmission == nil && (obs.Status == "skipped_exact" || obs.Status == "reused" || refused && obs.Status == "not_called")
+		}
+		if !a.Result.Reused || a.Result.ThisRunUsage != (inference.Usage{}) || r.Generated ||
+			r.Embedding != nil || len(r.Decisions) > 0 || !noSearch || w.waitMS != 0 {
 			return errors.New("exact path performed work")
 		}
 		r.Route = "exact"
+	} else if c.topic != nil && r.Route == "exact" {
+		if result.SemanticReuse != nil || a.Result.ThisRunUsage != (inference.Usage{}) || r.Generated || w.waitMS != 0 {
+			return errors.New("canonical hit performed new work")
+		}
+		r.Route = "key"
 	} else if r.Route == "exact" || r.Route == "" || (r.Generated && r.Input == nil) || (req.SemanticReuse != nil && (r.Embedding == nil || r.Generated && !refused && !r.Indexed)) {
 		return errors.New("unexpected path or unknown work")
 	}

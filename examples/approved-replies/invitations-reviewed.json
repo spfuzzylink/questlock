@@ -1,0 +1,17 @@
+{
+  "definition": {
+    "topic": "member invitation guidance",
+    "terms": ["invitation", "invite", "link"],
+    "concepts": [
+      {"name": "missing", "aliases": ["never arrived"]},
+      {"name": "expired", "aliases": ["timed out"]},
+      {"name": "already used", "aliases": ["already redeemed"]}
+    ]
+  },
+  "passages": [
+    "An expired invitation needs a new link. Ask the workspace owner for a replacement.",
+    "For a missing invitation, check your spam folder. Confirm the delivery address with the workspace owner.",
+    "An invitation already used has been redeemed. Sign in with the account that accepted it."
+  ],
+  "layouts": false
+}

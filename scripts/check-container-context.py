@@ -16,7 +16,7 @@ GO_DIRECTORIES = {
     "semantic", "internal/semanticquest", "internal/controlledquest", "internal/validityeval",
     "cmd/questlock", "internal/store", "internal/httpapi", "internal/agentsetup", "internal/configguard", "internal/onboardingclient",
     "internal/localruntime", "internal/desktopbundle", "internal/nativeagent", "internal/teamquest", "team",
-    "client", "protocol", "inference", "admission", "edge", "internal/edgequest", "systemone", "observability", "evaluation", "delegation", "worker", "outcomes", "revision", "retention", "writing",
+    "client", "protocol", "inference", "admission", "edge", "internal/edgequest", "systemone", "observability", "evaluation", "delegation", "worker", "outcomes", "revision", "retention", "writing", "replies", "questions", "examples/reuse-qualification/passage",
 }
 EMBEDDED_FILES = {
     "systemone/bridge.py",
@@ -45,11 +45,14 @@ REQUIRED_FILES = TOP_LEVEL | EMBEDDED_FILES | {
     "edge/edge.go", "internal/edgequest/quest.go", "systemone/runner.go",
     "cmd/questlock/main.go", "internal/store/store.go", "internal/httpapi/httpapi.go",
     "internal/agentsetup/install.go", "client/client.go", "protocol/protocol.go", "inference/runner.go",
-    "observability/langfuse.go", "evaluation/fixtures.go", "delegation/router.go", "worker/worker.go", "outcomes/store.go", "revision/types.go", "admission/scheduler.go",
+    "observability/langfuse.go", "evaluation/fixtures.go", "delegation/router.go", "worker/worker.go", "outcomes/store.go", "revision/types.go", "replies/catalog.go", "questions/topic.go", "examples/reuse-qualification/passage/bound.go", "admission/scheduler.go",
 }
 PRIVATE_SENTINELS = (
     "internal/validityeval/context-private.token", "internal/validityeval/nested/context-private.go",
     "internal/controlledquest/context-private.token", "internal/controlledquest/nested/context-private.go",
+    "examples/reuse-qualification/passage/bound-private.json", "examples/reuse-qualification/passage/nested/context-private.go",
+    "questions/context-private.json", "questions/nested/context-private.go",
+    "replies/context-private.json", "replies/nested/context-private.go",
     "writing/context-private.json", "writing/nested/context-private.go",
     "retention/context-private.gzip", "retention/context-private.json", "retention/nested/context-private.go",
     "internal/teamquest/context-private.token", "internal/teamquest/nested/context-private.go",

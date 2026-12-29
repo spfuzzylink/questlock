@@ -1,0 +1,594 @@
+[
+  {
+    "family": "broker_lifecycle",
+    "length": "short",
+    "kind": "role",
+    "topic": "livestock brokerage auction duties",
+    "terms": [
+      "livestock",
+      "cattle",
+      "broker",
+      "brokerage",
+      "auction",
+      "sale",
+      "duties",
+      "duty",
+      "responsibilities",
+      "responsibility",
+      "tasks",
+      "checklist"
+    ],
+    "concepts": [
+      {
+        "name": "auctioneer",
+        "aliases": [
+          "bid caller",
+          "bidding announcer"
+        ]
+      },
+      {
+        "name": "clerk",
+        "aliases": [
+          "sales clerk",
+          "record keeper"
+        ]
+      },
+      {
+        "name": "ring steward",
+        "aliases": [
+          "ring attendant",
+          "ring assistant"
+        ]
+      }
+    ],
+    "passages": [
+      "The ring steward checks the pen numbers against the sale order.\nThe next group enters the ring through the side gate.",
+      "The auctioneer announces the lot number and opens the bidding.\nA final call confirms the winning bid for the lot.",
+      "The clerk enters the winning paddle number and price in the sales ledger.\nA printed receipt accompanies each completed sale."
+    ]
+  },
+  {
+    "family": "broker_lifecycle",
+    "length": "long",
+    "kind": "fact",
+    "topic": "insurance broker renewal procedure",
+    "terms": [
+      "insurance",
+      "policy",
+      "policies",
+      "coverage",
+      "cover",
+      "brokerage",
+      "broker",
+      "renewal",
+      "renewals",
+      "procedure",
+      "process",
+      "guidance",
+      "paperwork",
+      "checklist"
+    ],
+    "concepts": [
+      {
+        "name": "vehicle",
+        "aliases": [
+          "car",
+          "motor"
+        ]
+      },
+      {
+        "name": "home contents",
+        "aliases": [
+          "household contents",
+          "personal belongings"
+        ]
+      },
+      {
+        "name": "pet",
+        "aliases": [
+          "companion animal",
+          "pets"
+        ]
+      }
+    ],
+    "passages": [
+      "For home contents coverage, the broker reviews the inventory of belongings with the client and records the replacement value of each room’s furnishings.\nThe renewal schedule groups the items by room and shows the agreed total value.\nThe broker sends the schedule to the client and files the signed copy with the household policy.",
+      "The broker begins a pet policy renewal by checking the animal’s registered name and microchip number with the owner.\nThe renewal form includes the veterinary practice address and the updated annual benefit limit.\nThe broker records the owner’s acceptance of the premium and issues a fresh certificate for the coming year.",
+      "The vehicle renewal starts with a check of the registration number and the recorded mileage against the client’s latest figures.\nThe broker updates the list of named drivers and confirms the location of the overnight parking space.\nThe renewal pack includes the revised premium, the policy schedule and a copy of the motor certificate."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "short",
+    "kind": "scenario",
+    "topic": "ice rink incident handoff",
+    "terms": [
+      "ice",
+      "rink",
+      "skating",
+      "shift",
+      "incident",
+      "incidents",
+      "handoff",
+      "handover",
+      "update",
+      "report",
+      "briefing",
+      "disruption",
+      "fault"
+    ],
+    "concepts": [
+      {
+        "name": "resurfacer breakdown",
+        "aliases": [
+          "resurfacer failure",
+          "broken resurfacer"
+        ]
+      },
+      {
+        "name": "damaged boards",
+        "aliases": [
+          "cracked boards",
+          "board damage"
+        ]
+      },
+      {
+        "name": "snapped lace",
+        "aliases": [
+          "lace break",
+          "torn lace"
+        ]
+      }
+    ],
+    "passages": [
+      "The snapped lace on a rental skate delayed the beginner class.\nThe rental desk has issued a replacement pair.",
+      "A resurfacer breakdown delayed the afternoon skating session.\nThe next shift has the revised start times at reception.",
+      "The damaged boards beside the visitors’ bench have closed the practice rink.\nThe school group has moved to the main rink."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "long",
+    "kind": "format",
+    "topic": "campground incident handover",
+    "terms": [
+      "campground",
+      "campsite",
+      "camp",
+      "camping",
+      "park",
+      "shift",
+      "incident",
+      "incidents",
+      "handover",
+      "handoff",
+      "update",
+      "report",
+      "briefing",
+      "summary"
+    ],
+    "concepts": [
+      {
+        "name": "torn tent",
+        "aliases": [
+          "ripped tent",
+          "tent tear"
+        ]
+      },
+      {
+        "name": "pump failure",
+        "aliases": [
+          "pump breakdown",
+          "broken pump"
+        ]
+      },
+      {
+        "name": "missing signs",
+        "aliases": [
+          "lost signs",
+          "missing signposts"
+        ]
+      }
+    ],
+    "passages": [
+      "The pump failure at the east wash station has interrupted the supply of water to the dishwashing sinks.\nStaff have placed directions to the west kitchen at each entrance and marked the working sinks on the site map.\nThe evening team will meet the repair technician at reception and record the service visit in the shift log.",
+      "The torn tent on the meadow pitch has left a family of four waiting in the reception lounge.\nThe site manager has reserved a furnished cabin for the night and arranged a trolley for the family’s luggage.\nThe incoming team will issue the cabin key and collect the damaged canvas for the repairs workshop.",
+      "The missing signs at the fork in the gravel road have led several drivers into the maintenance yard.\nThe grounds team has placed temporary arrows along the route to the riverside pitches and stationed a guide at the fork.\nThe next shift will collect the replacement signposts from the store and confirm their locations with the guide."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "short",
+    "kind": "role",
+    "topic": "museum exhibition opening duties",
+    "terms": [
+      "museum",
+      "exhibition",
+      "exhibit",
+      "opening",
+      "launch",
+      "release",
+      "readiness",
+      "preview",
+      "duties",
+      "duty",
+      "tasks",
+      "responsibility",
+      "responsibilities",
+      "checklist"
+    ],
+    "concepts": [
+      {
+        "name": "curator",
+        "aliases": [
+          "collections curator",
+          "curatorial lead"
+        ]
+      },
+      {
+        "name": "mount maker",
+        "aliases": [
+          "mount specialist",
+          "display mount technician"
+        ]
+      },
+      {
+        "name": "lighting designer",
+        "aliases": [
+          "illumination designer",
+          "lighting consultant"
+        ]
+      }
+    ],
+    "passages": [
+      "The curator checks each object label against the accession register.\nThe exhibition file receives a signed copy of the label proofs.",
+      "The lighting designer tests the programmed scenes along the visitor route.\nThe control desk receives the approved scene settings.",
+      "The mount maker checks the fit of every object support inside the cases.\nThe installation log records the final adjustments."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "long",
+    "kind": "scenario",
+    "topic": "street map publication procedure",
+    "terms": [
+      "street",
+      "streets",
+      "map",
+      "maps",
+      "publication",
+      "release",
+      "launch",
+      "readiness",
+      "procedure",
+      "guidance",
+      "review",
+      "checks",
+      "correction"
+    ],
+    "concepts": [
+      {
+        "name": "reversed arrows",
+        "aliases": [
+          "backward arrows",
+          "reversed direction markers"
+        ]
+      },
+      {
+        "name": "misplaced landmarks",
+        "aliases": [
+          "mislocated landmarks",
+          "landmark displacement"
+        ]
+      },
+      {
+        "name": "omitted names",
+        "aliases": [
+          "missing names",
+          "absent names"
+        ]
+      }
+    ],
+    "passages": [
+      "The cartography team corrects reversed arrows by comparing each affected road segment with the traffic direction register.\nThe editor places a fresh arrow along the center of each segment and generates a proof at the intended print scale.\nA second reader traces the permitted direction through each junction and signs the map release sheet.",
+      "The editor resolves omitted names by matching the affected streets to entries in the municipal address register.\nThe lettering team positions each restored label along the corresponding road and adjusts the spacing around junctions.\nA proofreader compares the completed labels with the register and records approval in the publication ledger.",
+      "The survey team corrects misplaced landmarks by plotting their verified coordinates on the working map.\nThe editor moves each symbol to its surveyed position and adjusts the accompanying caption to keep nearby roads legible.\nThe production lead checks the final proof against the survey log and approves the revised map for distribution."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "short",
+    "kind": "format",
+    "topic": "farm shop produce storage guidance",
+    "terms": [
+      "farm",
+      "shop",
+      "market",
+      "produce",
+      "storage",
+      "storing",
+      "handling",
+      "care",
+      "freshness",
+      "guidance",
+      "advice",
+      "instructions",
+      "tips"
+    ],
+    "concepts": [
+      {
+        "name": "basil",
+        "aliases": [
+          "sweet basil",
+          "basil leaves"
+        ]
+      },
+      {
+        "name": "rhubarb",
+        "aliases": [
+          "rhubarb stalks",
+          "rhubarb stems"
+        ]
+      },
+      {
+        "name": "pears",
+        "aliases": [
+          "pear",
+          "pear fruit"
+        ]
+      }
+    ],
+    "passages": [
+      "Wrap the rhubarb stalks in a clean cloth.\nPlace the wrapped bundle in the vegetable drawer of the refrigerator.",
+      "Arrange the pears in a single layer on a shallow tray.\nKeep the tray in a cool part of the kitchen.",
+      "Stand the basil stems in a small jar of fresh water.\nKeep the jar on a bright kitchen counter."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "long",
+    "kind": "fact",
+    "topic": "recycling center dropoff procedure",
+    "terms": [
+      "recycling",
+      "center",
+      "centre",
+      "depot",
+      "dropoff",
+      "disposal",
+      "collection",
+      "sorting",
+      "procedure",
+      "guidance",
+      "instructions",
+      "materials"
+    ],
+    "concepts": [
+      {
+        "name": "glass jars",
+        "aliases": [
+          "glass containers",
+          "jars"
+        ]
+      },
+      {
+        "name": "newspapers",
+        "aliases": [
+          "newsprint",
+          "newspaper"
+        ]
+      },
+      {
+        "name": "aluminum cans",
+        "aliases": [
+          "aluminium cans",
+          "drink cans"
+        ]
+      }
+    ],
+    "passages": [
+      "At the recycling center, aluminum cans belong in the blue metal hopper beside the unloading bay.\nThe attendant asks visitors to empty each can and place it loosely in the opening with the pull tab attached.\nThe hopper feeds a collection cage that the depot team weighs at the end of the day.",
+      "Visitors bring glass jars to the padded sorting table beside the entrance to the recycling yard.\nThe attendant collects the loose lids in a metal tray and sorts the empty containers by color.\nVisitors lower each jar through the round opening in the collection bin that matches the color of the glass.",
+      "The recycling center accepts dry newspapers at the covered paper bay near the exit gate.\nVisitors remove any plastic sleeves and stack the folded papers on the wooden pallet inside the marked area.\nThe attendant ties each completed stack with twine and moves the bundle to the indoor paper store."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "short",
+    "kind": "fact",
+    "topic": "workshop induction kit",
+    "terms": [
+      "workshop",
+      "induction",
+      "onboarding",
+      "orientation",
+      "training",
+      "starter",
+      "kit",
+      "equipment",
+      "supplies",
+      "contents",
+      "materials",
+      "tools",
+      "inventory"
+    ],
+    "concepts": [
+      {
+        "name": "woodworking",
+        "aliases": [
+          "carpentry",
+          "woodcraft"
+        ]
+      },
+      {
+        "name": "sewing",
+        "aliases": [
+          "stitching",
+          "needlework"
+        ]
+      },
+      {
+        "name": "metalworking",
+        "aliases": [
+          "metalwork",
+          "metal fabrication"
+        ]
+      }
+    ],
+    "passages": [
+      "The sewing induction kit contains a pincushion, fabric scissors and a tape measure.\nA cotton sampler completes the set.",
+      "The woodworking induction kit includes a marking gauge and a carpenter’s square.\nA canvas roll holds both measuring tools.",
+      "The metalworking induction kit contains a steel rule, a scriber and a center punch.\nA fitted case protects the instruments."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "long",
+    "kind": "role",
+    "topic": "wildlife survey induction duties",
+    "terms": [
+      "wildlife",
+      "survey",
+      "field",
+      "induction",
+      "onboarding",
+      "orientation",
+      "training",
+      "duties",
+      "duty",
+      "tasks",
+      "responsibility",
+      "responsibilities",
+      "assignment",
+      "briefing"
+    ],
+    "concepts": [
+      {
+        "name": "bird counter",
+        "aliases": [
+          "bird observer",
+          "bird spotter"
+        ]
+      },
+      {
+        "name": "route leader",
+        "aliases": [
+          "trail leader",
+          "route guide"
+        ]
+      },
+      {
+        "name": "data recorder",
+        "aliases": [
+          "recording clerk",
+          "data scribe"
+        ]
+      }
+    ],
+    "passages": [
+      "The data recorder collects the field tablet and opens a blank survey form for the induction walk.\nThe supervisor reads a set of practice observations aloud while the trainee enters each location, species and count in the corresponding fields.\nThe trainee saves the completed form and checks the totals against the supervisor’s practice sheet.",
+      "The bird counter collects a pair of binoculars and a laminated identification card at the start of induction.\nThe trainer demonstrates a slow scan of the reed beds from the viewing platform and points out the boundaries of each section.\nThe trainee counts the visible birds by species and reads the totals aloud for the group.",
+      "The route leader collects the survey map and walks the marked trail with the induction group.\nAt each observation station the trainee identifies the marker number and explains the path to the next stopping place.\nThe group completes the circuit at the field office and marks the full route on a shared map."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "short",
+    "kind": "scenario",
+    "topic": "tuition refund calculation",
+    "terms": [
+      "tuition",
+      "college",
+      "fees",
+      "payment",
+      "refund",
+      "refunds",
+      "reimbursement",
+      "calculation",
+      "amount",
+      "breakdown",
+      "credit",
+      "policy"
+    ],
+    "concepts": [
+      {
+        "name": "course transfer",
+        "aliases": [
+          "class transfer",
+          "program switch"
+        ]
+      },
+      {
+        "name": "bursary award",
+        "aliases": [
+          "grant award",
+          "bursary approval"
+        ]
+      },
+      {
+        "name": "withdrawal",
+        "aliases": [
+          "enrollment cancellation",
+          "enrolment cancellation"
+        ]
+      }
+    ],
+    "passages": [
+      "The withdrawal credit starts at $450 for unused classes.\nThe college retains a $25 processing fee and refunds $425.",
+      "The bursary award covers $300 of the $800 tuition payment.\nThe college returns $300 and retains the remaining $500.",
+      "The course transfer replaces a $720 enrollment with a $560 enrollment.\nThe college refunds the $160 difference to the student."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "long",
+    "kind": "format",
+    "topic": "car detailing refund calculation",
+    "terms": [
+      "car",
+      "auto",
+      "vehicle",
+      "detailing",
+      "service",
+      "booking",
+      "package",
+      "refund",
+      "refunds",
+      "reimbursement",
+      "calculation",
+      "amount",
+      "breakdown",
+      "payment",
+      "credit",
+      "policy"
+    ],
+    "concepts": [
+      {
+        "name": "wheel polishing",
+        "aliases": [
+          "rim polishing",
+          "wheel polish"
+        ]
+      },
+      {
+        "name": "upholstery cleaning",
+        "aliases": [
+          "seat cleaning",
+          "fabric cleaning"
+        ]
+      },
+      {
+        "name": "wax treatment",
+        "aliases": [
+          "waxing",
+          "body wax"
+        ]
+      }
+    ],
+    "passages": [
+      "The upholstery cleaning package cost $100 for five seats at $20 per seat.\nThe detailer cleaned the two front seats, earning $40 of the original payment and leaving a balance of $60.\nThe business deducts the agreed $8 preparation charge from that balance and returns $52 to the customer’s payment card.",
+      "The wax treatment package cost $150 for three visits at $50 per visit.\nThe customer used two visits worth $100 and cancelled the final appointment, leaving a balance of $50.\nThe detailer deducts the agreed cancellation fee of $6 and returns the remaining $44 to the customer’s original payment card.",
+      "The wheel polishing service cost $80 for four wheels at $20 per wheel.\nThe detailer finished the two front wheels and credited the remaining $40 for the rear pair to the customer’s account.\nThe business applies a $5 courtesy credit for the interruption and issues a total refund of $45."
+    ]
+  }
+]

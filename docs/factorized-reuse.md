@@ -14,6 +14,16 @@ an application can select once, copy the approved body locally and use
 ordinary exact replay. The factorized policy and its earlier failures remain
 unchanged.
 
+The [body-dependent evaluation](benchmarks/reuse-qualification/body.md)
+also missed required declines. Where applications already know the deciding
+facts, [approved replies](../examples/approved-replies/README.md) check the
+current catalog without invoking a verifier.
+
+A separate [question-key study](benchmarks/reuse-qualification/layout.md)
+uses reviewed vocabulary to prepare an exact request before generation.
+It requires one deciding concept inside a trusted topic and can separately
+bind a requested layout. It does not change the factorized verifier.
+
 ## Earlier fixed-source diagnostics
 
 The assessment-enabled pilot stopped under critical

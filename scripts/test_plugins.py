@@ -297,6 +297,51 @@ class PluginBootstrapTests(unittest.TestCase):
         self.assertFalse(self.fixture.log.exists())
         self.assertEqual(list(outside.iterdir()), [])
 
+    def test_bootstrap_waits_when_mkdir_misreports_a_contended_lock(self):
+        # Simulate a peer acquiring the old directory lock while mkdir is
+        # running. Affected mkdir versions return success to both callers.
+        lock = self.cache / "bootstrap.lock"
+        lock.mkdir(parents=True)
+        staged = self.cache / "ready"
+        staged.write_bytes(self.runtime)
+        staged.chmod(0o700)
+        self.fixture.env["QUESTLOCK_TEST_CACHE"] = str(self.cache)
+        tools = self.root / "mock tools"
+        mkdir = tools / "mkdir"
+        mkdir.write_text("""#!/bin/sh
+if [ "$1" = "$QUESTLOCK_TEST_CACHE/bootstrap.lock" ] && [ -d "$1" ]; then exit 0; fi
+exec /bin/mkdir "$@"
+""")
+        mkdir.chmod(0o755)
+        # The peer publishes and releases the lock on the first wait.
+        sleep = tools / "sleep"
+        sleep.write_text("""#!/bin/sh
+set -eu
+cd "$QUESTLOCK_TEST_CACHE"
+mv ready questlock
+rmdir bootstrap.lock
+""")
+        sleep.chmod(0o755)
+        result = self.run_launcher("try", "codex")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(self.fixture.log.exists())
+        self.assertFalse(staged.exists())
+        self.assertFalse(lock.exists())
+        self.assertEqual((self.cache / "questlock").read_bytes(), self.runtime)
+        self.assertEqual(json.loads(self.args_log.read_text()), ["plugin", "try", "--client", "codex"])
+
+    def test_bootstrap_refuses_dangling_lock_symlink(self):
+        self.cache.mkdir(parents=True)
+        lock = self.cache / "bootstrap.lock"
+        outside = self.root / "outside"
+        lock.symlink_to(outside)
+        result = self.run_launcher("try", "codex")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("invalid bootstrap lock", result.stderr)
+        self.assertTrue(lock.is_symlink())
+        self.assertFalse(outside.exists())
+        self.assertFalse(self.fixture.log.exists())
+
     def test_concurrent_bootstrap_publishes_once_and_reuses_verified_runtime(self):
         command = ["/bin/sh", str(self.plugin / "scripts/run.sh"), "try", "codex"]
         processes = [subprocess.Popen(command, cwd=self.root, env=self.fixture.env,

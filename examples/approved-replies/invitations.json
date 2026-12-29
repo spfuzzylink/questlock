@@ -1,0 +1,20 @@
+{
+  "scope": "support/invitations",
+  "rules": [
+    {
+      "id": "missing-invitation",
+      "when": [{"key": "delivery", "value": "missing"}, {"key": "audience", "value": "member"}],
+      "text": "Check your spam folder and confirm the email address on your account."
+    },
+    {
+      "id": "expired-invitation",
+      "when": [{"key": "delivery", "value": "expired"}, {"key": "audience", "value": "member"}],
+      "text": "Ask the workspace owner for a new invitation link."
+    },
+    {
+      "id": "expired-owner",
+      "when": [{"key": "delivery", "value": "expired"}, {"key": "audience", "value": "owner"}],
+      "text": "Open Members, cancel the expired invitation and send a new link."
+    }
+  ]
+}

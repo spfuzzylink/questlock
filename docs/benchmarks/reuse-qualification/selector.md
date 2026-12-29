@@ -150,7 +150,6 @@ with no conversion to dollars, hosted allowance or human review time.
   after extracting the application helper.
 - [Replay without inference](../../../examples/reuse-qualification/README.md#replay-without-a-model).
   This population is now consumed. [Issue 44](https://github.com/spfuzzylink/questlock/issues/44)
-  remains open for broader verification. It needs fresh evidence on questions
-  where headings alone cannot decide the answer, including ambiguity and
-  out-of-scope requests. The [earlier 618 attempts](../factorized-reuse/README.md)
+  closed with a no-go for general reuse. [Issue 47](body.md) tested
+  unheaded text, ambiguous and out-of-scope requests. The [earlier 618 attempts](../factorized-reuse/README.md)
   and 31 unresolved fences remain intact.

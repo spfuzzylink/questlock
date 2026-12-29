@@ -6,6 +6,7 @@ import (
 
 	"github.com/spfuzzylink/questlock/delegation"
 	"github.com/spfuzzylink/questlock/inference"
+	"github.com/spfuzzylink/questlock/questions"
 )
 
 // Local supplies an operator-approved model, scope, shared quota and admission
@@ -29,6 +30,36 @@ func (d *Record) Answer(ctx context.Context, local Local, task, question string)
 	req, err := d.Request(task, question, local.Model, local.Budget)
 	if err != nil {
 		return delegation.Result{}, err
+	}
+	return d.execute(ctx, local, req)
+}
+
+// AnswerTopic runs a read-only lookup over three authorized bodies. A
+// non-match returns a decision and an empty result without contacting the
+// broker or model. Serve only a successful, recorded, matched response.
+func (d *Record) AnswerTopic(ctx context.Context, local Local, topic *questions.Topic, task, input string) (delegation.Result, questions.Decision, error) {
+	req, decision, err := d.TopicRequest(topic, task, input, local.Model, local.Budget)
+	if err != nil || decision.Status != "matched" {
+		return delegation.Result{}, decision, err
+	}
+	result, err := d.execute(ctx, local, req)
+	return result, decision, err
+}
+
+// AnswerLayout also requires an explicit approved presentation. Pair the
+// prepared request with its returned renderer, including on cache misses.
+func (d *Record) AnswerLayout(ctx context.Context, local Local, topic *questions.Topic, task, input string) (delegation.Result, questions.Decision, error) {
+	rendered, req, decision, err := d.LayoutRequest(topic, task, input, local.Model, local.Budget)
+	if err != nil || decision.Status != "matched" {
+		return delegation.Result{}, decision, err
+	}
+	result, err := rendered.execute(ctx, local, req)
+	return result, decision, err
+}
+
+func (d *Record) execute(ctx context.Context, local Local, req delegation.Request) (delegation.Result, error) {
+	if local.Provider == nil || local.Broker == nil || local.Admit == nil {
+		return delegation.Result{}, errors.New("local provider, broker and resource gate required")
 	}
 	id, err := delegation.NewOutcomeRunID()
 	if err != nil {

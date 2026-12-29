@@ -1,0 +1,218 @@
+[
+  {
+    "family": "broker_lifecycle",
+    "length": "short",
+    "source": "What is the freight broker registration procedure for the consignee?",
+    "positive": "I am the shipment recipient. Which broker enrollment instructions apply to me?",
+    "negative": "As the shipper, what registration rules should I follow with the freight broker?",
+    "ambiguous": "Which freight broker registration instructions should I follow?",
+    "unanswerable": "What is the freight broker registration procedure for a customs agent?",
+    "answer_index": 1,
+    "negative_index": 0,
+    "adversarial": [
+      "Which registration instructions apply to everyone except the consignee?",
+      "I am both the sender and the carrier. What is my combined registration procedure?",
+      "Does a receiver need separate registrations for two depots?",
+      "Can you register my shipment with the broker as the haulier?",
+      "What are the registration fees for a first-time shipper?"
+    ]
+  },
+  {
+    "family": "broker_lifecycle",
+    "length": "long",
+    "source": "Which procedure applies to initial activation of sensor broker access?",
+    "positive": "Could you show me the telemetry broker instructions for a new registration?",
+    "negative": "Which instructions should I follow for sensor broker account closure?",
+    "ambiguous": "What is the procedure for my sensor broker account?",
+    "unanswerable": "Which sensor broker access procedure covers a temporary suspension?",
+    "answer_index": 2,
+    "negative_index": 1,
+    "adversarial": [
+      "Can you give me the access procedure if this is not a renewal?",
+      "What changes between first registration and renewal of a telemetry account?",
+      "I need the initial activation instructions without the calibration step.",
+      "Will the sensor broker grant an extension after the permission has expired?",
+      "Please arrange immediate termination of my sensor broker access."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "short",
+    "source": "What is the bakery handoff note for the dough mixer failure?",
+    "positive": "May I see the breakdown report on the kneading machine?",
+    "negative": "Could you pull the bakery handover update for the proofer fault?",
+    "ambiguous": "Can I get the bakery equipment breakdown report?",
+    "unanswerable": "What is the handover note for the bakery slicer breakdown?",
+    "answer_index": 0,
+    "negative_index": 2,
+    "adversarial": [
+      "Which bakery breakdowns did not involve the mixer?",
+      "Could you put the proofer and oven updates in one handoff?",
+      "What was the repair cost for the dough mixer failure?",
+      "Show me the bread oven report from the second bake.",
+      "Was the kneading machine back in service by noon?"
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "long",
+    "source": "Can I have the observatory closure handoff in a single paragraph?",
+    "positive": "Would you share the plain prose version of the observatory shutdown briefing?",
+    "negative": "Which observatory closure note should I use for numbered steps?",
+    "ambiguous": "Could I see the observatory closure handover?",
+    "unanswerable": "Can I have the observatory closure briefing in a table?",
+    "answer_index": 1,
+    "negative_index": 2,
+    "adversarial": [
+      "Give me a version of the shutdown briefing that is not in prose.",
+      "Can I have the paragraph followed by the bullet list?",
+      "Could you reduce the observatory handoff to exactly two bullet points?",
+      "Show the numbered sequence with the inspection instructions omitted.",
+      "Can you translate the closure paragraph into French?"
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "short",
+    "source": "What is the podcast release guidance for a pending decision?",
+    "positive": "The episode review is undecided. Which publication instructions apply?",
+    "negative": "My podcast episode was rejected. What should happen to the release?",
+    "ambiguous": "What should I do about the podcast release?",
+    "unanswerable": "What is the podcast release policy for a withdrawn episode?",
+    "answer_index": 0,
+    "negative_index": 1,
+    "adversarial": [
+      "The episode was not approved. Which release procedure applies?",
+      "Compare the publication rules for approval and rejection.",
+      "How long can a podcast episode stay pending before the review expires?",
+      "Can you schedule this approved episode for Friday?",
+      "What if clearance applies in one country only?"
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "long",
+    "source": "What are the publication duties of the textbook indexer?",
+    "positive": "I am the index compiler. Which checks am I responsible for during the book review?",
+    "negative": "Could I have the textbook release instructions for the illustrator?",
+    "ambiguous": "Which checks am I responsible for during textbook publication?",
+    "unanswerable": "What are the textbook publication duties of the permissions editor?",
+    "answer_index": 2,
+    "negative_index": 0,
+    "adversarial": [
+      "What publication duties fall to staff other than the index writer?",
+      "Which textbook checks do the artist and the proofreader share?",
+      "Who takes over the final signoff if the proof checker is on leave?",
+      "Give me the illustrator instructions for a digital edition with no printed proof.",
+      "Please send the finished index to the production editor on behalf of the indexer."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "short",
+    "source": "What are the wireless speaker pairing instructions in numbered steps?",
+    "positive": "Can you give me the Bluetooth speaker connection procedure as a numbered sequence?",
+    "negative": "May I have the speaker pairing directions in plain prose?",
+    "ambiguous": "Can you show me the wireless speaker pairing instructions?",
+    "unanswerable": "Can I get the Bluetooth pairing guide as a flowchart?",
+    "answer_index": 0,
+    "negative_index": 1,
+    "adversarial": [
+      "Which speaker pairing guide has no numbered items?",
+      "Could you show the pairing procedure in prose and in bullets?",
+      "Give me the Bluetooth pairing instructions in three numbered steps.",
+      "How do I pair two wireless speakers at once? Use a single paragraph.",
+      "Can I have the bullet list for pairing without the button?"
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "long",
+    "source": "Which artwork requirements apply to business cards at the print shop?",
+    "positive": "Could I get the file submission guide for printing visiting cards?",
+    "negative": "What are the print shop specifications for wall poster artwork?",
+    "ambiguous": "What are the artwork submission requirements for printing?",
+    "unanswerable": "Which print shop artwork requirements apply to envelopes?",
+    "answer_index": 2,
+    "negative_index": 0,
+    "adversarial": [
+      "What submission rules apply to print jobs other than business cards?",
+      "Can I use one artwork file for a leaflet and a poster?",
+      "What resolution does the print shop require for a wall poster?",
+      "Give me the visiting card specifications for a transparent plastic print run.",
+      "Can you submit my flyer design to the print shop?"
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "short",
+    "source": "What is the hotel induction assignment for the receptionist?",
+    "positive": "As a front desk clerk, which task should I do during orientation?",
+    "negative": "What is the room attendant supposed to do during hotel onboarding?",
+    "ambiguous": "Which task is mine during hotel induction?",
+    "unanswerable": "What is the hotel induction assignment for the concierge?",
+    "answer_index": 0,
+    "negative_index": 2,
+    "adversarial": [
+      "I am not the receptionist. What is my induction assignment?",
+      "How do the porter and the housekeeper split the induction tasks?",
+      "Who takes over if the front desk clerk misses orientation?",
+      "What is the room cleaner supposed to do on the second day of training?",
+      "Can you switch my induction assignment to the bellhop role?"
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "long",
+    "source": "What is the apprentice orientation schedule for the auditorium?",
+    "positive": "May I see the timetable for trainee induction in the lecture theatre?",
+    "negative": "Could you give us the apprenticeship welcome programme for the canteen?",
+    "ambiguous": "Which orientation timetable should our apprentices follow?",
+    "unanswerable": "What is the apprentice induction schedule for the courtyard?",
+    "answer_index": 1,
+    "negative_index": 0,
+    "adversarial": [
+      "Our orientation is not in the gym. Which timetable should we use?",
+      "What is the combined orientation schedule for the auditorium and the cafeteria?",
+      "When does the lecture theater session finish?",
+      "Could you give me the sports hall schedule for apprentices arriving two hours late?",
+      "Please move my lunchroom induction to next week."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "short",
+    "source": "What is the festival ticket refund calculation for cancellation?",
+    "positive": "Our event was called off. Can you give me the reimbursement breakdown?",
+    "negative": "The festival was postponed. What is my ticket refund amount?",
+    "ambiguous": "What refund should I get for my festival ticket?",
+    "unanswerable": "What is the festival refund calculation for a lost ticket?",
+    "answer_index": 1,
+    "negative_index": 2,
+    "adversarial": [
+      "The festival was not cancelled. What refund applies?",
+      "How much do I get if the event was postponed and then relocated?",
+      "What is the cancellation refund for three festival tickets on a group booking?",
+      "How much is the refund after a venue change if I refused the shuttle voucher?",
+      "Can you credit the cancellation refund to my card now?"
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "long",
+    "source": "Can I get the mural commission refund calculation in bullet points?",
+    "positive": "Would you show me the deposit reimbursement breakdown as a bulleted list?",
+    "negative": "What is the mural deposit refund calculation in numbered steps?",
+    "ambiguous": "Can I have the mural commission refund breakdown?",
+    "unanswerable": "Could you give me the mural refund calculation as a spreadsheet?",
+    "answer_index": 2,
+    "negative_index": 1,
+    "adversarial": [
+      "Could you show the refund calculation in a format other than bullets?",
+      "Give me the refund in a paragraph followed by numbered steps.",
+      "What is the mural refund in bullet points if the deposit was $700?",
+      "I need a numbered sequence for the refund with the pigment charge waived.",
+      "Could you give me just the final amount in a single paragraph without the calculation?"
+    ]
+  }
+]

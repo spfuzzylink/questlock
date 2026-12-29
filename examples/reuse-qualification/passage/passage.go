@@ -1,5 +1,5 @@
 // Package passage demonstrates an opt-in, exact-cache-only workflow for
-// requests that select one of two approved passages. It is not a general
+// requests that select an approved passage. It is not a general
 // question-answering policy.
 package passage
 
@@ -24,11 +24,12 @@ const (
 
 func hash(text string) string { return fmt.Sprintf("%x", sha256.Sum256([]byte(text))) }
 
-// Record holds two trusted alternatives, never a question list
+// Record holds trusted alternatives, never a question list
 // or an answer key. This deliberately does not parse arbitrary documents.
 type Record struct {
 	prompt, revision string
 	bodies           [2]string
+	third            string // present only for FromBodies
 }
 
 // Parse accepts exactly two trusted blocks of the form [topic | variant]
@@ -74,14 +75,22 @@ func (d *Record) Render(choice string) string {
 		return d.bodies[0]
 	case "B":
 		return d.bodies[1]
-	default:
+	case "C":
+		if d.third != "" {
+			return d.third
+		}
+	case "X":
 		return Abstention
 	}
+	if d.third != "" {
+		return InvalidChoice
+	}
+	return Abstention
 }
 
 // Supports checks exact passage membership, not question applicability.
 func (d *Record) Supports(body string) bool {
-	return d != nil && body != "" && (body == d.bodies[0] || body == d.bodies[1])
+	return d != nil && body != "" && (body == d.bodies[0] || body == d.bodies[1] || body == d.third)
 }
 
 // Prompt and Revision bind the compact query to the complete approved record.
@@ -106,6 +115,9 @@ func (d *Record) Request(task, question, model string, limits inference.TokenBud
 			DailyTokenBudget: &limits, Ollama: &inference.OllamaOptions{KeepAliveSeconds: &zero, Think: &think, Temperature: &temp, GenerationTimeoutSeconds: &timeout},
 		}}},
 		Checks: []evaluation.Check{{ID: "nonempty", Kind: "character_count", Min: &one}, {ID: "selected", Kind: "not_contains", Text: Abstention}},
+	}
+	if d.third != "" {
+		req.Checks = append(req.Checks, evaluation.Check{ID: "valid-choice", Kind: "not_contains", Text: InvalidChoice})
 	}
 	return req, delegation.Validate(req, false)
 }

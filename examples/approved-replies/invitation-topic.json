@@ -1,0 +1,8 @@
+{
+  "topic": "invitation guidance",
+  "terms": ["invitation", "invite", "link"],
+  "concepts": [
+    {"name": "missing", "aliases": ["never arrived"]},
+    {"name": "expired", "aliases": ["timed out"]}
+  ]
+}

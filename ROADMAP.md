@@ -13,13 +13,17 @@ reuse paths. Free-form related-question reuse remains experimental. The
 fresh source errors and substantial verifier overhead. The
 [follow-up](docs/benchmarks/reuse-qualification/selector.md) isolates a narrower
 task where approved text can be copied directly after heading selection.
-For broader use, test ambiguous and unsupported questions, synthesis and
-changed constraints on independent workloads. Compare against efficient fresh
-answers with exact replay. Preserve abstentions, failures and unfinished work.
-
-The active qualification tracker is
-[#44](https://github.com/spfuzzylink/questlock/issues/44). Existing failed cases
-remain evidence; they are not cleared by changing a policy or adding machines.
+[Issue 44](https://github.com/spfuzzylink/questlock/issues/44) concluded
+with a no-go for general verification. The [issue 47 follow-up](docs/benchmarks/reuse-qualification/body.md)
+found unsafe answers to ambiguous questions and stopped before the loaded
+profiles. A [subsequent trial](docs/benchmarks/reuse-qualification/layout.md)
+completed all four profiles but wrongly declined an answerable change.
+The [bound-subject evaluation](docs/benchmarks/reuse-qualification/bound.md)
+separates direct catalog lookup from model-backed reuse. Both require
+publisher review. Continue measuring refusals and human rework on new
+domains before broadening the contract.
+For trusted structured inputs, [approved replies](examples/approved-replies/README.md)
+offer a separate, deterministic path. Preserve failed cases and unfinished work.
 
 ## Validate capacity coordination on representative deployments
 

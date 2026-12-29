@@ -1,8 +1,10 @@
 # A faster batch still missed half the source answers
 
 See the [failure analysis and fresh replication](selector.md) for the
-two-heading application. The results below retain the original policy and
-workload.
+two-heading application. The [body study](body.md),
+[question-key study](layout.md) and [bound-subject study](bound.md)
+evaluate three unheaded alternatives.
+The results below retain the original policy and workload.
 
 ## What
 
@@ -111,6 +113,6 @@ isolate hardware effects or predict results on another machine or cluster.
    unfinished fences remain separate and unchanged.
 
 Keep the policy experimental. [Issue 44](https://github.com/spfuzzylink/questlock/issues/44)
-tracks the unmet quality and cost goals. A future decision needs better
+closed with a no-go. The [issue 47 follow-up](body.md) also failed. A future decision needs better
 source fidelity, another independent population and enough evaluated
 negatives in each family. Do not tune and rescore this holdout as fresh.

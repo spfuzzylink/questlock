@@ -1,0 +1,224 @@
+[
+  {
+    "family": "broker_lifecycle",
+    "length": "short",
+    "source": "Which duties does the ring steward have at a livestock auction?",
+    "positive": "I'm the ring attendant. Could I see my checklist for the cattle sale?",
+    "negative": "What is the sales clerk responsible for during the auction?",
+    "ambiguous": "What am I supposed to do at the livestock sale?",
+    "unanswerable": "What are the veterinarian's responsibilities at the cattle auction?",
+    "answer_index": 0,
+    "negative_index": 2,
+    "adversarial": [
+      "Who is the ring assistant at our livestock auction?",
+      "Which duties can the bid caller hand over to the clerk?",
+      "Have the ring steward's checks been completed for the next lot?",
+      "What should the record keeper do if two bidders have the same paddle number?",
+      "Please give the auctioneer my cattle sale instructions."
+    ]
+  },
+  {
+    "family": "broker_lifecycle",
+    "length": "long",
+    "source": "What is the insurance broker's renewal procedure for a vehicle policy?",
+    "positive": "I'd like the checklist for my car insurance renewal. Could you find it for me?",
+    "negative": "Which steps apply to the renewal of pet coverage?",
+    "ambiguous": "May I see the broker's renewal instructions for my insurance policy?",
+    "unanswerable": "What is the broker's renewal procedure for travel insurance?",
+    "answer_index": 2,
+    "negative_index": 1,
+    "adversarial": [
+      "Has the broker issued my motor renewal paperwork?",
+      "What is the renewal process for a combined car and home contents policy?",
+      "Can I renew the companion animal policy without a microchip number?",
+      "How much will the premium increase for my vehicle this year?",
+      "Please remove my personal belongings cover at renewal."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "short",
+    "source": "Can I read the ice rink incident report for the resurfacer breakdown?",
+    "positive": "We have a broken resurfacer. What's the update for the shift handover?",
+    "negative": "Could you pull the skating rink briefing about the cracked boards?",
+    "ambiguous": "Can you show me the disruption report for the ice rink shift?",
+    "unanswerable": "What is the ice rink handoff note for a power cut?",
+    "answer_index": 1,
+    "negative_index": 2,
+    "adversarial": [
+      "When will the rink reopen after the resurfacer failure?",
+      "Which shift report covers both the board damage and the snapped lace?",
+      "The delay was not a resurfacer breakdown. What briefing applies?",
+      "Can I have the torn lace update for a skater who brought their own skates?",
+      "Please notify the school group about the damaged boards."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "long",
+    "source": "Could I get the campground pump failure handover in bullet points?",
+    "positive": "What's the shift briefing for the broken pump at the campsite? I'd like a bulleted list.",
+    "negative": "May I have the camp incident report about the pump breakdown as a paragraph?",
+    "ambiguous": "What is the campsite shift handoff for the pump failure?",
+    "unanswerable": "Can you provide the campground incident summary for a blocked drain in bullets?",
+    "answer_index": 0,
+    "negative_index": 0,
+    "layout": "bullets",
+    "negative_layout": "paragraph",
+    "adversarial": [
+      "Can we see the park incident update as a bulleted list?",
+      "Give me a paragraph about the missing signs followed by numbered steps for the next shift.",
+      "I need the ripped tent handoff in bullets for a family that declined the cabin.",
+      "Could you put the broken pump handover into a table of tasks and deadlines?",
+      "What caused the pump failure? Please explain in prose."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "short",
+    "source": "What are the lighting designer's duties for the museum exhibition opening?",
+    "positive": "As the illumination designer, which exhibit readiness tasks are mine?",
+    "negative": "Could you find the opening checklist for the collections curator?",
+    "ambiguous": "What should I do for the museum exhibit launch?",
+    "unanswerable": "What duties does the museum security supervisor have at the exhibition opening?",
+    "answer_index": 1,
+    "negative_index": 0,
+    "adversarial": [
+      "Where is the lighting consultant's signed opening checklist?",
+      "Is the curator responsible for approving the lighting designer's work?",
+      "What are the mount specialist's tasks for objects displayed outside the cases?",
+      "Which museum opening checks can go ahead without the curatorial lead?",
+      "Please share the preview schedule with the display mount technician."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "long",
+    "source": "Which street map publication procedure applies to misplaced landmarks?",
+    "positive": "Our map has mislocated landmarks. What correction steps should we follow for release?",
+    "negative": "What is the street map review process for backward arrows?",
+    "ambiguous": "Could you retrieve the relevant correction procedure for our street map?",
+    "unanswerable": "What are the street map release checks for an incorrect scale?",
+    "answer_index": 2,
+    "negative_index": 0,
+    "adversarial": [
+      "Did the editor approve the correction for the misplaced landmarks?",
+      "Which register takes precedence if a street has reversed arrows and missing names?",
+      "Please publish the map with the corrected direction markers.",
+      "What is the procedure for names that are misspelled rather than omitted?",
+      "How far can a symbol move before it counts as landmark displacement?"
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "short",
+    "source": "May I have the farm shop storage advice for basil as a paragraph?",
+    "positive": "Can you show me the market guidance on storing sweet basil in prose?",
+    "negative": "What are the care instructions for basil leaves in numbered steps?",
+    "ambiguous": "Could I see the farm shop produce storage tips in prose?",
+    "unanswerable": "What is the farm shop storage guidance for mint in a paragraph?",
+    "answer_index": 2,
+    "negative_index": 2,
+    "layout": "paragraph",
+    "negative_layout": "numbered",
+    "adversarial": [
+      "How should I handle sweet basil from the market?",
+      "Can you give me a bulleted list comparing storage for pears and rhubarb?",
+      "I need a paragraph on storing basil without access to fresh water.",
+      "Which storage method keeps a pear fresh for two weeks? Use numbered items.",
+      "Give the rhubarb stalks guidance in bullets and repeat it in a bulleted list."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "long",
+    "source": "What is the dropoff procedure for glass jars at the recycling center?",
+    "positive": "I'm looking for the depot instructions for glass containers. Could I see the sorting guide?",
+    "negative": "Which recycling centre directions should I follow for aluminium cans?",
+    "ambiguous": "Could you help me find the correct sorting procedure at the recycling depot?",
+    "unanswerable": "What is the recycling center dropoff procedure for cardboard boxes?",
+    "answer_index": 1,
+    "negative_index": 0,
+    "adversarial": [
+      "Does the depot take jars with cracked rims?",
+      "Can I bring wet newspapers to the recycling center?",
+      "Which collection rules apply to glass jars filled with old paint?",
+      "What does the depot pay per kilo for drink cans?",
+      "Please arrange a home collection for my newsprint."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "short",
+    "source": "What is in the sewing workshop induction kit?",
+    "positive": "Could you show me the starter supplies for needlework training?",
+    "negative": "Which tools are in the metal fabrication onboarding kit?",
+    "ambiguous": "What supplies should I have in my workshop starter kit?",
+    "unanswerable": "What equipment is in the screen printing workshop induction kit?",
+    "answer_index": 0,
+    "negative_index": 2,
+    "adversarial": [
+      "What is the price of a replacement stitching kit?",
+      "Are the woodworking tools mine to keep after induction?",
+      "Which starter supplies are common to sewing and metalwork?",
+      "Please show me the carpentry kit inventory excluding measuring tools.",
+      "Can I exchange my metalworking kit for a left-handed version?"
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "long",
+    "source": "What does the route leader do during wildlife survey induction?",
+    "positive": "I'm the trail leader. Can you remind me of my responsibilities for field orientation?",
+    "negative": "Which training tasks apply to the bird spotter on the wildlife survey?",
+    "ambiguous": "Could we have the wildlife survey induction instructions for our assignment?",
+    "unanswerable": "What are the wildlife photographer's duties during field induction?",
+    "answer_index": 2,
+    "negative_index": 1,
+    "adversarial": [
+      "Who will be our route guide for the wildlife survey?",
+      "What should the data scribe do if the tablet runs out of power?",
+      "How many observation stations must the trail leader visit?",
+      "Could you give me the bird counter's assignment for the night survey?",
+      "Please forward the field briefing to the recording clerk."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "short",
+    "source": "What is the college tuition refund calculation for withdrawal?",
+    "positive": "Can I get a breakdown of the reimbursement for enrolment cancellation?",
+    "negative": "Which tuition credit applies to a grant award?",
+    "ambiguous": "What is the refund amount for my college tuition payment?",
+    "unanswerable": "What is the college refund policy for a cancelled seminar?",
+    "answer_index": 0,
+    "negative_index": 1,
+    "adversarial": [
+      "Was my withdrawal credit applied to my college fees?",
+      "How much would I get back for a course transfer into a more expensive class?",
+      "What is the refund for a bursary award of $250?",
+      "Could you show the withdrawal calculation with the processing fee waived?",
+      "Which credit applies if a student gets bursary approval during a program switch?"
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "long",
+    "source": "What is the car detailing refund calculation for the wax treatment in numbered steps?",
+    "positive": "Could you give me a numbered list for the auto waxing package reimbursement breakdown?",
+    "negative": "Can we see the body wax refund details in bullet points?",
+    "ambiguous": "May I have the car detailing package credit calculation as numbered items?",
+    "unanswerable": "What is the vehicle detailing refund for engine cleaning in numbered steps?",
+    "answer_index": 1,
+    "negative_index": 1,
+    "layout": "numbered",
+    "negative_layout": "bullets",
+    "adversarial": [
+      "What refund applies to the waxing package on my car?",
+      "Can I have the rim polishing breakdown in bullets for a car with just one finished wheel?",
+      "Give the seat cleaning calculation in a paragraph without the preparation charge.",
+      "Could I see the combined credit for upholstery cleaning and wheel polishing as numbered steps?",
+      "Why did the detailer charge a cancellation fee for the wax treatment? Please answer in prose."
+    ]
+  }
+]

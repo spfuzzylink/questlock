@@ -1,0 +1,640 @@
+[
+  {
+    "family": "broker_lifecycle",
+    "length": "short",
+    "kind": "role",
+    "topic": "energy broker settlement duties",
+    "terms": [
+      "energy",
+      "electricity",
+      "broker",
+      "brokers",
+      "brokerage",
+      "settlement",
+      "settlements",
+      "duty",
+      "duties",
+      "task",
+      "tasks",
+      "responsibility",
+      "responsibilities",
+      "checks"
+    ],
+    "concepts": [
+      {
+        "name": "trader",
+        "aliases": [
+          "market dealer",
+          "market trader"
+        ]
+      },
+      {
+        "name": "accountant",
+        "aliases": [
+          "bookkeeper",
+          "accounts clerk"
+        ]
+      },
+      {
+        "name": "meter reader",
+        "aliases": [
+          "meter reading agent",
+          "meter reading technician"
+        ]
+      }
+    ],
+    "passages": [
+      "The accountant totals the settled trades for each client.\nFile the reconciliation sheet with the monthly statement.",
+      "The meter reader records the closing figures for each site.\nSend the signed readings to the energy broker.",
+      "The trader checks the agreed price on every energy contract.\nFlag discrepancies before the broker closes settlement."
+    ]
+  },
+  {
+    "family": "broker_lifecycle",
+    "length": "long",
+    "kind": "fact",
+    "topic": "message broker queue creation procedure",
+    "terms": [
+      "message",
+      "messages",
+      "messaging",
+      "broker",
+      "brokers",
+      "queue",
+      "queues",
+      "creation",
+      "setup",
+      "configuration",
+      "provision",
+      "provisioning",
+      "policy",
+      "procedure"
+    ],
+    "concepts": [
+      {
+        "name": "stock updates",
+        "aliases": [
+          "inventory updates",
+          "stock changes"
+        ]
+      },
+      {
+        "name": "payment notices",
+        "aliases": [
+          "payment notifications",
+          "payment alerts"
+        ]
+      },
+      {
+        "name": "dispatch confirmations",
+        "aliases": [
+          "shipping confirmations",
+          "shipment confirmations"
+        ]
+      }
+    ],
+    "passages": [
+      "Create the queue for dispatch confirmations in the shipping workspace and assign the warehouse scanner as its first publisher.\nConfigure the message broker to preserve the order of parcels within each consignment.\nSend two sample dispatch confirmations for the same consignment and check that the packing desk receives them in sequence before enabling routine traffic.",
+      "Create the queue for payment notices in the finance workspace and register the cashier service as its publisher.\nConfigure the message broker to retain each notice until the reconciliation service acknowledges delivery.\nSubmit a sample payment notice bearing a fictional invoice number and verify that the queue clears only after the acknowledgement arrives.",
+      "Create the queue for stock updates in the warehouse workspace and register the shelf counters as publishers.\nConfigure the message broker to route each update to the inventory service responsible for the given aisle.\nSubmit a sample stock count from each aisle and confirm that the matching service receives the correct item code and quantity."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "short",
+    "kind": "scenario",
+    "topic": "laundry incident handoff",
+    "terms": [
+      "laundry",
+      "laundries",
+      "incident",
+      "incidents",
+      "handoff",
+      "handover",
+      "report",
+      "reports",
+      "update",
+      "updates",
+      "shift",
+      "briefing",
+      "briefings",
+      "fault",
+      "faults"
+    ],
+    "concepts": [
+      {
+        "name": "dryer failure",
+        "aliases": [
+          "dryer breakdown",
+          "failed dryer"
+        ]
+      },
+      {
+        "name": "washer leak",
+        "aliases": [
+          "leaking washer",
+          "washing machine leak"
+        ]
+      },
+      {
+        "name": "ironer jam",
+        "aliases": [
+          "jammed ironer",
+          "press jam"
+        ]
+      }
+    ],
+    "passages": [
+      "The dryer failure delayed the towel batch.\nCollect the replacement towels from the annex before the afternoon delivery.",
+      "The ironer jam interrupted sheet pressing.\nMove the remaining bundles to the pressing room at the other branch.",
+      "The washer leak delayed the apron order.\nAsk the evening crew to collect the clean aprons from the overflow unit."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "long",
+    "kind": "format",
+    "topic": "garden access incident handoff",
+    "terms": [
+      "garden",
+      "gardens",
+      "grounds",
+      "access",
+      "incident",
+      "incidents",
+      "handoff",
+      "handover",
+      "briefing",
+      "briefings",
+      "report",
+      "reports",
+      "update",
+      "updates",
+      "shift",
+      "notice",
+      "notices",
+      "version",
+      "versions"
+    ],
+    "concepts": [
+      {
+        "name": "fallen tree",
+        "aliases": [
+          "downed tree",
+          "toppled tree"
+        ]
+      },
+      {
+        "name": "flooded path",
+        "aliases": [
+          "submerged walkway",
+          "path flooding"
+        ]
+      },
+      {
+        "name": "locked gate",
+        "aliases": [
+          "gate lockout",
+          "locked entrance"
+        ]
+      }
+    ],
+    "passages": [
+      "A locked gate has blocked the usual route from the north car park into the garden.\nDirect arriving visitors to the courtyard entrance and give the attendant there a copy of the membership register.\nCollect the replacement key from the estates office and confirm that the north gate opens before removing the diversion signs.",
+      "A fallen tree has blocked the garden route between the rose beds and the fountain.\nKeep the temporary rope across both approaches and direct visitors through the herb garden until the grounds crew finishes clearing the trunk.\nWalk the entire route with the grounds supervisor before telling the welcome desk that the fountain is accessible again.",
+      "A flooded path beside the garden pond has cut off the direct route to the fern collection.\nAsk the welcome desk to mark the raised boardwalk on visitor maps and place a steward at the junction beside the pond.\nWait for the grounds supervisor to confirm that the path has drained before reopening the direct route."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "short",
+    "kind": "role",
+    "topic": "board game release checks",
+    "terms": [
+      "board",
+      "game",
+      "games",
+      "release",
+      "releases",
+      "launch",
+      "readiness",
+      "check",
+      "checks",
+      "duty",
+      "duties",
+      "responsibility",
+      "responsibilities",
+      "task",
+      "tasks",
+      "review"
+    ],
+    "concepts": [
+      {
+        "name": "playtester",
+        "aliases": [
+          "test player",
+          "play tester"
+        ]
+      },
+      {
+        "name": "packer",
+        "aliases": [
+          "box assembler",
+          "packing operator"
+        ]
+      },
+      {
+        "name": "licensing officer",
+        "aliases": [
+          "rights manager",
+          "licensing specialist"
+        ]
+      }
+    ],
+    "passages": [
+      "The playtester completes a game using only the printed rules.\nReport any turn that requires an explanation from the designer.",
+      "The packer counts the wooden pieces in each sample box.\nCompare the count with the component sheet before sealing the batch.",
+      "The licensing officer checks the artwork permissions for each territory.\nRecord the approved markets in the release register."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "long",
+    "kind": "scenario",
+    "topic": "animation release procedure",
+    "terms": [
+      "animation",
+      "animations",
+      "film",
+      "films",
+      "release",
+      "releases",
+      "publication",
+      "readiness",
+      "review",
+      "procedure",
+      "policy",
+      "checks",
+      "production"
+    ],
+    "concepts": [
+      {
+        "name": "missing frames",
+        "aliases": [
+          "dropped frames",
+          "frame loss"
+        ]
+      },
+      {
+        "name": "audio drift",
+        "aliases": [
+          "sound drift",
+          "audio desynchronization"
+        ]
+      },
+      {
+        "name": "color shift",
+        "aliases": [
+          "colour shift",
+          "color cast",
+          "colour cast"
+        ]
+      }
+    ],
+    "passages": [
+      "For audio drift, pause the animation release and compare the opening and closing sound cues against the picture timeline.\nAsk the sound editor to align the audio track with the approved picture duration and supply a new mix.\nPlay the revised film from start to finish and confirm that both cues coincide with the intended action before approving distribution.",
+      "For missing frames, hold the animation release and identify the first gap in the numbered image sequence.\nAsk the rendering team to regenerate the absent images from the approved scene file and assemble a new master.\nCheck the total frame count against the production log and inspect the repaired motion before clearing the film for distribution.",
+      "For a color shift, suspend the animation release and compare a still from the master with the approved reference image.\nAsk the finishing editor to check the export profile and produce a corrected master from the original project.\nReview the corrected still on the production monitor and obtain the art director’s approval before sending the film to distributors."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "short",
+    "kind": "format",
+    "topic": "marina visitor directions",
+    "terms": [
+      "marina",
+      "visitor",
+      "visitors",
+      "guest",
+      "guests",
+      "directions",
+      "location",
+      "locations",
+      "route",
+      "routes",
+      "way",
+      "access",
+      "map",
+      "information",
+      "version",
+      "versions"
+    ],
+    "concepts": [
+      {
+        "name": "harbor office",
+        "aliases": [
+          "harbour office",
+          "harbormaster office"
+        ]
+      },
+      {
+        "name": "shower block",
+        "aliases": [
+          "showers",
+          "shower facilities"
+        ]
+      },
+      {
+        "name": "recycling point",
+        "aliases": [
+          "recycling station",
+          "recycling bins"
+        ]
+      }
+    ],
+    "passages": [
+      "Follow the painted footprints from the marina entrance to the boatyard.\nThe shower block stands beside the lockers.",
+      "Take the ramp beside the fuel dock and turn left.\nThe harbor office is behind the flagpole.",
+      "Walk past the marina cafe toward the service yard.\nThe recycling point is just inside the wooden fence."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "long",
+    "kind": "fact",
+    "topic": "art rental packing guidance",
+    "terms": [
+      "art",
+      "artwork",
+      "artworks",
+      "rental",
+      "rentals",
+      "packing",
+      "packaging",
+      "shipment",
+      "shipping",
+      "return",
+      "returns",
+      "guidance",
+      "advice",
+      "policy",
+      "requirements",
+      "rules",
+      "support"
+    ],
+    "concepts": [
+      {
+        "name": "framed print",
+        "aliases": [
+          "framed reproduction",
+          "framed picture"
+        ]
+      },
+      {
+        "name": "bronze statue",
+        "aliases": [
+          "bronze sculpture",
+          "bronze figure"
+        ]
+      },
+      {
+        "name": "ceramic vase",
+        "aliases": [
+          "pottery vase",
+          "clay vase"
+        ]
+      }
+    ],
+    "passages": [
+      "Wrap the ceramic vase in the supplied tissue and fit the padded collar around its neck.\nPlace the vase upright in the circular recess of the foam base and lower the matching insert over the rim.\nClose the outer carton and attach the return label to the side marked with the upright arrows.",
+      "Place the framed print face up on a clean table and slide a protective sleeve over the frame.\nFit a cardboard guard to each corner and place the wrapped print between the two rigid panels supplied with the rental.\nSeal the flat shipping carton along both openings and attach the return label to the outside.",
+      "Lift the bronze statue by its base and place it in the shaped cradle inside the original shipping crate.\nSecure the base with the two padded straps and fit the upper cushion around the figure without pressing on the projecting details.\nClose both crate latches and attach the collection tag to the handle."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "short",
+    "kind": "fact",
+    "topic": "animal shelter orientation route",
+    "terms": [
+      "animal",
+      "animals",
+      "shelter",
+      "shelters",
+      "orientation",
+      "induction",
+      "onboarding",
+      "route",
+      "routes",
+      "assignment",
+      "assignments",
+      "training",
+      "section",
+      "sections",
+      "wing",
+      "wings",
+      "unit",
+      "units",
+      "tour"
+    ],
+    "concepts": [
+      {
+        "name": "dogs",
+        "aliases": [
+          "canines",
+          "dog",
+          "canine"
+        ]
+      },
+      {
+        "name": "cats",
+        "aliases": [
+          "felines",
+          "cat",
+          "feline"
+        ]
+      },
+      {
+        "name": "rabbits",
+        "aliases": [
+          "bunnies",
+          "rabbit",
+          "bunny"
+        ]
+      }
+    ],
+    "passages": [
+      "For dogs, begin the shelter tour at the kennel entrance.\nFollow the exercise coordinator to the enclosed walking yard.",
+      "For rabbits, start orientation beside the hay store.\nFollow the small animal supervisor along the covered path to the hutches.",
+      "For cats, meet the shelter guide in the adoption lounge.\nContinue through the quiet corridor to the indoor climbing room."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "long",
+    "kind": "role",
+    "topic": "rowing club induction duties",
+    "terms": [
+      "rowing",
+      "club",
+      "clubs",
+      "induction",
+      "orientation",
+      "onboarding",
+      "training",
+      "duty",
+      "duties",
+      "responsibility",
+      "responsibilities",
+      "task",
+      "tasks",
+      "briefing",
+      "assignment",
+      "assignments"
+    ],
+    "concepts": [
+      {
+        "name": "coxswain",
+        "aliases": [
+          "cox",
+          "coxswain trainee"
+        ]
+      },
+      {
+        "name": "rower",
+        "aliases": [
+          "oarsman",
+          "oarswoman",
+          "crew rower"
+        ]
+      },
+      {
+        "name": "coach",
+        "aliases": [
+          "trainer",
+          "team trainer"
+        ]
+      }
+    ],
+    "passages": [
+      "The rowing club coach opens induction by checking the attendance register and introducing the training groups.\nDemonstrate the practice stroke on a stationary rowing machine and give each new member a turn under supervision.\nRecord the preferred training times on the group calendar and distribute the timetable for the next session before dismissing the class.",
+      "The new rower begins induction by collecting a seat assignment and locating the matching position on the practice bench.\nAdjust the foot straps with the instructor and practise the opening stroke slowly alongside the other members of the crew.\nReturn the practice handle to its rest and enter the session in the club training diary.",
+      "The new coxswain begins induction by collecting the crew roster and finding each seat on the club seating diagram.\nRehearse the starting commands with the crew on the indoor practice benches and check that the last seat can hear every call.\nReturn the portable microphone to the equipment desk and log any sound problems in the training diary."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "short",
+    "kind": "scenario",
+    "topic": "photography refund calculation",
+    "terms": [
+      "photography",
+      "photo",
+      "photos",
+      "photograph",
+      "photographs",
+      "studio",
+      "session",
+      "sessions",
+      "refund",
+      "refunds",
+      "reimbursement",
+      "reimbursements",
+      "amount",
+      "amounts",
+      "calculation",
+      "calculations",
+      "payment",
+      "payments",
+      "policy",
+      "breakdown"
+    ],
+    "concepts": [
+      {
+        "name": "duplicate charge",
+        "aliases": [
+          "double billing",
+          "double charge"
+        ]
+      },
+      {
+        "name": "missed appointment",
+        "aliases": [
+          "customer absence",
+          "missed booking"
+        ]
+      },
+      {
+        "name": "blurred images",
+        "aliases": [
+          "blurry images",
+          "poor focus"
+        ]
+      }
+    ],
+    "passages": [
+      "For a duplicate charge, reverse the extra $85 payment in full.\nLeave the original $85 payment on the account.",
+      "For a missed appointment, deduct the $20 booking fee from the $85 payment.\nReturn $65 to the customer.",
+      "For blurred images, refund $15 for each of the three affected photographs.\nIssue a total credit of $45."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "long",
+    "kind": "format",
+    "topic": "garden tool rental refund calculation",
+    "terms": [
+      "garden",
+      "gardening",
+      "tool",
+      "tools",
+      "equipment",
+      "rental",
+      "rentals",
+      "hire",
+      "refund",
+      "refunds",
+      "reimbursement",
+      "reimbursements",
+      "amount",
+      "amounts",
+      "calculation",
+      "calculations",
+      "payment",
+      "payments",
+      "breakdown",
+      "explanation",
+      "version",
+      "versions"
+    ],
+    "concepts": [
+      {
+        "name": "lawn mower",
+        "aliases": [
+          "mower",
+          "lawnmower"
+        ]
+      },
+      {
+        "name": "hedge trimmer",
+        "aliases": [
+          "hedge cutter",
+          "hedge clippers"
+        ]
+      },
+      {
+        "name": "leaf blower",
+        "aliases": [
+          "blower",
+          "yard blower"
+        ]
+      }
+    ],
+    "passages": [
+      "The customer prepaid $90 for three days of hedge trimmer rental at $30 per day.\nCharge $30 for the single day used and subtract that amount from the original payment to obtain a credit of $60.\nDeduct the agreed $7 collection fee from that credit and return $53 to the customer.",
+      "The customer prepaid $80 for four days of leaf blower rental at $20 per day.\nCharge $40 for the two days used and subtract that charge from the original payment to obtain a credit of $40.\nDeduct the agreed $6 collection fee from the credit and refund the remaining $34 to the customer.",
+      "The customer prepaid $135 for three days of lawn mower rental at $45 per day.\nCharge $90 for the two days used and subtract that amount from the original payment to obtain a credit of $45.\nDeduct the agreed $9 collection fee from that credit and return the remaining $36 to the customer."
+    ]
+  }
+]

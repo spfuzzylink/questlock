@@ -1,0 +1,224 @@
+[
+  {
+    "family": "broker_lifecycle",
+    "length": "short",
+    "source": "What are the buyer's responsibilities at a property closing?",
+    "positive": "I'm the purchaser. Could you pull my real estate completion checklist?",
+    "negative": "Which closing tasks apply to the escrow agent at the brokerage?",
+    "ambiguous": "What am I responsible for at the property closing?",
+    "unanswerable": "What are the property appraiser's duties at closing?",
+    "answer_index": 2,
+    "negative_index": 1,
+    "adversarial": [
+      "Who is the escrow officer for my property closing?",
+      "Has the seller completed the closing checklist?",
+      "Can you give the purchaser my closing instructions?",
+      "Which closing duties pass from the buyer to the vendor if the buyer is overseas?",
+      "What does the home seller have to do about a missing set of keys?"
+    ]
+  },
+  {
+    "family": "broker_lifecycle",
+    "length": "long",
+    "source": "What is the broker's listing procedure for tickets with postal delivery?",
+    "positive": "Could we see the ticket listing setup instructions for postal shipment?",
+    "negative": "What steps should the ticket broker follow for an electronic download listing?",
+    "ambiguous": "Can I get the brokerage procedure for ticket listing publication?",
+    "unanswerable": "Which listing procedure applies to tickets delivered by a mobile wallet transfer?",
+    "answer_index": 1,
+    "negative_index": 2,
+    "adversarial": [
+      "Are my tickets available for online download?",
+      "When does the box office pickup window close for my booking?",
+      "How do I switch a ticket listing from postal delivery to counter collection?",
+      "Can the broker publish the digital download listing without a ticket file?",
+      "What postage should I charge for sending six tickets abroad?"
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "short",
+    "source": "What is the bowling alley shift handoff for a stuck ball?",
+    "positive": "Could you remind me of the incident update about the trapped ball?",
+    "negative": "May I read the shift report for the jammed pinsetter?",
+    "ambiguous": "Which bowling alley incident briefing should I use for the handover?",
+    "unanswerable": "Can you find the bowling alley shift update for a lane oil spill?",
+    "answer_index": 0,
+    "negative_index": 1,
+    "adversarial": [
+      "Did the desk clear the pinsetter blockage during my shift?",
+      "What caused the scoring failure on the end lanes?",
+      "Could you put the stuck ball report and the scoring outage in one note?",
+      "What is the ball return obstruction update for lane two?",
+      "Please move the league match to a different lane because of the pinsetter jam."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "long",
+    "source": "Can I have the convention center handoff for the badge shortage in a paragraph?",
+    "positive": "What's the shift briefing for the badge shortfall in prose?",
+    "negative": "Could you show me the convention centre incident report for the badge supply shortage as bullet points?",
+    "ambiguous": "Which handover note applies to the badge shortage at the venue?",
+    "unanswerable": "May I see the convention center handoff for a projector failure in a paragraph?",
+    "answer_index": 2,
+    "negative_index": 2,
+    "layout": "paragraph",
+    "negative_layout": "bullets",
+    "adversarial": [
+      "Could we get the convention center disruption summary in prose?",
+      "What is the shift report for the shuttle delay in a paragraph followed by a bulleted list?",
+      "Can I have the cloakroom closure handoff in numbered steps for visitors without a claim slip?",
+      "Give me the badge shortage report as a table of arrival times and delegate names.",
+      "Please post the bus delay update in bullets on the venue display."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "short",
+    "source": "What must the taster do for coffee batch approval?",
+    "positive": "As the cupper, can I see my batch release checklist?",
+    "negative": "What is the wholesale distributor responsible for during coffee batch release?",
+    "ambiguous": "Could you find my duties for the coffee batch readiness checklist?",
+    "unanswerable": "Which coffee release tasks are the warehouse inspector's responsibility?",
+    "answer_index": 0,
+    "negative_index": 2,
+    "adversarial": [
+      "Does the sensory evaluator have batch release approval?",
+      "Can you share the coffee batch checklist with the distribution partner?",
+      "What are the roaster's duties if the temperature curve is missing?",
+      "I'm covering for both the cupper and the roasting technician. What checks overlap?",
+      "What was the taster's rating for the last coffee batch?"
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "long",
+    "source": "What is the furniture catalog release procedure for missing dimensions?",
+    "positive": "Our furniture catalogue has omitted dimensions. Which publication guidance applies?",
+    "negative": "Which launch procedure should we follow for duplicate codes in the furniture catalog?",
+    "ambiguous": "Could you retrieve the relevant furniture catalogue release instructions for our situation?",
+    "unanswerable": "What is the publication procedure for missing furniture photographs?",
+    "answer_index": 1,
+    "negative_index": 2,
+    "adversarial": [
+      "Has the furniture catalog with the pricing errors been released?",
+      "Can we launch the catalogue with missing measurements if the chairs are discontinued?",
+      "Which team has priority when the same entry has repeated codes and wrong prices?",
+      "Please remove the duplicate identifiers from the furniture catalogue.",
+      "What should the editor do if the dimensions are present but the units are wrong?"
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "short",
+    "source": "May I see the cafe redemption procedure for a pastry voucher as numbered steps?",
+    "positive": "Could you give me a numbered list for the coffeehouse pastry coupon redemption?",
+    "negative": "What is the bakery voucher policy in a paragraph?",
+    "ambiguous": "Can I get the cafe loyalty reward instructions as numbered items?",
+    "unanswerable": "What is the redemption procedure for a free sandwich reward in numbered steps?",
+    "answer_index": 1,
+    "negative_index": 1,
+    "layout": "numbered",
+    "negative_layout": "paragraph",
+    "adversarial": [
+      "What is the coffeehouse policy for an extra shot?",
+      "Can I have the pastry voucher instructions as numbered steps for a purchase after breakfast?",
+      "Explain how to combine a size upgrade with a bonus espresso in a paragraph.",
+      "Show the drink upgrade procedure as a numbered list, then repeat it as numbered items.",
+      "Please redeem my pastry coupon now and give me the receipt in bullet points."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "long",
+    "source": "What is the tailoring technique for measuring sleeve length?",
+    "positive": "I'd like the fitting guide for outer arm length. Could you find it for me?",
+    "negative": "Which measuring instructions should I follow for waist circumference?",
+    "ambiguous": "Can I see the right measurement method for my fitting?",
+    "unanswerable": "What is the tailor's method for measuring shoulder width?",
+    "answer_index": 2,
+    "negative_index": 0,
+    "adversarial": [
+      "What is my sleeve measurement from the last fitting?",
+      "How should I measure the inseam without a pair of trousers?",
+      "Which size should I order for a waistline of 82 centimetres?",
+      "Why does the helper follow the elbow bend for sleeve length?",
+      "Can you calculate the difference between my inside leg and outer arm length?"
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "short",
+    "source": "Which meeting place should cargo operations staff use for airport induction?",
+    "positive": "We're in freight operations. What is our airport orientation gathering location?",
+    "negative": "Could you tell me the induction meeting place for the aircraft servicing staff?",
+    "ambiguous": "What is my assembly location for airport staff training?",
+    "unanswerable": "What is the airport induction meeting place for border control staff?",
+    "answer_index": 0,
+    "negative_index": 1,
+    "adversarial": [
+      "When does the cargo handling induction start?",
+      "Who is responsible for the passenger support orientation?",
+      "Is the aircraft maintenance meeting place the same as last year?",
+      "Can you move the traveler assistance gathering to the departures hall?",
+      "What meeting place do freight operations staff use if the reception desk is closed?"
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "long",
+    "source": "What tasks does a caddie have at golf course orientation?",
+    "positive": "I'm the bag carrier. Can I get the club induction briefing for my role?",
+    "negative": "Which training duties apply to the groundskeeper during golf club onboarding?",
+    "ambiguous": "What are my responsibilities during golf course staff induction?",
+    "unanswerable": "Can you give me the golf club induction assignment for a cart mechanic?",
+    "answer_index": 1,
+    "negative_index": 2,
+    "adversarial": [
+      "I am not a caddy. Which golf club induction briefing is mine?",
+      "Where is the greenkeeper's training assignment kept?",
+      "What should the tee starter announce if the opening group fails to arrive?",
+      "Which induction tasks can the bag carrier delegate to the starting official?",
+      "Can I have the greenskeeper briefing in Spanish?"
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "short",
+    "source": "What is the florist's refund calculation for late delivery?",
+    "positive": "Could I get the flower reimbursement breakdown for a delayed delivery?",
+    "negative": "Which credit amount applies to an omitted greeting card?",
+    "ambiguous": "What is the correct reimbursement amount for my flowers?",
+    "unanswerable": "What is the florist's refund policy for wilted flowers?",
+    "answer_index": 2,
+    "negative_index": 0,
+    "adversarial": [
+      "How much is the late arrival refund if I did not pay for express service?",
+      "What is the credit for an incorrect bouquet that I returned in full?",
+      "Can you combine the missing card and late delivery refunds on one invoice?",
+      "Was my refund for the wrong bouquet approved?",
+      "What would the florist refund for two missing cards with no lettering charge?"
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "long",
+    "source": "Could I have the private office booking refund calculation in bullet points?",
+    "positive": "Can you provide a bulleted list for the dedicated office reservation reimbursement breakdown?",
+    "negative": "What is the coworking refund calculation for an enclosed office as numbered steps?",
+    "ambiguous": "What's the reimbursement breakdown for my private office booking?",
+    "unanswerable": "Can you show me the coworking refund calculation for a podcast studio reservation in bullets?",
+    "answer_index": 0,
+    "negative_index": 0,
+    "layout": "bullets",
+    "negative_layout": "numbered",
+    "adversarial": [
+      "Could you retrieve the workspace booking refund details in a bulleted list?",
+      "Can I get the conference room calculation as numbered items for a reservation of six hours?",
+      "Give me the hot desk credit in prose but exclude the cancellation fee.",
+      "What is the total refund for a meeting suite and a shared desk in bullet points?",
+      "I need the private office calculation in a paragraph with all amounts converted to euros."
+    ]
+  }
+]

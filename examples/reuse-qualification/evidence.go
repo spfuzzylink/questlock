@@ -113,12 +113,14 @@ func (seen receipts) verifyPolicy(r row, selector bool) bool {
 }
 
 func validComplete(r row, runs map[string]row, seen receipts, record *catalog) bool {
-	refused := record != nil && r.Reason == "abstained" && r.Output == hash(abstain)
+	body := record != nil && record.Render("C") != abstain
+	refused := record != nil && r.Reason == "abstained" && r.Output == hash(abstain) ||
+		body && r.Reason == "invalid_choice" && r.Output == hash(invalidChoice)
 	if record != nil && r.Phase != "unsupported" {
 		if r.OutputTokens != nil && *r.OutputTokens > 16 {
 			return false
 		}
-		if !refused && r.Output != hash(record.Render("A")) && r.Output != hash(record.Render("B")) {
+		if !refused && r.Output != hash(record.Render("A")) && r.Output != hash(record.Render("B")) && !(body && r.Output == hash(record.Render("C"))) {
 			return false
 		}
 	}
@@ -138,14 +140,18 @@ func validComplete(r row, runs map[string]row, seen receipts, record *catalog) b
 	if !r.Recorded || !digest(r.Job) || !digest(r.Output) {
 		return false
 	}
-	if r.Phase == "exact" {
-		return exactReplay(runs["positive"], r) && r.Input == nil && r.OutputTokens == nil && !r.Indexed && len(r.Guards) == 0 && r.WaitMS == 0
+	if r.Phase == "exact" || r.Phase == "fresh_exact" {
+		previous := "positive"
+		if r.Phase == "fresh_exact" {
+			previous = "fresh"
+		}
+		return exactReplay(runs[previous], r) && r.Input == nil && r.OutputTokens == nil && !r.Indexed && len(r.Guards) == 0 && r.WaitMS == 0
 	}
 	if seen[r.Job] != "" {
 		return false
 	}
 	seen[r.Job] = r.Output
-	baseline := r.Phase == "fresh" || r.Phase == "fresh_repeat"
+	baseline := r.Phase == "fresh" || strings.HasPrefix(r.Phase, "fresh_")
 	if baseline {
 		if r.Embedding != nil || r.Indexed || len(r.Work)+len(r.Guards) > 0 {
 			return false
@@ -162,12 +168,18 @@ func validComplete(r row, runs map[string]row, seen receipts, record *catalog) b
 	if baseline || r.Phase == "source" || !accepted || r.Route != "semantic" || r.Input != nil || r.OutputTokens != nil {
 		return false
 	}
-	// A fresh positive miss can itself become a candidate for the negative.
-	return r.Output == runs["source"].Output || r.Phase == "negative" && runs["positive"].Route == "fresh" && r.Output == runs["positive"].Output
+	// Misses may have indexed another eligible original in the same case.
+	for _, prior := range runs {
+		if prior.Indexed && prior.Generated && r.Output == prior.Output {
+			return true
+		}
+	}
+	return false
 }
 
 func validateEvidence(e evidence, cs []example) error {
 	want := planned(cs)
+	phases := phasesFor(cs)
 	if e.Workload != want.Workload || len(e.Rows) != len(want.Rows) || e.Wall == nil {
 		return errors.New("wrong workload or row count")
 	}
@@ -203,11 +215,11 @@ func validateEvidence(e evidence, cs []example) error {
 				r, w := e.Rows[n], want.Rows[n]
 				invalid := fmt.Errorf("invalid evidence at %s/%s/%s", cell, c.id(), phase)
 				if r.Cell != w.Cell || r.Case != w.Case || r.Phase != w.Phase || r.Worker != w.Worker ||
-					r.QueueMS < 0 || r.QueueMS > wall || r.QueueMS > 0 && k != 0 ||
+					r.PrepareNS < 0 || r.PrepareNS/1000000 > r.ElapsedMS+1 || c.topic == nil && r.PrepareNS != 0 || r.QueueMS < 0 || r.QueueMS > wall || r.QueueMS > 0 && k != 0 ||
 					r.ElapsedMS < 0 || r.ElapsedMS > wall || r.WaitMS < 0 || r.WaitMS > float64(r.ElapsedMS)+1 {
 					return invalid
 				}
-				dependent := phase == "positive" || phase == "negative" || phase == "exact"
+				dependent := dependentPhase(phase)
 				switch r.Status {
 				case "unattempted":
 					w.QueueMS = r.QueueMS
@@ -223,8 +235,14 @@ func validateEvidence(e evidence, cs []example) error {
 					if !ok || dependent && !runs["source"].correct(c) || !seen.verifyPolicy(r, c.record != nil) {
 						return invalid
 					}
-					if r.Status == "complete" && !validComplete(r, runs, seen, c.record) {
-						return invalid
+					if r.Status == "complete" {
+						if c.topic != nil {
+							if !validIntent(c, r, runs, seen) {
+								return invalid
+							}
+						} else if !validComplete(r, runs, seen, c.record) {
+							return invalid
+						}
 					}
 					if r.Status == "error" && (r.Reason == "" || r.Reason == "resource_deferred" && (r.Generated || r.Embedding != nil || r.Output != "")) {
 						return invalid
@@ -243,7 +261,13 @@ func validateEvidence(e evidence, cs []example) error {
 				runs[phase] = r
 			}
 		}
-		if in > budget.InputTokens || out > budget.OutputTokens {
+		limits := budget
+		if e.Workload == layoutHash {
+			limits = layoutBudget
+		} else if e.Workload == boundHash {
+			limits = boundBudget
+		}
+		if in > limits.InputTokens || out > limits.OutputTokens {
 			return errors.New("observed usage exceeds cell budget")
 		}
 	}

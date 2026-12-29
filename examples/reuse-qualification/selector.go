@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"errors"
+	"strings"
 	"time"
 
 	"github.com/spfuzzylink/questlock/delegation"
@@ -67,16 +68,21 @@ func configureSelector(record *catalog, r delegation.Request) delegation.Request
 
 // The controlled resolver has already checked the original receipt, scope,
 // partition, current output checks and expiry. No general prose is eligible.
-// A new question gets an independent, candidate-blind selection with the
-// same prompt as a fresh answer. Count the real native receipt exactly once.
+// The heading arm repeats the fresh choice. The body arm instead checks
+// equivalence of the questions. Charge either native receipt exactly once.
 type selectorVerifier struct {
 	runner inference.Runner
 	record *catalog
 	tier   inference.Spec
+	pair   bool
 }
 
 func (v selectorVerifier) Identity() string {
-	return hash(policyVersion + "\x00" + v.runner.RuntimeIdentity() + "\x00" + v.record.Revision())
+	policy := policyVersion
+	if v.pair {
+		policy = pairPolicy + "\x00" + pairInstructions
+	}
+	return hash(policy + "\x00" + v.runner.RuntimeIdentity() + "\x00" + v.record.Revision())
 }
 
 func (v selectorVerifier) Verify(ctx context.Context, q semantic.ValidityRequest) (d semantic.ValidityResult, err error) {
@@ -90,6 +96,19 @@ func (v selectorVerifier) Verify(ctx context.Context, q semantic.ValidityRequest
 	spec.Instructions, spec.Input = v.record.Prompt(), q.Question
 	spec.Task = "verify-heading-" + v.Identity()[:24]
 	spec.Revision = v.record.Revision()
+	if v.pair {
+		if strings.TrimSpace(q.OriginalQuestion) == "" {
+			return d, errors.New("missing source request")
+		}
+		// The verifier sees two requests only. Choosing an approved passage
+		// from full text is charged separately on every rejection or miss.
+		input, err := json.Marshal([2]string{q.OriginalQuestion, q.Question})
+		if err != nil {
+			return d, err
+		}
+		spec.Task = "verify-question-" + v.Identity()[:24]
+		spec.Instructions, spec.Input = pairInstructions, string(input)
+	}
 	// The enclosing controlled task already owns the admission lease.
 	a, err := v.runner.Run(ctx, spec)
 	d.Durable, d.Complete, d.Reused = a.Durable, a.Response.Complete, a.Reused
@@ -111,6 +130,16 @@ func (v selectorVerifier) Verify(ctx context.Context, q semantic.ValidityRequest
 	}
 	d.OutputSHA256 = hash(a.Response.Text)
 	d.AnswerSupported = true
+	if v.pair {
+		switch strings.TrimSpace(a.Response.Text) {
+		case "YES":
+			d.Verdict = "accept"
+			d.SameIntent, d.SameFacts, d.SameConstraints = true, true, true
+		case "NO":
+			d.Verdict = "reject"
+		}
+		return d, nil
+	}
 	chosen := v.record.Render(a.Response.Text)
 	switch chosen {
 	case abstain:
