@@ -60,6 +60,7 @@ class PackageTests(unittest.TestCase):
 
     def test_inference_release_material_is_packaged_without_private_inputs(self):
         required = {
+            "ACCESSIBILITY.md",
             "docs/benchmarks/reuse-efficiency/approved-forms-live.jsonl",
             "docs/benchmarks/reuse-efficiency/approved-forms-summary.json",
             "examples/approved-questions/main.go", "examples/approved-questions/cases.json",

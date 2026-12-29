@@ -11,6 +11,11 @@ Read the [Code of Conduct](CODE_OF_CONDUCT.md),
 [governance](GOVERNANCE.md), [maintainer list](MAINTAINERS.md) and
 [roadmap](ROADMAP.md) for community expectations and current priorities.
 
+Use the [issue templates](https://github.com/spfuzzylink/questlock/issues/new/choose)
+for bugs, proposals and measurement findings. See [accessibility](ACCESSIBILITY.md)
+to report a barrier in a command, setup step or guide. Report suspected
+vulnerabilities [privately](SECURITY.md#reporting-a-vulnerability).
+
 ## Useful first contributions
 
 - A reproducible bug with the version, OS/CPU, commands, expected result, and

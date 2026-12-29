@@ -201,7 +201,7 @@ PUBLIC_FILES = (
     "examples/preferences/local-only.request.json",
     "examples/preferences/personal-instructions.example.md",
     "LICENSE", "ATTRIBUTION.md", "BRANDING.md", "THIRD_PARTY_NOTICES.md",
-    "README.md", "CONTRIBUTING.md", "SECURITY.md", "VERSION",
+    "README.md", "CONTRIBUTING.md", "ACCESSIBILITY.md", "SECURITY.md", "VERSION",
     "assets/questlock-banner.svg", "assets/questlock-evolution.svg", "assets/questlock-v0.3.0.svg", "assets/questlock-v0.4.0.svg", "docs/release-notes.md",
     "docs/installation.md", "docs/containers.md", "docs/use-cases.md", "docs/api.md",
     "docs/architecture.md", "docs/deployment.md", "docs/validation.md", "docs/maintenance.md",

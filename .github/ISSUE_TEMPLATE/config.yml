@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/spfuzzylink/questlock/security/advisories/new
+    about: Send security details directly to the maintainer through GitHub.
+  - name: Ask a usage question
+    url: https://github.com/spfuzzylink/questlock/discussions
+    about: Get help choosing a Questlock command, integration or example.
