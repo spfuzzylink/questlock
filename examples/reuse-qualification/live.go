@@ -39,6 +39,9 @@ func planned(cs []example) evidence {
 		e.Workload = intentHash
 		if cs[0].layoutTrial {
 			e.Workload = layoutHash
+			if cs[0].boundTrial {
+				e.Workload = boundHash
+			}
 		}
 	}
 	phases := phasesFor(cs)

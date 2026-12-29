@@ -75,7 +75,11 @@ func labelledCases(recordsJSON []byte, topicsPin string, raw []byte, pin string)
 		} else if l.Answer == l.Changed || l.Form != "" || l.ChangedForm != "" {
 			return nil, invalid
 		}
-		record, err := passage.FromBodies(r.Passages)
+		build := passage.FromBodies
+		if pin == boundQueriesPin {
+			build = passage.FromExhaustiveBodies
+		}
+		record, err := build(r.Passages)
 		if err != nil {
 			return nil, err
 		}
@@ -91,7 +95,7 @@ func labelledCases(recordsJSON []byte, topicsPin string, raw []byte, pin string)
 		if err != nil {
 			return nil, err
 		}
-		c := example{layoutTrial: true, record: record, topic: topic, Family: r.Family, Length: r.Length, Passages: r.Passages,
+		c := example{layoutTrial: true, boundTrial: pin == boundQueriesPin, record: record, topic: topic, Family: r.Family, Length: r.Length, Passages: r.Passages,
 			Source: l.Source, Positive: l.Positive, Negative: l.Negative, NegativeKind: r.Kind, Ambiguous: l.Ambiguous, Unanswerable: l.Unanswerable,
 			Answer: answer, NegativeAnswer: changed, Unsupported: answer + " [altered]"}
 		cs = append(cs, c)
@@ -108,6 +112,9 @@ func (c example) prepareQuestion(phase string) (*catalog, delegation.Request, qu
 	limits := budget
 	if c.layoutTrial {
 		limits = layoutBudget
+		if c.boundTrial {
+			limits = boundBudget
+		}
 		if c.NegativeKind == "format" {
 			return c.record.LayoutRequest(c.topic, task, input, model, limits)
 		}

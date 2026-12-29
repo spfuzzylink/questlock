@@ -76,7 +76,24 @@ func checkLayout(t *testing.T, topics []byte, topicsPin string, raw []byte, pin 
 			}
 		}
 	}
-	if pin == queriesPin {
+	expectedBudget := layoutBudget
+	if pin == boundQueriesPin {
+		expectedBudget = boundBudget
+		old, err := layoutCases()
+		if err != nil {
+			t.Fatal(err)
+		}
+		var prev []layoutLabel
+		if err := json.Unmarshal(layoutLabels, &prev); err != nil {
+			t.Fatal(err)
+		}
+		for i, c := range old {
+			for _, v := range append(append([]string{c.Source, c.Positive, c.Negative, c.Ambiguous, c.Unanswerable, c.Answer, c.NegativeAnswer}, c.Passages...), prev[i].Adversarial...) {
+				used[v] = true
+			}
+		}
+	}
+	if pin == queriesPin || pin == boundQueriesPin {
 		for _, prior := range []struct {
 			data []byte
 			pin  string
@@ -140,7 +157,7 @@ func checkLayout(t *testing.T, topics []byte, topicsPin string, raw []byte, pin 
 			if phase == "negative" || phase == "fresh_negative" {
 				want, idx = c.NegativeAnswer, l.Changed
 			}
-			if d.Status != "matched" || r == nil || r.Render(string(rune('A'+idx))) != want || !r.Supports(want) || r.Supports(c.Unsupported) || *req.Policy.Local.Spec.DailyTokenBudget != layoutBudget || req.SemanticReuse != nil {
+			if d.Status != "matched" || r == nil || r.Render(string(rune('A'+idx))) != want || !r.Supports(want) || r.Supports(c.Unsupported) || *req.Policy.Local.Spec.DailyTokenBudget != expectedBudget || req.SemanticReuse != nil {
 				t.Errorf("%s/%s did not bind approved body and budget: %v", c.id(), phase, d)
 			}
 		}

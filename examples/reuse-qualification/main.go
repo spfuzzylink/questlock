@@ -62,12 +62,16 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
-	if len(args) == 2 && (args[0] == "--live-layout" || args[0] == "--layout-report") {
-		cs, err := layoutCases()
+	if len(args) == 2 && (args[0] == "--live-layout" || args[0] == "--layout-report" || args[0] == "--live-bound" || args[0] == "--bound-report") {
+		load := layoutCases
+		if args[0] == "--live-bound" || args[0] == "--bound-report" {
+			load = boundCases
+		}
+		cs, err := load()
 		if err != nil {
 			return err
 		}
-		if args[0] == "--live-layout" {
+		if args[0] == "--live-layout" || args[0] == "--live-bound" {
 			return live(args[1], cs)
 		}
 		e, err := readEvidence(args[1], cs)
@@ -120,6 +124,9 @@ func run(args []string) error {
 		return live(args[1], fresh)
 	}
 	if len(args) == 0 {
+		if _, err := boundCases(); err != nil {
+			return err
+		}
 		if _, err := layoutCases(); err != nil {
 			return err
 		}
@@ -132,7 +139,7 @@ func run(args []string) error {
 		if _, err := freshCases(); err != nil {
 			return err
 		}
-		fmt.Println("Offline validation passed. See plan.md (--live, --report), selector-plan.md (--live-selector, --selector-report), body-plan.md (--live-body, --body-report) intent-plan.md (--live-intent, --intent-report) and layout-plan.md (--live-layout, --layout-report).")
+		fmt.Println("Offline validation passed. See plan.md (--live, --report), selector-plan.md (--live-selector, --selector-report), body-plan.md (--live-body, --body-report) intent-plan.md (--live-intent, --intent-report) layout-plan.md (--live-layout, --layout-report) and bound-plan.md (--live-bound, --bound-report).")
 		return nil
 	}
 	if len(args) == 2 && args[0] == "--live" {

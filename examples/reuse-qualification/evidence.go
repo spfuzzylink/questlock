@@ -264,6 +264,8 @@ func validateEvidence(e evidence, cs []example) error {
 		limits := budget
 		if e.Workload == layoutHash {
 			limits = layoutBudget
+		} else if e.Workload == boundHash {
+			limits = boundBudget
 		}
 		if in > limits.InputTokens || out > limits.OutputTokens {
 			return errors.New("observed usage exceeds cell budget")

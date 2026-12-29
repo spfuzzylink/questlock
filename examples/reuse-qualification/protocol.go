@@ -39,7 +39,7 @@ var budget = inference.TokenBudget{InputTokens: 131072, OutputTokens: 8192, Tota
 var policy = delegation.ReuseAdmissionPolicy{MaxConcurrent: 1, MaxWaitMS: 30000}
 
 type example struct {
-	layoutTrial                     bool
+	layoutTrial, boundTrial         bool
 	topic                           *questions.Topic
 	record                          *catalog
 	Passages                        []string
