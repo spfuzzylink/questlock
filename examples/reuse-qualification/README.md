@@ -1,8 +1,8 @@
 # Audit an experimental reuse decision
 
 This example measures the [factorized verifier](../../docs/factorized-reuse.md), a
-[heading selection policy](selector-plan.md), a [body-dependent policy](body-plan.md)
-and [question keys](intent-plan.md) with a scoped
+[heading selection policy](selector-plan.md), a [body-dependent policy](body-plan.md),
+[question keys](intent-plan.md), [explicit layouts](layout-plan.md) and [bound subjects](bound-plan.md) with a scoped
 broker and a local Ollama server. It makes no change to production
 routing. Read the [frozen plan](plan.md), [capacity amendment](continuation.md)
 and [retained results](../../docs/benchmarks/reuse-qualification/README.md)
@@ -22,15 +22,32 @@ go run ./examples/reuse-qualification --report docs/benchmarks/reuse-qualificati
 go run ./examples/reuse-qualification --report docs/benchmarks/reuse-qualification/observations.json
 go run ./examples/reuse-qualification --selector-report docs/benchmarks/reuse-qualification/selector-observations.json
 go run ./examples/reuse-qualification --body-report docs/benchmarks/reuse-qualification/body-observations.json
+go run ./examples/reuse-qualification --layout-report docs/benchmarks/reuse-qualification/layout-observations.json
+go run ./examples/reuse-qualification --bound-report docs/benchmarks/reuse-qualification/bound-observations.json
 ```
 
-The first command checks all four embedded workloads and their request configurations.
+The first command checks all six embedded workloads and their request configurations.
 The reporter accepts the runner's canonical JSON with optional whitespace.
 It checks population order, worker assignment, routes, recorded outcomes, exact
 identity, receipt reuse, usage bounds and matched arms. A valid file can describe
 a failed screen. Report generation alone never certifies a policy. The tests
 compare the published evidence and metrics offline. Scripted loopback responses
 exercise the protocol without making claims about model behavior.
+
+## Questions over unheaded passages
+
+The [lookup guide](../approved-replies/questions.md) explains the new
+contract for three trusted bodies. The original question-key experiment
+was interrupted. Its [partial outcomes](../../docs/benchmarks/reuse-qualification/intent-interrupted.json)
+are preserved separately. The layout screen uses [new topics](lookup-topics.json)
+and [independent labels](lookup.json). The earlier offline screens remain
+in the regression tests. See [results and limitations](../../docs/benchmarks/reuse-qualification/layout.md).
+
+The [bound-subject study](../../docs/benchmarks/reuse-qualification/bound.md)
+runs the direct compiler and a separate closed-set model comparison on
+[another corpus](bound-topics.json) and [independent requests](bound.json).
+Use `go test -v -count=1 ./examples/reuse-qualification -run TestBoundDirect`
+to check all direct decisions and inspect local timings without inference.
 
 ## Select an approved passage
 
@@ -112,8 +129,10 @@ go run ./examples/reuse-qualification --live /absolute/new/private-run
 The separate heading and body experiments use `--live-selector` and
 `--live-body` respectively in place of `--live`. Each needs its own approval
 and a new private directory. The [question key experiment](intent-plan.md)
-uses `--live-intent` under the same approval requirements. All four
-populations have been consumed.
+uses `--live-intent` under the same approval requirements. The
+`--live-layout` and `--live-bound` trials share their time and budget limit with the interrupted
+question-key trial. The historical cutoff is enforced. All six populations
+have been consumed.
 The [body screen](../../docs/benchmarks/reuse-qualification/body.md) stopped
 early and failed. None of the live commands run as part of the tests.
 

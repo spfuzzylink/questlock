@@ -44,6 +44,9 @@ var qualification = regexp.MustCompile(`(?i)\b(no|not|never|without|neither|nor|
 // exactly one concept positively, unconditionally and completely. Labels,
 // headings and passage order are not used to infer the association. A
 // layout-enabled catalog requires all three presentations to be approved.
+// Reserve every layout phrase for presentation, never for names or aliases.
+// Revision and Decision.Question alone do not identify an individual
+// rendering. Always look up the complete original request.
 func BindReviewed(d questions.Definition, bodies []string, layouts bool) (*Bound, error) {
 	invalid := errors.New("reviewed subjects must correspond one-to-one with three complete passages")
 	if len(d.Concepts) != 3 {

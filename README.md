@@ -96,7 +96,7 @@ Read-only by default, with no imported provider credentials or paid fallback.
 | Repeated writing with changing facts | Combines an approved reference with today's evidence, checks length and keeps a reviewed answer index. |
 | Evidence about related questions | Observes possible semantic matches after fresh checked generation, without serving a candidate or avoiding generation. |
 | A related question whose answer is still valid | Opt-in controlled reuse checks source provenance, current constraints and a local verifier before serving the saved text. |
-| One lookup phrased different ways | [Question keys](examples/approved-replies/questions.md) recognize one deciding concept within a reviewed topic. Try `questlock question quest`. |
+| One lookup phrased different ways | [Reviewed lookups](examples/approved-replies/questions.md) recognize one deciding concept. When approved text uniquely identifies each subject, return it locally. Try `questlock question quest`. |
 | A support ticket with known facts | [Approved replies](examples/approved-replies/README.md) select or check exact wording against the current role and situation. Missing facts withhold the reply. Try `questlock reply quest` offline. |
 | An approved support reply or handoff | The [Go example](examples/reuse-qualification/README.md#select-an-approved-passage) selects between two trusted headings and copies the approved wording unchanged. |
 | Different wording your app already treats as the same request | An explicit, versioned list maps approved questions to one exact task. No embedding or verifier call. |
@@ -149,7 +149,10 @@ uses one local choice per new question and exact replay. Its
 does not qualify free-form verification. In the [body-dependent follow-up](docs/benchmarks/reuse-qualification/body.md),
 both paths still answered ambiguous questions. When the application knows
 the decisive facts, use [approved replies](examples/approved-replies/README.md)
-to select text without model calls.
+to select text without model calls. For a read-only topic with one
+deciding concept, [the separate evaluation](docs/benchmarks/reuse-qualification/bound.md)
+compares a direct catalog with two model-backed paths. Review the limits
+on vocabulary and authorization before using it.
 
 [Go example, configuration and limits](docs/approved-questions.md).
 

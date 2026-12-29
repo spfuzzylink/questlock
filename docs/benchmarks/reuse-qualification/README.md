@@ -1,8 +1,10 @@
 # A faster batch still missed half the source answers
 
 See the [failure analysis and fresh replication](selector.md) for the
-two-heading application. The results below retain the original policy and
-workload.
+two-heading application. The [body study](body.md),
+[question-key study](layout.md) and [bound-subject study](bound.md)
+evaluate three unheaded alternatives.
+The results below retain the original policy and workload.
 
 ## What
 

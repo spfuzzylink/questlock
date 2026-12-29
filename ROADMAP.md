@@ -16,8 +16,12 @@ task where approved text can be copied directly after heading selection.
 [Issue 44](https://github.com/spfuzzylink/questlock/issues/44) concluded
 with a no-go for general verification. The [issue 47 follow-up](docs/benchmarks/reuse-qualification/body.md)
 found unsafe answers to ambiguous questions and stopped before the loaded
-profiles. Further evaluation needs a new holdout, reliable declines and
-lower whole-task cost against fresh selection with exact replay.
+profiles. A [subsequent trial](docs/benchmarks/reuse-qualification/layout.md)
+completed all four profiles but wrongly declined an answerable change.
+The [bound-subject evaluation](docs/benchmarks/reuse-qualification/bound.md)
+separates direct catalog lookup from model-backed reuse. Both require
+publisher review. Continue measuring refusals and human rework on new
+domains before broadening the contract.
 For trusted structured inputs, [approved replies](examples/approved-replies/README.md)
 offer a separate, deterministic path. Preserve failed cases and unfinished work.
 
