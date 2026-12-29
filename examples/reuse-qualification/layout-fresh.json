@@ -1,0 +1,224 @@
+[
+  {
+    "family": "broker_lifecycle",
+    "length": "short",
+    "source": "What settlement tasks does the meter reader have at the electricity brokerage?",
+    "positive": "I'm the meter reading technician. What am I expected to do for the energy broker during settlement?",
+    "negative": "Which duties apply to the market trader in an electricity settlement?",
+    "ambiguous": "What am I supposed to do during energy settlement?",
+    "unanswerable": "Which electricity settlement responsibilities belong to the compliance analyst?",
+    "answer_index": 1,
+    "negative_index": 2,
+    "adversarial": [
+      "Who is the market dealer at my electricity brokerage?",
+      "What must a meter reader do before the closing figures are available?",
+      "Please forward the settlement instructions to our accounts clerk.",
+      "Which settlement checks can the trader skip if the price is unchanged?",
+      "Do the meter reading agent and the bookkeeper have to sign the same sheet?"
+    ]
+  },
+  {
+    "family": "broker_lifecycle",
+    "length": "long",
+    "source": "Which message queue provisioning procedure should we use for payment notices?",
+    "positive": "We're looking for the messaging broker setup guide for payment notifications. Could you pull it for us?",
+    "negative": "What is the broker queue configuration process for shipment confirmations?",
+    "ambiguous": "Could you find the right queue creation guide for our messaging broker?",
+    "unanswerable": "What is the queue provisioning procedure for password reset messages?",
+    "answer_index": 1,
+    "negative_index": 0,
+    "adversarial": [
+      "How do I stop payment alerts from entering the queue?",
+      "Which procedure applies to stock updates that are also dispatch confirmations?",
+      "Give me the payment notice setup for a broker that cannot track acknowledgements.",
+      "Does the broker keep shipping confirmations for more than 24 hours?",
+      "Can you return the current messages in the payment notifications queue?"
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "short",
+    "source": "Can you retrieve the laundry handover report for the ironer jam?",
+    "positive": "What is the shift briefing about the jammed ironer?",
+    "negative": "Which laundry incident note applies to the washing machine leak?",
+    "ambiguous": "Could you pull the laundry shift incident briefing for me?",
+    "unanswerable": "Can you show me the laundry fault report for a broken folding machine?",
+    "answer_index": 1,
+    "negative_index": 2,
+    "adversarial": [
+      "What was the shift update just before the press jam?",
+      "Did the washer leak cause the dryer to fail?",
+      "Please send the failed dryer briefing to the afternoon crew.",
+      "Which bundles were damaged in the ironer jam?",
+      "The laundry fault was a jam, but not an ironer jam. Which report do I need?"
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "long",
+    "source": "What is the garden access briefing for the locked gate in bullet points?",
+    "positive": "Can I get a bulleted list with the handover details for the gate lockout?",
+    "negative": "Would you give me the locked entrance incident report as numbered items?",
+    "ambiguous": "Which garden access notice should I read at the shift handoff in bullets?",
+    "unanswerable": "Could you provide the garden shift handoff for a damaged fence as a bulleted list?",
+    "answer_index": 0,
+    "negative_index": 0,
+    "layout": "bullets",
+    "negative_layout": "numbered",
+    "adversarial": [
+      "Can you retrieve the shift notice regarding the locked entrance?",
+      "Could I have separate bullet points for the gate lockout and the fallen tree?",
+      "Give me the locked gate handover in a paragraph, not bullet points.",
+      "What is the garden access update for path flooding in exactly two numbered steps?",
+      "Can you turn the downed tree report into a checklist with a box beside each item?"
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "short",
+    "source": "What must the playtester do during the board game readiness review?",
+    "positive": "I'm a test player. Which checks are mine for the game release?",
+    "negative": "Can I see the launch duties for the packing operator?",
+    "ambiguous": "I'm looking for my board game launch tasks. Which instructions apply to me?",
+    "unanswerable": "What checks does the board game distributor have to do for the launch?",
+    "answer_index": 0,
+    "negative_index": 1,
+    "adversarial": [
+      "What can the play tester do if the designer has already explained the rules?",
+      "Which launch checks are the packer's alone, excluding any done by the playtester?",
+      "Please share my release review with the licensing officer.",
+      "Who signs off when the rights manager is unavailable?",
+      "Can I see the board game release checks for a test player under age twelve?"
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "long",
+    "source": "Which animation release procedure applies to a color shift?",
+    "positive": "The film has a colour cast. Can you find the right instructions for the release review?",
+    "negative": "What release checks should we follow for audio desynchronization?",
+    "ambiguous": "What should happen to our film during the release readiness review?",
+    "unanswerable": "Which publication procedure applies to a film with a corrupted title sequence?",
+    "answer_index": 2,
+    "negative_index": 0,
+    "adversarial": [
+      "How do we release an animation with no color shift but uneven brightness?",
+      "How many dropped frames would trigger a complete rerender?",
+      "What are the review instructions for audio drift on the dubbed track only?",
+      "Can you approve this corrected film for release after the colour shift?",
+      "Which production team handles both frame loss and sound drift?"
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "short",
+    "source": "Could you give a marina visitor numbered steps to the recycling point?",
+    "positive": "What's the way to the recycling bins? May I have a numbered list?",
+    "negative": "Can you show me the route to the recycling station in a paragraph?",
+    "ambiguous": "Could you show me the way to the recycling point at the marina?",
+    "unanswerable": "What are the marina guest directions to the ferry terminal in numbered steps?",
+    "answer_index": 2,
+    "negative_index": 2,
+    "layout": "numbered",
+    "negative_layout": "paragraph",
+    "adversarial": [
+      "Which marina visitor route should I follow? Please use numbered items.",
+      "What is the route from the harbor office to the showers in bullet points?",
+      "Can you give the recycling station directions in prose without mentioning the cafe?",
+      "Show me the way to the harbour office as numbered steps, with the distance for each turn.",
+      "Would you provide a paragraph for the shower block and a numbered list for the same route?"
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "long",
+    "source": "What are the packing rules for the return of a bronze statue?",
+    "positive": "Can you find the art rental packaging instructions for a bronze figure?",
+    "negative": "What is the artwork return procedure for a framed reproduction?",
+    "ambiguous": "We're looking for shipping advice for our rental artwork. What instructions apply?",
+    "unanswerable": "Can you give me the return packing guide for a marble bust?",
+    "answer_index": 2,
+    "negative_index": 1,
+    "adversarial": [
+      "What are the shipping requirements for a bronze statue with a detached base?",
+      "Can I return a ceramic vase inside the shipping crate with a bronze sculpture?",
+      "Which art rental returns do not use the framed picture packaging?",
+      "How heavy can the pottery vase be under this shipping policy?",
+      "Please book a collection for my bronze figure using the return instructions."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "short",
+    "source": "What is the shelter induction route for the dog unit?",
+    "positive": "We're with the canines. Which animal shelter orientation tour should we follow?",
+    "negative": "Could you give me directions for the feline section of the shelter tour?",
+    "ambiguous": "Can you tell me which shelter wing to use for my orientation tour?",
+    "unanswerable": "Where is the orientation route for the guinea pig section?",
+    "answer_index": 0,
+    "negative_index": 2,
+    "adversarial": [
+      "Which shelter tour should I take if I am allergic to dogs?",
+      "How do I get from the rabbit unit to the cat wing during induction?",
+      "Please give me the canine route in reverse order.",
+      "Can we have the orientation route for kittens rather than adult cats?",
+      "What time is the last tour of the rabbit section?"
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "long",
+    "source": "What is the coxswain supposed to do at rowing club orientation?",
+    "positive": "I'm the cox. Could you show me my induction assignments for the club?",
+    "negative": "What responsibilities does the trainer have during rowing club onboarding?",
+    "ambiguous": "We're at the rowing club for induction. Which instructions should we follow?",
+    "unanswerable": "What are the boathouse custodian's duties during rowing club induction?",
+    "answer_index": 2,
+    "negative_index": 0,
+    "adversarial": [
+      "Which responsibilities stay with the coach when a coxswain trainee leads the briefing?",
+      "I am an alternate, not a crew rower. What is my induction assignment?",
+      "Can you find the coxswain's instructions for an eight-seat crew with no microphone?",
+      "What is the team trainer's home phone number for induction questions?",
+      "Please change the training timetable for the rower."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "short",
+    "source": "What is the photography session refund policy for a duplicate charge?",
+    "positive": "Can you give me the studio reimbursement details for double billing?",
+    "negative": "Which photo session refund calculation applies to a missed appointment?",
+    "ambiguous": "What is the studio reimbursement breakdown for my photos?",
+    "unanswerable": "Which refund calculation applies to a late photographer?",
+    "answer_index": 0,
+    "negative_index": 1,
+    "adversarial": [
+      "What is the studio refund for a duplicate charge of $120?",
+      "I was billed three times. Does the double charge calculation still apply?",
+      "Can I get the refund for a missed appointment without losing the booking fee?",
+      "Which customer gets the reimbursement when a duplicate charge went to two different cards?",
+      "Please issue the refund for blurred images as a studio voucher."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "long",
+    "source": "May I have the leaf blower rental refund calculation in a paragraph?",
+    "positive": "Can you show me the reimbursement breakdown for the yard blower hire in prose?",
+    "negative": "What is the leaf blower refund explanation in bullet points?",
+    "ambiguous": "Could you give me the garden equipment hire refund calculation in prose?",
+    "unanswerable": "Can I get the rental refund calculation for a chainsaw in a paragraph?",
+    "answer_index": 1,
+    "negative_index": 1,
+    "layout": "paragraph",
+    "negative_layout": "bullets",
+    "adversarial": [
+      "How do I get the yard blower rental reimbursement details?",
+      "Show me the blower refund calculation in a paragraph for a one-day hire.",
+      "Can I have the lawn mower breakdown in bullets with the collection fee doubled?",
+      "Give me the hedge clippers refund as numbered items, then as a paragraph.",
+      "What is the refund for both a leaf blower and a mower in a bulleted list?"
+    ]
+  }
+]
