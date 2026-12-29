@@ -139,7 +139,11 @@ question list, but it failed qualification: known false acceptances and missed
 paraphrases remain. It is not ready for production reuse. Verification can also
 cost more than a fresh answer. The [matched local screen](docs/benchmarks/reuse-qualification/README.md)
 shows source failures, unsupported controls, verifier costs and exact repeats
-on one host.
+on one host. For exact copies from two approved passages, the
+[heading selector example](examples/reuse-qualification/README.md#select-an-approved-passage)
+uses one local choice per new question and exact replay. Its
+[separate evaluation](docs/benchmarks/reuse-qualification/selector.md)
+does not qualify free-form verification.
 
 [Go example, configuration and limits](docs/approved-questions.md).
 

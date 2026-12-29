@@ -1,5 +1,5 @@
-// Command reuse-qualification reproduces a single predeclared local experiment.
-// It is deliberately separate from the serving path. See plan.md.
+// Command reuse-qualification reproduces two predeclared local experiments.
+// See plan.md and selector-plan.md for their distinct policies.
 package main
 
 import (
@@ -105,7 +105,7 @@ func (c example) request(phase string) delegation.Request {
 		Checks: []evaluation.Check{{ID: "nonempty", Kind: "character_count", Min: &minChars}},
 	}
 	if c.record != nil {
-		c.record.configure(&req)
+		return configureSelector(c.record, req)
 	}
 	return req
 }
@@ -225,7 +225,7 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 	defer func() { r.ElapsedMS = time.Since(start).Milliseconds(); r.WaitMS += w.waitMS }()
 	if r.Phase == "unsupported" {
 		if c.record != nil {
-			if c.record.supports(c.Unsupported) {
+			if c.record.Supports(c.Unsupported) {
 				return errors.New("unsupported passage matched the catalog")
 			}
 			r.Status, r.Route, r.Decisions = "complete", "withheld", []string{"reject"}
@@ -241,7 +241,7 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 		old := w.router.Reuse.VerifierFactory
 		defer func() { w.Provider = base; w.router.Reuse.VerifierFactory = old }()
 		native := base.(*inference.OllamaProvider)
-		w.Provider = copyProvider{native, c.record}
+		w.Provider = c.record.Provider(native)
 		w.router.Reuse.VerifierFactory = func(context.Context, semantic.ReuseConfig) (semantic.Verifier, error) {
 			return selectorVerifier{inference.Runner{Broker: w.broker, Provider: native}, c.record, req.Policy.Local.Spec}, nil
 		}
@@ -304,7 +304,9 @@ func (w *worker) measure(ctx context.Context, c example, r *row) error {
 		obs := result.SemanticReuse
 		if !a.Result.Reused || a.Result.ThisRunUsage != (inference.Usage{}) || r.Generated ||
 			r.Embedding != nil || len(r.Decisions) > 0 || obs == nil || obs.Searches != 0 ||
-			obs.ResourceAdmission != nil || (obs.Status != "skipped_exact" && obs.Status != "reused") {
+			obs.ResourceAdmission != nil || (obs.Status != "skipped_exact" && obs.Status != "reused" &&
+			// A cached refusal fails the output check before controlled.finish.
+			!(refused && obs.Status == "not_called")) {
 			return errors.New("exact path performed work")
 		}
 		r.Route = "exact"

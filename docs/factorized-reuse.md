@@ -8,6 +8,12 @@ new wording took more Qwen tokens than the matched fresh workflow. Keep this
 policy opt-in. The [full report](benchmarks/reuse-qualification/report.md)
 shows what was actually attempted by family and how much work it took.
 
+The [heading selection study](benchmarks/reuse-qualification/selector.md)
+uses a different contract and verifier. When two trusted headings suffice,
+an application can select once, copy the approved body locally and use
+ordinary exact replay. The factorized policy and its earlier failures remain
+unchanged.
+
 ## Earlier fixed-source diagnostics
 
 The assessment-enabled pilot stopped under critical

@@ -81,3 +81,79 @@ func TestRetainedScreen(t *testing.T) {
 		}
 	}
 }
+
+func TestRetainedSelectorScreen(t *testing.T) {
+	cs, err := freshCases()
+	if err != nil {
+		t.Fatal(err)
+	}
+	data := retainedFile(t, "selector-observations.json")
+	if hash(string(data)) != "ea7f0d5a1688dca4ac498fe64bc5bf20459bd74211b24b4faef7ca7f9288becd" {
+		t.Fatal("selector evidence changed")
+	}
+	e, err := decodeEvidence(bytes.NewReader(data), cs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := selectorReport(&out, cs, e); err != nil || !bytes.Equal(out.Bytes(), retainedFile(t, "selector-report.md")) {
+		t.Fatalf("selector report did not reproduce: %v", err)
+	}
+	original, err := cases()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := validateEvidence(e, original); err == nil {
+		t.Fatal("selector data passed as original screen")
+	}
+	// Check each individual verdict against the native choice hash, separately
+	// from the final answer. These receipts contain exactly A or B.
+	checked := -1
+	for i, r := range e.Rows {
+		if len(r.Work) == 0 {
+			continue
+		}
+		c := cs[(i/len(phases))%len(cs)]
+		choice := ""
+		switch r.Work[0].OutputSHA256 {
+		case hash("A"):
+			choice = "A"
+		case hash("B"):
+			choice = "B"
+		default:
+			t.Fatalf("unexpected choice at row %d", i)
+		}
+		want := c.Answer
+		if r.Phase == "negative" {
+			want = c.NegativeAnswer
+		}
+		if c.record.Render(choice) != want || (r.Decisions[0] == "accept") != (r.Phase == "positive") {
+			t.Fatalf("decision mismatch at row %d", i)
+		}
+		checked = i
+	}
+	if checked < 0 {
+		t.Fatal("no verdicts")
+	}
+	for _, mutate := range []func([]row){
+		func(a []row) { a[checked].Work[0].Stage = "source" },
+		func(a []row) { *a[checked].Work[0].OutputTokens = 17 },
+		func(a []row) { a[checked].Work[0].ReceiptKey = "inference/v1/jobs/" + a[0].Job },
+		func(a []row) { a[checked].Work = append(a[checked].Work, a[checked].Work[0]) },
+		func(a []row) { a[6].Decisions = []string{"accept"} },
+		func(a []row) { a[0].Output = hash("unknown passage") },
+		func(a []row) { a[0].Reason = "abstained" },
+		func(a []row) { *a[0].OutputTokens = 17 },
+		func(a []row) { a[2].Input = a[0].Input },
+		func(a []row) { a[3] = a[1] },
+	} {
+		var modified evidence
+		if err := json.Unmarshal(data, &modified); err != nil {
+			t.Fatal(err)
+		}
+		mutate(modified.Rows)
+		if validateEvidence(modified, cs) == nil {
+			t.Fatal("accepted altered selector evidence")
+		}
+	}
+}

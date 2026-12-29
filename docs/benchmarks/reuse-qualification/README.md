@@ -1,5 +1,9 @@
 # A faster batch still missed half the source answers
 
+See the [failure analysis and fresh replication](selector.md) for the
+two-heading application. The results below retain the original policy and
+workload.
+
 ## What
 
 **The experimental policy failed this screen.** On December 28, 2026 we tested

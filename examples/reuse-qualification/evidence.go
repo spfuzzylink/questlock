@@ -118,7 +118,7 @@ func validComplete(r row, runs map[string]row, seen receipts, record *catalog) b
 		if r.OutputTokens != nil && *r.OutputTokens > 16 {
 			return false
 		}
-		if !refused && r.Output != hash(record.bodies[0]) && r.Output != hash(record.bodies[1]) {
+		if !refused && r.Output != hash(record.Render("A")) && r.Output != hash(record.Render("B")) {
 			return false
 		}
 	}

@@ -1,7 +1,8 @@
 # Audit an experimental reuse decision
 
 This example measures the [factorized verifier](../../docs/factorized-reuse.md)
-with a scoped broker and a local Ollama server. It makes no change to production
+and a separate [heading selection policy](selector-plan.md) with a scoped
+broker and a local Ollama server. It makes no change to production
 routing. Read the [frozen plan](plan.md), [capacity amendment](continuation.md)
 and [retained results](../../docs/benchmarks/reuse-qualification/README.md)
 before interpreting the measurements.
@@ -13,12 +14,13 @@ weights or running services.
 
 ```sh
 go run ./examples/reuse-qualification
-go test -race ./examples/reuse-qualification
+go test -race ./examples/reuse-qualification/...
 go run ./examples/reuse-qualification --report docs/benchmarks/reuse-qualification/first-stop.json
 go run ./examples/reuse-qualification --report docs/benchmarks/reuse-qualification/observations.json
+go run ./examples/reuse-qualification --selector-report docs/benchmarks/reuse-qualification/selector-observations.json
 ```
 
-The first command checks the embedded workload and every request configuration.
+The first command checks both embedded workloads and their request configurations.
 The reporter accepts the runner's canonical JSON with optional whitespace.
 It checks population order, worker assignment, routes, recorded outcomes, exact
 identity, receipt reuse, usage bounds and matched arms. A valid file can describe
@@ -26,7 +28,47 @@ a failed screen. Report generation alone never certifies a policy. The tests
 compare the published evidence and metrics offline. Scripted loopback responses
 exercise the protocol without making claims about model behavior.
 
-## What happens to one case
+## Select an approved passage
+
+Use the [passage package](passage/local.go) only when a question selects one
+of two trusted, clearly distinguishable headings. The application must first
+authorize access to **both** passages. Each heading takes the form
+`[topic | option]` on its own line. Separate the blocks by one empty line.
+The body may contain single newlines. The choice depends only on the headings
+and question. This cannot verify the truth of the record, authorize an action,
+answer from the bodies, or reliably detect a malicious or ambiguous question.
+
+Supply a scoped broker client, an approved local Ollama provider, its model
+name, a daily token budget and a resource admission callback in `passage.Local`.
+The caller owns the provider and must close it after use. With that setup,
+an application can use the following helper.
+
+```go
+func selectPassage(ctx context.Context, local passage.Local, question string) (delegation.Result, error) {
+    record, err := passage.Parse("[Desk | Opening]\nCollect the keys.\n\n[Desk | Closing]\nReturn the keys.")
+    if err != nil {
+        return delegation.Result{}, err
+    }
+    return record.Answer(ctx, local, "desk-guide", question)
+}
+```
+
+Use `result.Response.Text` only on success. If registration failed, keep
+`result.OutcomeTracking` for reconciliation without another generation.
+Only A and B produce text. X and malformed choices fail the quality check.
+A wrong but valid choice is still possible. Record changes invalidate the
+snapshot even if the headings remain the same. Exact repeats within one hour
+use ordinary broker lookup before admission. A new wording gets one local
+selection with no embeddings, semantic verifier or paid escalation. Preserve
+any outstanding claim on failure and reconcile it before further work.
+
+The [replication](../../docs/benchmarks/reuse-qualification/selector.md)
+also measures an experimental semantic arm to see whether a verifier adds
+value. It checks exact body membership before selecting for the new request.
+Every fresh comparison uses the same compact selector. The exact-only cost
+in the report is derived from observed work.
+
+## What happens to one factorized case
 
 A fresh source is eligible only after a complete, durable, indexed generation.
 The runner compares its trimmed text hash with the independently supplied key.
@@ -60,6 +102,10 @@ work and creates a new private directory. The parent must be operator-controlled
 ```sh
 go run ./examples/reuse-qualification --live /absolute/new/private-run
 ```
+
+For the separate heading experiment use `--live-selector` in place of
+`--live` with its own approval and a new private directory. Both populations
+have already been consumed. Neither command runs as part of the tests.
 
 The command uses only the pinned loopback runtime and weights in the plan.
 All new answer requests ask Ollama to release weights after generation. It

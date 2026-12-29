@@ -98,7 +98,7 @@ func (s *routing) add(r row, c example) {
 			}
 		}
 	case r.Status != "complete":
-	case slices.Contains(r.Decisions, "unknown"):
+	case r.Reason == "abstained" || slices.Contains(r.Decisions, "unknown"):
 		s.abstained++
 	case len(r.Decisions) > 0 || len(r.Guards) > 0:
 		s.rejected++
@@ -256,7 +256,11 @@ func (m *matches) write(pairs io.Writer, cell, length string) {
 
 func report(out io.Writer, cs []example, rows []row, wallMS map[string]int64) error {
 	var summary, scores, routes, costs, pairs strings.Builder
-	fmt.Fprintln(&summary, `# Free-form reuse screen
+	title := "# Free-form reuse screen"
+	if len(cs) > 0 && cs[0].record != nil {
+		title = "# Selecting one of two approved passages\n\nThe model sees the headings and a question. Go copies the selected passage. This experiment uses a compact selector for both fresh answers and semantic checks. It does not evaluate the factorized verifier."
+	}
+	fmt.Fprintln(&summary, title+`
 
 Each cell repeats the same fixed questions on one host. Results are descriptive and correlated. Even a clean screen cannot establish readiness for promotion, open-ended quality or savings. No currency or hosted allowance is inferred.
 

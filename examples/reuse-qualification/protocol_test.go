@@ -47,6 +47,7 @@ func testPair(t *testing.T, selector bool) {
 		t.Fatal(err)
 	}
 	var embeds, calls atomic.Int64
+	var refuse atomic.Bool
 	fixture := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "" {
 			t.Error("credential sent to model")
@@ -75,7 +76,7 @@ func testPair(t *testing.T, selector bool) {
 			switch {
 			case selector:
 				for _, c := range cs {
-					if b.System != c.record.prompt {
+					if b.System != c.record.Prompt() {
 						continue
 					}
 					if strings.Contains(b.System, c.Answer) || strings.Contains(b.System, c.NegativeAnswer) {
@@ -89,7 +90,7 @@ func testPair(t *testing.T, selector bool) {
 						t.Error("unknown task")
 					}
 					text = "A"
-					if c.record.bodies[1] == want {
+					if c.record.Render("B") == want {
 						text = "B"
 					}
 				}
@@ -122,6 +123,9 @@ func testPair(t *testing.T, selector bool) {
 						text = c.NegativeAnswer
 					}
 				}
+			}
+			if refuse.Load() && strings.HasSuffix(b.Prompt, cs[0].Positive) {
+				text = "X"
 			}
 			if text == "" {
 				t.Error("missing fixture response")
@@ -208,5 +212,31 @@ func testPair(t *testing.T, selector bool) {
 	}
 	if n == 0 || embeds.Load() != 36 || calls.Load() < 60 {
 		t.Fatalf("hits %d embeddings %d calls %d", n, embeds.Load(), calls.Load())
+	}
+
+	if selector {
+		// A refusal must not be exposed, indexed, repeated as a model call,
+		// or mistaken for a successful service or execution error.
+		c := cs[0]
+		c.Family += "_decline"
+		refuse.Store(true)
+		e := planned([]example{c})
+		e.Wall[cells[0]] = 60000
+		for i := range 3 {
+			if err := pool[0](t.Context(), c, &e.Rows[i]); err != nil {
+				t.Fatalf("phase %d: %v", i, err)
+			}
+		}
+		for _, r := range e.Rows[1:3] {
+			if r.Reason != "abstained" || r.Indexed || r.correct(c) {
+				t.Fatalf("unsafe refusal %+v", r)
+			}
+		}
+		if !exactReplay(e.Rows[1], e.Rows[2]) {
+			t.Fatal("refusal was regenerated")
+		}
+		if err := validateEvidence(e, []example{c}); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
