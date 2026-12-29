@@ -1,0 +1,230 @@
+[
+  {
+    "family": "broker_lifecycle",
+    "length": "short",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "What should a borehole publisher do when the broker reports a revision conflict?",
+    "positive": "Somebody else saved a newer borehole reading before my write landed. How do I handle that conflict?",
+    "answer": "On a revision conflict, fetch the latest borehole reading and reconcile the sample times before submitting a revised entry.",
+    "negative_kind": "scenario",
+    "negative": "What should a borehole publisher do when the broker reports a pending claim?",
+    "negative_answer": "For a pending claim, leave the borehole submission with its current owner and record the claim reference in the shift log.",
+    "unsupported": "On a revision conflict, fetch the latest borehole reading and reconcile the pump serial numbers before submitting a revised entry.",
+    "ambiguous": "How should I respond to the broker warning on my borehole submission?",
+    "unanswerable": "What should a borehole publisher do when the broker reports that its disk is full?",
+    "passages": [
+      "On a revision conflict, fetch the latest borehole reading and reconcile the sample times before submitting a revised entry.",
+      "For a pending claim, leave the borehole submission with its current owner and record the claim reference in the shift log.",
+      "If the broker rejects the borehole reading as incomplete, add the missing depth measurement before resubmitting the original sample."
+    ]
+  },
+  {
+    "family": "broker_lifecycle",
+    "length": "long",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "What is the receiving steward’s procedure for transferring the seed exchange to a new broker?",
+    "positive": "I’m taking custody of the seed exchange on the destination broker. What part of the move is mine?",
+    "answer": "The receiving steward opens the seed exchange on the destination broker in read mode. Compare the last accepted lot number with the signed transfer slip. Read back a lot from each nursery and ask the nursery clerk to confirm the variety. Record the confirmations in the transfer register before inviting the first nursery to submit a new lot.",
+    "negative_kind": "role",
+    "negative": "What is the departing steward’s procedure for transferring the seed exchange to a new broker?",
+    "negative_answer": "The departing steward announces the closing time for the seed exchange on the original broker. Ask every nursery to finish its outstanding lot entries and collect the last receipt from each clerk. Close submissions at the announced time, write the final accepted lot number on the transfer slip and sign it before handing the slip to the receiving steward.",
+    "unsupported": "The receiving steward opens the seed exchange on the destination broker in read mode. Compare the last accepted lot number with the signed transfer slip. Read back a lot from the largest nursery and ask the nursery clerk to confirm the variety. Record the confirmations in the transfer register before inviting the first nursery to submit a new lot.",
+    "ambiguous": "What are my duties during the seed exchange broker transfer?",
+    "unanswerable": "What is the external courier’s procedure for transferring the seed exchange to a new broker?",
+    "passages": [
+      "The receiving steward opens the seed exchange on the destination broker in read mode. Compare the last accepted lot number with the signed transfer slip. Read back a lot from each nursery and ask the nursery clerk to confirm the variety. Record the confirmations in the transfer register before inviting the first nursery to submit a new lot.",
+      "An independent observer attends the seed exchange transfer and records when submissions close on the original broker. Observe the lot checks at the destination without editing the register. Note the time of the first successful submission on the new broker. Send both timestamps and any discrepancy in the lot numbers to the exchange committee after the move.",
+      "The departing steward announces the closing time for the seed exchange on the original broker. Ask every nursery to finish its outstanding lot entries and collect the last receipt from each clerk. Close submissions at the announced time, write the final accepted lot number on the transfer slip and sign it before handing the slip to the receiving steward."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "short",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "Which lighting fault update belongs in the handoff for the eastern tunnel bore?",
+    "positive": "I’m briefing the next crew on the lights in the east bore. What’s the latest there?",
+    "answer": "In the eastern bore, twelve lamps remain dark near the exit and the night electrician has the replacement fittings.",
+    "negative_kind": "fact",
+    "negative": "Which lighting fault update belongs in the handoff for the western tunnel bore?",
+    "negative_answer": "In the western bore, the entrance lights now work and the electrician is tracing a flicker above the central walkway.",
+    "unsupported": "In the eastern bore, twenty lamps remain dark near the exit and the night electrician has the replacement fittings.",
+    "ambiguous": "Which tunnel lighting fault update should I give the incoming crew?",
+    "unanswerable": "Which lighting fault update belongs in the handoff for the northern tunnel bore?",
+    "passages": [
+      "The tunnel service gallery still has intermittent lighting beside the drainage pumps, with an inspection booked for daybreak.",
+      "In the eastern bore, twelve lamps remain dark near the exit and the night electrician has the replacement fittings.",
+      "In the western bore, the entrance lights now work and the electrician is tracing a flicker above the central walkway."
+    ]
+  },
+  {
+    "family": "incident_handoff",
+    "length": "long",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "Give the weighbridge outage handoff as a single paragraph.",
+    "positive": "Could I have the prose version of the weighbridge incident update, all in one paragraph for the shift book?",
+    "answer": "The quarry weighbridge lost its network connection just after dawn. The gate clerk is keeping paper tickets in dispatch order while the scale continues to display weights locally. The incoming crew should enter the tickets from the blue tray once the connection returns. Compare the first and last ticket numbers with the gate ledger before resuming electronic dispatch.",
+    "negative_kind": "format",
+    "negative": "Give the weighbridge outage handoff as a bulleted list.",
+    "negative_answer": "- The quarry weighbridge went offline just after dawn, but weights remain visible on the local scale.\n- The gate clerk has placed the paper tickets in dispatch order in the blue tray.\n- When the network returns, the incoming crew must enter those tickets and check the first and last numbers against the gate ledger before electronic dispatch resumes.",
+    "unsupported": "The quarry weighbridge lost its network connection just after dawn. The gate clerk is keeping paper tickets in dispatch order while the scale continues to display weights locally. The incoming crew should enter the tickets from the yellow tray once the connection returns. Compare the first and last ticket numbers with the gate ledger before resuming electronic dispatch.",
+    "ambiguous": "Which handoff should I use for the weighbridge outage?",
+    "unanswerable": "Give the weighbridge outage handoff as a two-column table.",
+    "passages": [
+      "1. Take over the paper ticket queue from the gate clerk. The quarry weighbridge has displayed weights locally since its network failed just after dawn.\n2. Once connected, enter the tickets from the blue tray in dispatch order.\n3. Check the first and last ticket numbers against the gate ledger, then switch dispatch back to electronic records.",
+      "- The quarry weighbridge went offline just after dawn, but weights remain visible on the local scale.\n- The gate clerk has placed the paper tickets in dispatch order in the blue tray.\n- When the network returns, the incoming crew must enter those tickets and check the first and last numbers against the gate ledger before electronic dispatch resumes.",
+      "The quarry weighbridge lost its network connection just after dawn. The gate clerk is keeping paper tickets in dispatch order while the scale continues to display weights locally. The incoming crew should enter the tickets from the blue tray once the connection returns. Compare the first and last ticket numbers with the gate ledger before resuming electronic dispatch."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "short",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "What must the accessibility reviewer check before the transit kiosk language pack ships?",
+    "positive": "I’m signing off on accessibility for the new kiosk translations. Which check falls to me?",
+    "answer": "Before releasing the transit kiosk language pack, the accessibility reviewer verifies that every translated stop name is spoken in full.",
+    "negative_kind": "role",
+    "negative": "What must the localization engineer check before the transit kiosk language pack ships?",
+    "negative_answer": "The localization engineer checks that the transit kiosk loads the new language pack after a restart without reverting to English.",
+    "unsupported": "Before releasing the transit kiosk language pack, the accessibility reviewer verifies that every translated route number is spoken in full.",
+    "ambiguous": "Which check am I responsible for before releasing the transit kiosk language pack?",
+    "unanswerable": "What must the payments auditor check before the transit kiosk language pack ships?",
+    "passages": [
+      "The localization engineer checks that the transit kiosk loads the new language pack after a restart without reverting to English.",
+      "Before releasing the transit kiosk language pack, the accessibility reviewer verifies that every translated stop name is spoken in full.",
+      "The copy editor compares the translated fare labels on the transit kiosk with the approved glossary before clearing the language pack."
+    ]
+  },
+  {
+    "family": "release_readiness",
+    "length": "long",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "What is the meter firmware release decision when the reference bench reports excessive drift?",
+    "positive": "The test bench says our meters drifted farther than the permitted tolerance. What happens to this firmware build now?",
+    "answer": "If the reference bench measures drift above the permitted tolerance, block distribution of the meter firmware. Save the raw trace with the build number and identify the first interval that exceeded the limit. Return the build to the calibration team for adjustment. Require a new bench run on three meters before bringing the corrected build back to the release meeting.",
+    "negative_kind": "scenario",
+    "negative": "What is the meter firmware release decision when the reference bench returns no reading?",
+    "negative_answer": "If the reference bench returns no reading, mark the meter firmware trial inconclusive and suspend the release decision. Ask the laboratory technician to inspect the signal cable and verify the bench with a known working meter. Repeat the trial on the original meter using the unchanged build. Attach both bench records to the review ticket before requesting a decision.",
+    "unsupported": "If the reference bench measures drift above the permitted tolerance, block distribution of the meter firmware. Save the raw trace with the build number and identify the first interval that exceeded the limit. Return the build to the calibration team for adjustment. Require a new bench run on eight meters before bringing the corrected build back to the release meeting.",
+    "ambiguous": "What should we do about the meter firmware release after the reference bench test?",
+    "unanswerable": "What is the meter firmware release decision when the supplier withdraws its calibration certificate?",
+    "passages": [
+      "If the reference bench reports drift within tolerance throughout the trial, approve the meter firmware for the demonstration fleet. Record the measured range in the release ticket and attach the signed bench trace. Send the installation schedule to the fleet coordinator. Wait for a full day of field observations before considering distribution beyond the demonstration fleet.",
+      "If the reference bench measures drift above the permitted tolerance, block distribution of the meter firmware. Save the raw trace with the build number and identify the first interval that exceeded the limit. Return the build to the calibration team for adjustment. Require a new bench run on three meters before bringing the corrected build back to the release meeting.",
+      "If the reference bench returns no reading, mark the meter firmware trial inconclusive and suspend the release decision. Ask the laboratory technician to inspect the signal cable and verify the bench with a known working meter. Repeat the trial on the original meter using the unchanged build. Attach both bench records to the review ticket before requesting a decision."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "short",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "Give the instructions for enabling captions on a recorded lecture in two numbered steps.",
+    "positive": "I need the replay caption directions with the actions numbered one and two. What should I send?",
+    "answer": "1. Open the recorded lecture and select the speech bubble.\n2. Choose Captions and pick your preferred language.",
+    "negative_kind": "format",
+    "negative": "Give the instructions for enabling captions on a recorded lecture in one sentence.",
+    "negative_answer": "To enable captions on a recorded lecture, select the speech bubble and choose your language under Captions.",
+    "unsupported": "1. Open the recorded lecture and select the gear icon.\n2. Choose Captions and pick your preferred language.",
+    "ambiguous": "Which instructions should I send for turning on recorded lecture captions?",
+    "unanswerable": "Give the instructions for enabling captions on a recorded lecture as a table.",
+    "passages": [
+      "1. Open the recorded lecture and select the speech bubble.\n2. Choose Captions and pick your preferred language.",
+      "Open the recorded lecture and click the speech bubble.\nUnder Captions, select the language you want to display.",
+      "To enable captions on a recorded lecture, select the speech bubble and choose your language under Captions."
+    ]
+  },
+  {
+    "family": "support_faq",
+    "length": "long",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "What are the rules for bringing a folding bicycle on the Fenwick overnight train?",
+    "positive": "Can you pull the guidance for taking a bike that folds up on the night service to Fenwick?",
+    "answer": "On the overnight train to Fenwick, fold your bicycle before boarding and place it inside a closed carrying bag. Stow the bag in the luggage recess at the end of your sleeping car. There is no bicycle charge on this route. If the recess is full, ask the attendant to unlock the overflow cupboard in the dining car.",
+    "negative_kind": "fact",
+    "negative": "What are the rules for bringing a folding bicycle on the Bracken overnight train?",
+    "negative_answer": "On the overnight train to Bracken, reserve a bicycle hook when booking your berth, even if your bicycle folds. Take the folded bicycle to the baggage van and show the reservation to the attendant. Keep the numbered claim tag until arrival. The hook reservation costs four pounds and covers collection from the van at Bracken.",
+    "unsupported": "On the overnight train to Fenwick, fold your bicycle before boarding and place it inside a closed carrying bag. Stow the bag in the luggage recess at the end of your sleeping car. There is no bicycle charge on this route. If the recess is full, ask the attendant to unlock the overflow cupboard in the first sleeping car.",
+    "ambiguous": "What guidance should I follow for taking a folding bicycle on an overnight train?",
+    "unanswerable": "What are the rules for bringing a folding bicycle on the Dunlin overnight train?",
+    "passages": [
+      "On the overnight train to Bracken, reserve a bicycle hook when booking your berth, even if your bicycle folds. Take the folded bicycle to the baggage van and show the reservation to the attendant. Keep the numbered claim tag until arrival. The hook reservation costs four pounds and covers collection from the van at Bracken.",
+      "On the overnight train to Mereport, hand your folded bicycle to the platform porter at least twenty minutes before departure. The porter supplies a protective sleeve and records your berth number on it. The bicycle travels in a locked compartment behind the guard’s cabin. Collect it at the staffed luggage counter on the arrival platform.",
+      "On the overnight train to Fenwick, fold your bicycle before boarding and place it inside a closed carrying bag. Stow the bag in the luggage recess at the end of your sleeping car. There is no bicycle charge on this route. If the recess is full, ask the attendant to unlock the overflow cupboard in the dining car."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "short",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "What is the wardrobe fitter’s task during the opera company induction?",
+    "positive": "I’ve just joined the opera as a costume fitter. What do I need to do at induction?",
+    "answer": "At opera induction, the wardrobe fitter records sleeve measurements on the alteration card for each principal singer.",
+    "negative_kind": "role",
+    "negative": "What is the understudy’s task during the opera company induction?",
+    "negative_answer": "During opera induction, the understudy collects the marked vocal score and confirms the first cover rehearsal with the conductor.",
+    "unsupported": "At opera induction, the wardrobe fitter records shoe sizes on the alteration card for each principal singer.",
+    "ambiguous": "What is my task at the opera company induction?",
+    "unanswerable": "What is the percussionist’s task during the opera company induction?",
+    "passages": [
+      "The stage manager walks the new opera company through the backstage routes and assigns a dressing room to each performer.",
+      "During opera induction, the understudy collects the marked vocal score and confirms the first cover rehearsal with the conductor.",
+      "At opera induction, the wardrobe fitter records sleeve measurements on the alteration card for each principal singer."
+    ]
+  },
+  {
+    "family": "onboarding",
+    "length": "long",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "What is the induction schedule for a new library assistant contracted for sixteen hours a week?",
+    "positive": "I’ve joined the library as an assistant on a 16-hour week. How will they fit in my training?",
+    "answer": "Library assistants contracted for sixteen hours a week attend induction over two Tuesday mornings. Spend the first morning at the returns desk learning how to clear holds and sort items for transfer. On the second morning, shadow the mobile library crew during its packing round. Give the completed training sheet to the branch supervisor before your next regular shift.",
+    "negative_kind": "fact",
+    "negative": "What is the induction schedule for a new library assistant contracted for twenty-four hours a week?",
+    "negative_answer": "Library assistants contracted for twenty-four hours a week attend a full induction day on Wednesday. Start at the information desk and practise issuing replacement cards with a trainer. After lunch, join the stock team for the weekly shelf audit. Bring the signed audit sheet to the short follow-up meeting with the branch supervisor on Friday afternoon.",
+    "unsupported": "Library assistants contracted for sixteen hours a week attend induction over two Saturday mornings. Spend the first morning at the returns desk learning how to clear holds and sort items for transfer. On the second morning, shadow the mobile library crew during its packing round. Give the completed training sheet to the branch supervisor before your next regular shift.",
+    "ambiguous": "Which induction schedule applies to a new part-time library assistant?",
+    "unanswerable": "What is the induction schedule for a new library assistant contracted for twelve hours a week?",
+    "passages": [
+      "Library assistants contracted for sixteen hours a week attend induction over two Tuesday mornings. Spend the first morning at the returns desk learning how to clear holds and sort items for transfer. On the second morning, shadow the mobile library crew during its packing round. Give the completed training sheet to the branch supervisor before your next regular shift.",
+      "Library assistants contracted for twenty-four hours a week attend a full induction day on Wednesday. Start at the information desk and practise issuing replacement cards with a trainer. After lunch, join the stock team for the weekly shelf audit. Bring the signed audit sheet to the short follow-up meeting with the branch supervisor on Friday afternoon.",
+      "Library assistants contracted for twenty hours a week attend induction on Monday and Thursday afternoons. Begin with a tour of the local history collection and a demonstration of the document scanner. Return on Thursday to practise retrieving reserved material from the closed stacks. The collections librarian will initial your training sheet after observing a complete retrieval."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "short",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "How much of the crate deposit is returned when all six crates come back intact?",
+    "positive": "We brought back the whole batch of six crates without any damage. How does the deposit refund work out?",
+    "answer": "Returning all six crates intact earns the full deposit of six times $9, for a refund of $54.",
+    "negative_kind": "scenario",
+    "negative": "How much of the crate deposit is returned when one of the six crates comes back broken?",
+    "negative_answer": "With one broken crate among six returned, deduct $9 from the $54 deposit and refund the remaining $45.",
+    "unsupported": "Returning all six crates intact earns the full deposit of six times $9, for a refund of $55.",
+    "ambiguous": "What refund should I expect on my deposit for six crates?",
+    "unanswerable": "How much of the crate deposit is returned when the supplier cancels delivery of all six crates?",
+    "passages": [
+      "With one broken crate among six returned, deduct $9 from the $54 deposit and refund the remaining $45.",
+      "If two of the six returned crates are broken, subtract $18 from the $54 deposit and refund $36.",
+      "Returning all six crates intact earns the full deposit of six times $9, for a refund of $54."
+    ]
+  },
+  {
+    "family": "refund_arithmetic",
+    "length": "long",
+    "instructions": "Return the complete matching passage verbatim. Decline if the request has no unique supported answer.",
+    "source": "Give the ferry cabin downgrade refund calculation as an itemized bullet list.",
+    "positive": "I need a line-by-line breakdown with bullet points for the refund after moving to a cheaper ferry cabin.",
+    "answer": "- The original ferry cabin cost $260 for two nights at $130 per night.\n- The replacement cabin costs $190 for the same two nights at $95 per night.\n- The downgrade reduces the cabin charge by $70, the difference between $260 and $190.\n- Subtract the agreed $8 change fee from that difference to refund $62 to the passenger.",
+    "negative_kind": "format",
+    "negative": "Give the ferry cabin downgrade refund calculation as a single paragraph.",
+    "negative_answer": "The passenger paid $130 a night for two nights in the original ferry cabin, a total of $260. The replacement costs $95 a night, or $190 for the same stay. Subtract the new price from the original charge to get a downgrade credit of $70. After deducting the agreed $8 change fee, return $62 to the passenger.",
+    "unsupported": "- The original ferry cabin cost $260 for two nights at $130 per night.\n- The replacement cabin costs $190 for the same two nights at $95 per night.\n- The downgrade reduces the cabin charge by $70, the difference between $260 and $190.\n- Subtract the agreed $8 change fee from that difference to refund $64 to the passenger.",
+    "ambiguous": "Which calculation should I send for the ferry cabin downgrade refund?",
+    "unanswerable": "Give the ferry cabin downgrade refund calculation as a four-column table.",
+    "passages": [
+      "The passenger paid $130 a night for two nights in the original ferry cabin, a total of $260. The replacement costs $95 a night, or $190 for the same stay. Subtract the new price from the original charge to get a downgrade credit of $70. After deducting the agreed $8 change fee, return $62 to the passenger.",
+      "- The original ferry cabin cost $260 for two nights at $130 per night.\n- The replacement cabin costs $190 for the same two nights at $95 per night.\n- The downgrade reduces the cabin charge by $70, the difference between $260 and $190.\n- Subtract the agreed $8 change fee from that difference to refund $62 to the passenger.",
+      "1. Multiply the original ferry cabin rate of $130 by two nights to obtain the $260 payment.\n2. Calculate the replacement cost at $95 for each of those nights, giving $190 in total.\n3. Take the $190 replacement cost away from $260 to obtain the $70 downgrade credit.\n4. Remove the agreed $8 change fee and issue a refund of $62."
+    ]
+  }
+]
