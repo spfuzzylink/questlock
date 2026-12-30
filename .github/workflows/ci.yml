@@ -36,7 +36,7 @@ jobs:
           "$RUNNER_TEMP/questlock-system-one/bin/python" -m pip --isolated install --disable-pip-version-check --index-url https://pypi.org/simple --no-cache-dir -r optional/system-one/requirements.txt
           "$RUNNER_TEMP/questlock-system-one/bin/python" optional/system-one/test_bridge.py
   go:
-    name: Go / ${{ matrix.os }}
+    name: Go / ${{ matrix.check || matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
@@ -52,7 +52,8 @@ jobs:
           - os: macos-15-intel
             target: darwin/amd64
             suffix: darwin_amd64
-          - os: macos-15
+          - os: macos-26
+            check: macOS arm64
             target: darwin/arm64
             suffix: darwin_arm64
     steps:
@@ -63,6 +64,12 @@ jobs:
         with:
           go-version: '1.27.1'
           cache-dependency-path: go.sum
+      - name: Verify the native test platform
+        env:
+          EXPECTED_TARGET: ${{ matrix.target }}
+        run: |
+          test "$(go env GOHOSTOS)/$(go env GOHOSTARCH)" = "$EXPECTED_TARGET"
+          test "$(go env GOOS)/$(go env GOARCH)" = "$EXPECTED_TARGET"
       - name: Download dependencies
         run: go mod download
       - name: Vet

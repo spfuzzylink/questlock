@@ -100,9 +100,20 @@ func semanticAudit(args []string, stdin io.Reader, out, diagnostics io.Writer) e
 			fmt.Fprintln(&buf, reason)
 		}
 	}
+	fmt.Fprintln(&buf, "Group bounds assume representative, independent first observations.")
 	for _, name := range p.Groups {
 		group := report.Groups[name]
 		fmt.Fprintf(&buf, "%s • %d proposals on first cluster observations", name, group.FirstReturns)
+		if group.ErrorUpper != nil {
+			fmt.Fprintf(&buf, " • error upper bound %.6g%%", 100**group.ErrorUpper)
+		} else {
+			fmt.Fprint(&buf, " • zero-error bound unavailable")
+		}
+		if group.SavingsLower != nil {
+			fmt.Fprintf(&buf, " • savings lower bound %.6g units per first request", *group.SavingsLower)
+		} else {
+			fmt.Fprint(&buf, " • savings bound unavailable")
+		}
 		if len(group.Reasons) > 0 {
 			fmt.Fprintf(&buf, " • %s", strings.Join(group.Reasons, ", "))
 		}
