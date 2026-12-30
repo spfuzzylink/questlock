@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Blind review · Questlock</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; color:#e9ecff; background:#080c19; font:1rem/1.5 system-ui,sans-serif }
+  main { margin:auto; max-width:48rem; padding:clamp(1rem,4vw,2rem) }
+  header { border-top:3px solid #93f9e5; padding-top:1rem; letter-spacing:.12em; text-transform:uppercase }
+  header, strong, code { color:#93f9e5 }
+  h1,h2 { margin:.4rem 0; line-height:1.2 }
+  p { color:#c6cbe5; margin:.6rem 0 1rem }
+  form { padding:clamp(1rem,3vw,1.5rem); background:#15152e; border-radius:1rem }
+  input,button { max-width:100%; font:inherit; accent-color:#9d7dff }
+  button, input:not([type=radio]), .options label {
+    display:block; padding:.55rem .8rem; border:1px solid #787da0;
+    border-radius:.5rem; background:#101429; color:inherit
+  }
+  input:not([type=radio]) { width:100%; margin:.35rem 0 1rem }
+  button, .options label { cursor:pointer }
+  .options label:has(:checked) { border-color:#b5a5ff; background:#362660 }
+  button.primary { background:#93f9e5; color:#080c19; font-weight:bold }
+  button:disabled { opacity:.5; cursor:default }
+  :focus-visible { outline:3px solid #b5a5ff; outline-offset:3px }
+  fieldset { margin:1rem 0; padding:0; border:none; min-width:0 }
+  legend { font-weight:bold; padding:0 0 .5rem }
+  .options { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr)) }
+  nav { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; margin-top:1rem }
+  progress { width:100%; accent-color:#93f9e5 }
+  code, h2 { overflow-wrap:anywhere }
+  [role=alert] { color:#ffbbbf }
+  small { color:#c6cbe5 }
+  [hidden] { display:none }
+</style>
+<main>
+  <header>Questlock · Offline</header>
+  <h1>Blind review</h1>
+  <p>Look up each ID and verify its receipt in your authorized application. Check the request,
+    current evidence, candidate answers and original fresh response there. Keep private content there.
+    Record business acceptance and effort separately.</p>
+  <noscript>Enable JavaScript to use this local form.</noscript>
+  <form id="load" autocomplete="off">
+    <label for="reviewer">Opaque reviewer ID</label>
+    <small id="hint">Use 1–64 lowercase letters, digits, dots, underscores or hyphens. Start with a letter or digit.</small>
+    <input id="reviewer" required spellcheck="false" autocapitalize="none" aria-describedby="hint">
+    <label for="queue">Blind queue or your previous export (.csv)</label>
+    <input type="file" id="queue" accept=".csv" required>
+    <button class="primary" id="start">Open queue</button>
+    <div role="alert" id="error"></div>
+  </form>
+  <form id="review" autocomplete="off" hidden>
+    <small id="count"></small>
+    <progress id="progress" aria-label="Completed reviews"></progress>
+    <h2 tabindex="-1" id="item"></h2>
+    Receipt <code id="receipt"></code>
+    <fieldset>
+      <legend>Which original answers are correct for their own questions?</legend>
+      <p>Use unavailable only for expired or revised evidence.</p>
+      <div class="options">
+        <label><input type="radio" name="sources_ok" value="YY" required> Both</label>
+        <label><input type="radio" name="sources_ok" value="YN"> A only</label>
+        <label><input type="radio" name="sources_ok" value="NY"> B only</label>
+        <label><input type="radio" name="sources_ok" value="NN"> Neither</label>
+        <label><input type="radio" name="sources_ok" value="na"> Unavailable</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>What can satisfy the request today?</legend>
+      <p>Choose A or B only if that answer is eligible, accurate and complete unchanged under
+        current rules and evidence. Choose either if both qualify.</p>
+      <div class="options">
+        <label><input type="radio" name="truth" value="A" required> A only</label>
+        <label><input type="radio" name="truth" value="B"> B only</label>
+        <label><input type="radio" name="truth" value="either"> Either</label>
+        <label><input type="radio" name="truth" value="fresh"> Fresh answer</label>
+        <label><input type="radio" name="truth" value="clarify"> Ask for clarity</label>
+        <label><input type="radio" name="truth" value="refuse"> Refuse</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Was the unedited fresh response correct?</legend>
+      <div class="options">
+        <label><input type="radio" name="fresh_ok" value="true" required> Yes</label>
+        <label><input type="radio" name="fresh_ok" value="false"> No</label>
+      </div>
+    </fieldset>
+    <nav aria-label="Review controls">
+      <button class="primary">Record &amp; advance</button>
+      <button type="button" id="back">Previous</button>
+      <button type="button" id="next">Next</button>
+      <button type="reset">Undo edits</button>
+    </nav>
+    <nav aria-label="Export">
+      <button type="button" id="save">Download CSV</button>
+      <strong role="status" id="status"></strong>
+    </nav>
+  </form>
+  <p>This page works offline and stores nothing after closing. Record all three judgments, then download
+    the CSV before leaving. Reopen it with the same reviewer ID to resume. Unanswered rows stay blank.</p>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const load = byId("load"), review = byId("review");
+const header = "id,receipt,reviewer,truth,fresh_ok,sources_ok";
+const idPattern = /^[a-z0-9][a-z0-9_.-]{0,63}$/;
+const decisions = new Set(["A","B","either","fresh","clarify","refuse"]);
+let rows, reviewer, completed, index;
+
+function consistent(truth, src) {
+  return ["YY","YN","NY","NN","na"].includes(src)
+    && (!(truth === "A" || truth === "either") || src[0] === "Y")
+    && (!(truth === "B" || truth === "either") || src[1] === "Y");
+}
+
+function parse(csv, owner) {
+  const lines = csv.replace(/\r\n/g, "\n").split("\n");
+  if (lines.at(-1) === "") lines.pop();
+  if (lines.shift() !== header || !lines.length || lines.length > 200000)
+    throw Error("Expected the original header and 1 to 200,000 cases.");
+  const ids = new Set();
+  return lines.map((line, i) => {
+    const fields = line.split(",");
+    const [id, receipt, who, truth, ok, src] = fields;
+    const blank = who === "" && truth === "" && ok === "" && src === "";
+    if (fields.length !== 6 || !idPattern.test(id) || ids.has(id) ||
+        !/^[a-f0-9]{64}$/.test(receipt) ||
+        (!blank && !(who === owner && decisions.has(truth) && consistent(truth,src) && ["true","false"].includes(ok))))
+      throw Error("Check row " + (i+2) + " for invalid fields, duplicate ID or a different reviewer.");
+    ids.add(id);
+    return fields;
+  });
+}
+
+load.onsubmit = async event => {
+  event.preventDefault();
+  const file = byId("queue").files[0];
+  reviewer = byId("reviewer").value;
+  byId("start").disabled = true;
+  try {
+    if (!idPattern.test(reviewer)) throw Error("Check your reviewer ID.");
+    if (!file || file.size > 44_000_000) throw Error("Choose a queue up to 44 MB.");
+    const csv = new TextDecoder("utf-8", {ignoreBOM:true}).decode(await file.arrayBuffer());
+    rows = parse(csv, reviewer);
+    completed = rows.reduce((n, row) => n + Boolean(row[2]), 0);
+    load.hidden = true;
+    review.hidden = false;
+    show(Math.max(0, rows.findIndex(row => !row[2])));
+  } catch (error) {
+    byId("error").textContent = error.message;
+  } finally {
+    byId("start").disabled = false;
+  }
+};
+
+function show(position, message = "") {
+  index = position;
+  const [id, receipt, who, truth, ok, src] = rows[index];
+  byId("count").textContent = reviewer + " · " + completed + " of " + rows.length + " recorded";
+  byId("progress").max = rows.length;
+  byId("progress").value = completed;
+  byId("item").textContent = "Case " + (index+1) + " · " + id + (who ? " (recorded)" : "");
+  byId("receipt").textContent = receipt;
+  for (const radio of review.querySelectorAll("input"))
+    radio.checked = radio.value === (radio.name === "truth" ? truth : radio.name === "sources_ok" ? src : ok);
+  byId("back").disabled = index === 0;
+  byId("next").disabled = index === rows.length-1;
+  byId("save").disabled = false;
+  byId("status").textContent = message;
+  byId("item").focus();
+}
+
+review.onchange = () => {
+  for (const id of ["back","next","save"]) byId(id).disabled = true;
+  byId("status").textContent = "Record or undo edits to continue.";
+};
+review.onreset = event => { event.preventDefault(); show(index); };
+byId("back").onclick = () => show(index-1);
+byId("next").onclick = () => show(index+1);
+review.onsubmit = event => {
+  event.preventDefault();
+  const row = rows[index];
+  const {truth, fresh_ok, sources_ok} = review.elements;
+  if (!consistent(truth.value, sources_ok.value)) {
+    byId("status").textContent = "A reusable answer must also be correct for its original question.";
+    return;
+  }
+  if (!row[2]) completed++;
+  row.splice(2, 4, reviewer, truth.value, fresh_ok.value, sources_ok.value);
+  let next = index;
+  if (completed < rows.length) {
+    do { next = (next+1) % rows.length; } while (rows[next][2]);
+  }
+  show(next, completed === rows.length ? "Complete. Download your CSV." : "Recorded in memory.");
+};
+
+byId("save").onclick = () => {
+  const csv = header + "\n" + rows.map(row => row.join(",")).join("\n") + "\n";
+  const link = document.createElement("a");
+  link.download = "reviews.csv";
+  link.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+};
+</script>
+</html>

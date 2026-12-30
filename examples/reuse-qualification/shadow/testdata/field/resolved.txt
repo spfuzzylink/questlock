@@ -1,0 +1,14 @@
+field01 YY APBM
+field02 YY BFAF
+field03 YY RBFA
+field04 YN RFAA
+field05 YY BFMA
+field06 YY DBAF
+field07 YY FABF
+field08 YY FBAM
+field09 YY BFAF
+field10 YY ARBR
+field11 YY FBFA
+field12 YY BFAR
+field13 YY FBFA
+field14 YY FBMA

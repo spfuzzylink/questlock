@@ -8,7 +8,10 @@ answers two questions. Did the policy save work without introducing mistakes?
 Could **any** selection of checks at these prices meet the coverage target
 and save work, even with perfect knowledge of the outcomes?
 
-Run it offline with no broker, model or credentials.
+For measured human effort and separate correctness judgments, use the
+[field study workflow](reuse-field-study.md).
+
+Run the audit offline with no broker, model or credentials.
 
 ```sh
 questlock semantic audit --demo

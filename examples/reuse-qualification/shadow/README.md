@@ -7,6 +7,10 @@ tests how often a plausible candidate is actually suitable. **Do not serve
 these predictions.** The scorer has no production adapter, no model endpoint
 and no way to publish a candidate.
 
+See the [context, selection and cost experiments](screens.md) for three
+additional periods and the [field study](../../../docs/reuse-field-study.md)
+for the separate human evaluation workflow.
+
 ## Why
 
 The first locked offline probe failed. Only one proposed return was correct

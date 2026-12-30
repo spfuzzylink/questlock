@@ -66,6 +66,8 @@ workflow gives the wrong answer to a customer who needed clarification.
 The [v0.20 audit](docs/reuse-audit.md) counts those mistakes and tests whether
 even perfect selection could cover the cost of verification. You can supply
 redacted measurements without sending prompts or answers to a provider.
+[Collect independent human reviews](docs/reuse-field-study.md) to include
+corrections, rejections and the cost per accepted resolution.
 
 On [56 synthetic questions](docs/benchmarks/reuse-qualification/shadow/README.md),
 one joint verifier proposed 17 reuses, six wrong. Perfect selection could have saved

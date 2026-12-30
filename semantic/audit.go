@@ -390,6 +390,11 @@ func (t *auditTally) finish(p AuditPlan, alpha float64, needed int) AuditMetrics
 	return t.AuditMetrics
 }
 
+func auditRequirements(groups int) (float64, int) {
+	alpha := 0.05 / float64(groups)
+	return alpha, int(math.Ceil(math.Log(alpha) / math.Log1p(-0.01)))
+}
+
 // AuditReuse evaluates a fixed policy against fresh work with exact replay.
 // It makes no model calls and has no access to the broker or serving path.
 func AuditReuse(p AuditPlan) (AuditReport, error) {
@@ -416,8 +421,7 @@ func AuditReuse(p AuditPlan) (AuditReport, error) {
 		groups[r.Group].add(r, first)
 	}
 	// Separate simultaneous 95% families for conditional error and savings.
-	alpha := 0.05 / float64(len(groups))
-	needed := int(math.Ceil(math.Log(alpha) / math.Log1p(-0.01)))
+	alpha, needed := auditRequirements(len(groups))
 	report := AuditReport{Status: "shadow_only", NeededPerGroup: needed, Groups: map[string]AuditMetrics{}, Reasons: []string{}}
 	report.Total = total.finish(p, 0.05, 299)
 	if p.Population == "synthetic" {
