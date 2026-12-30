@@ -197,7 +197,7 @@ feedback join rehearsal.csv allocation timed.csv measured.csv
 ```
 
 Pass `measured.csv` as `--feedback` to the final evaluation below.
-The join rechecks the cohort, private mapping, order and completeness.
+The join rechecks the cohort, private mapping, order, single operator alias and completeness.
 It cannot verify identities, honest timing or what the viewer actually
 displayed. A single operator may recognize repeated cases even in random
 order. Retain that limitation with the results. A study review does not

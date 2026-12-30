@@ -144,6 +144,17 @@ func TestHaltAndBind(t *testing.T) {
 			t.Fatal("bad feedback")
 		}
 	}
+	// A fallback has a single output, so per-pair checks alone would
+	// miss a splice on this ticket.
+	for _, line := range strings.Split(read("work/private.csv"), "\n") {
+		f := strings.Split(line, ",")
+		if len(f) == 4 && f[1] == "q2" {
+			write("out", strings.Replace(valid, f[0]+",worker,", f[0]+",other,", 1))
+			if run(join) == nil {
+				t.Fatal("accepted another operator on shared work")
+			}
+		}
+	}
 	write("out", valid)
 	for _, file := range []string{"work/private.csv", "work/queue.txt", "work/private.key", "in"} {
 		orig := read(file)

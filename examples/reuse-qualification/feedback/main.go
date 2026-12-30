@@ -156,15 +156,19 @@ func (b *batch) join(results io.Reader) ([]byte, error) {
 	if !s.Scan() || s.Text() != resultsHeader {
 		return nil, invalid
 	}
+	// A review session takes one operator alias. Never splice another
+	// person's rows into the session, even on a shared fallback.
+	var operator string
 	for _, j := range b.jobs {
 		if !s.Scan() {
 			return nil, invalid
 		}
 		r := strings.Split(s.Text(), ",")
 		row := b.rows[j.row]
-		if len(r) != 4 || r[0] != j.ticket || !alias.MatchString(r[1]) || row[2] != "" && row[2] != r[1] || !terminal(r[2]) {
+		if len(r) != 4 || r[0] != j.ticket || !alias.MatchString(r[1]) || operator != "" && operator != r[1] || !terminal(r[2]) {
 			return nil, invalid
 		}
+		operator = r[1]
 		ms, err := strconv.ParseInt(r[3], 10, 64)
 		if err != nil || ms < 1 || ms > 1e9 || strconv.FormatInt(ms, 10) != r[3] {
 			return nil, invalid
