@@ -181,6 +181,15 @@ class PackageTests(unittest.TestCase):
                 expected.add(f"{example}/review.html")
                 expected.update(f"{example}/shadow/{name}" for name in (
                     "screens.md",
+                    "clarify.md",
+                    "risk.md",
+                    "stages.md",
+                    "testdata/book/a.txt",
+                    "testdata/book/b.txt",
+                    "testdata/book/measure.jsonl",
+                    "testdata/book/period.json",
+                    "testdata/book/plan.md",
+                    "testdata/book/resolved.txt",
                     "testdata/field/a.txt",
                     "testdata/field/b.txt",
                     "testdata/field/measure.jsonl",

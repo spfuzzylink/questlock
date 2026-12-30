@@ -1,0 +1,14 @@
+book01 YY AMBF
+book02 YY BFAF
+book03 YY BFAD
+book04 YY BMAF
+book05 YY BMAF
+book06 YY AMBF
+book07 YY AMBF
+book08 YY BFAF
+book09 YY AMBF
+book10 YY AFBP
+book11 YY AMBF
+book12 YY BRAF
+book13 YY AMBF
+book14 YY AFBF

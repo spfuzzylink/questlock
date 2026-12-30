@@ -152,12 +152,16 @@ func (r *contrastReport) finish() {
 }
 
 func (r *contrastReport) checks(data []byte, cases []Case, keys Labels, policy Policy) ([]ContrastCheck, error) {
+	return r.checkProfiles(data, cases, keys, policy, []string{"idle-1", "idle-2", "loaded-1", "loaded-2"})
+}
+
+func (r *contrastReport) checkProfiles(data []byte, cases []Case, keys Labels, policy Policy, profiles []string) ([]ContrastCheck, error) {
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.DisallowUnknownFields()
 	var verified bytes.Buffer
 	enc := json.NewEncoder(&verified)
 	var checks []ContrastCheck
-	for rep, profile := range []string{"idle-1", "idle-2", "loaded-1", "loaded-2"} {
+	for rep, profile := range profiles {
 		work := new(encoderWork)
 		r.Work[profile] = work
 		for _, c := range cases {
@@ -185,7 +189,7 @@ func (r *contrastReport) checks(data []byte, cases []Case, keys Labels, policy P
 			}
 			if rep == 0 {
 				r.add(c, keys[c.ID], ds)
-			} else if ds != r.Decisions["idle-1/"+c.ID] {
+			} else if ds != r.Decisions[profiles[0]+"/"+c.ID] {
 				return nil, fmt.Errorf("decision drift %s/%s", profile, c.ID)
 			}
 			r.Decisions[profile+"/"+c.ID] = ds
