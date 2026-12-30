@@ -178,7 +178,28 @@ class PackageTests(unittest.TestCase):
                 evidence = "docs/benchmarks/reuse-qualification"
                 expected = {str(p.relative_to(package.ROOT))
                             for p in (package.ROOT / example).rglob("*.go")}
+                expected.add(f"{example}/review.html")
                 expected.update(f"{example}/shadow/{name}" for name in (
+                    "screens.md",
+                    "testdata/field/a.txt",
+                    "testdata/field/b.txt",
+                    "testdata/field/measure.jsonl",
+                    "testdata/field/period.json",
+                    "testdata/field/resolved.txt",
+                    "testdata/wave/a.txt",
+                    "testdata/wave/b.txt",
+                    "testdata/wave/judgments.txt",
+                    "testdata/wave/measure.jsonl",
+                    "testdata/wave/period.json",
+                    "testdata/wave/resolved.txt",
+                    "testdata/tide/a.txt",
+                    "testdata/tide/b.txt",
+                    "testdata/tide/grades.json",
+                    "testdata/tide/judgments.txt",
+                    "testdata/tide/measure.jsonl",
+                    "testdata/tide/period.json",
+                    "testdata/tide/resolved.txt",
+                    "testdata/tide/trace.json",
                     "README.md", "protocol.md", "testdata/train.json", "testdata/calibrate.json",
                     "testdata/select.json", "testdata/audit.json", "testdata/labels.txt",
                     "testdata/review.txt", "testdata/resolved.txt", "testdata/novel.json",
@@ -215,7 +236,8 @@ class PackageTests(unittest.TestCase):
                     "report.md", "selector.md", "selector-observations.json", "selector-report.md"))
                 self.assertEqual({name for name in names if name.startswith(
                     (example + "/", evidence + "/"))}, expected)
-                expected.update(("docs/reuse-audit.md", "semantic/audit.go", "questions/topic.go", "examples/approved-replies/questions.md",
+                expected.update(("docs/reuse-field-study.md", "semantic/field.go", "outcomes/field.go",
+                                 "docs/reuse-audit.md", "semantic/audit.go", "questions/topic.go", "examples/approved-replies/questions.md",
                                  "examples/approved-replies/invitation-topic.json",
                                  "examples/approved-replies/README.md", "examples/approved-replies/invitations.json",
                                  "examples/approved-replies/invitations-reviewed.json"))

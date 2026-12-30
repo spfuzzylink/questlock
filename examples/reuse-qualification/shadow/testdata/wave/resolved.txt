@@ -1,0 +1,14 @@
+wave01 YY FABF
+wave02 YY BFAR
+wave03 YY AFBM
+wave04 YY RABR
+wave05 YY FBAD
+wave06 YY BFAF
+wave07 YY ABFM
+wave08 YY BAFF
+wave09 YY BRFA
+wave10 YY PABF
+wave11 YY FBAF
+wave12 YY BAFF
+wave13 YN AFAR
+wave14 YY XAFF

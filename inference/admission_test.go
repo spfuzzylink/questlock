@@ -113,18 +113,41 @@ func TestPendingAndUnknownFencesPrecedeAdmission(t *testing.T) {
 }
 
 func TestAdmissionCancellationReturnsWithoutClaim(t *testing.T) {
-	r, p := testRunner(t)
-	audit := &admissionAuditBroker{Broker: r.Broker}
-	r.Broker = audit
-	ctx, cancel := context.WithTimeout(t.Context(), 20*time.Millisecond)
-	defer cancel()
-	started := time.Now()
-	got, err := r.RunWithAdmission(ctx, testSpec(), func(c context.Context, _ Spec) (func(), error) {
-		<-c.Done()
-		return nil, errors.Join(ErrAdmissionDeferred, c.Err())
-	})
-	if !errors.Is(err, ErrAdmissionDeferred) || !errors.Is(err, context.DeadlineExceeded) || time.Since(started) > time.Second || audit.writes.Load() != 0 || p.calls != 0 || got.Measurement == nil || got.Measurement.Outcome != "deferred" {
-		t.Fatalf("cancelled wait did work: %+v %v", got, err)
+	for _, tc := range []struct {
+		name  string
+		cause error
+	}{{"caller", context.Canceled}, {"wait_deadline", context.DeadlineExceeded}} {
+		t.Run(tc.name, func(t *testing.T) {
+			r, p := testRunner(t)
+			audit := &admissionAuditBroker{Broker: r.Broker}
+			r.Broker = audit
+			ctx, cancel := context.WithCancel(t.Context())
+			defer cancel()
+			var started time.Time
+			got, err := r.RunWithAdmission(ctx, testSpec(), func(c context.Context, _ Spec) (func(), error) {
+				// The broker lookup precedes admission. Start the wait budget
+				// here so a slow lookup cannot cancel the wrong operation.
+				started = time.Now()
+				if tc.cause == context.Canceled {
+					cancel()
+				} else {
+					var stop context.CancelFunc
+					c, stop = context.WithTimeout(c, 20*time.Millisecond)
+					defer stop()
+				}
+				select {
+				case <-c.Done():
+					return nil, errors.Join(ErrAdmissionDeferred, c.Err())
+				case <-time.After(time.Second):
+					t.Fatal("admission did not receive cancellation")
+					return nil, nil
+				}
+			})
+			if started.IsZero() || time.Since(started) > time.Second || !errors.Is(err, ErrAdmissionDeferred) || !errors.Is(err, tc.cause) ||
+				audit.writes.Load() != 0 || p.counts != 0 || p.calls != 0 || got.Measurement == nil || got.Measurement.GenerationCalled || got.Measurement.Outcome != "deferred" {
+				t.Fatalf("cancelled wait did work or lost evidence: %+v %v", got, err)
+			}
+		})
 	}
 }
 

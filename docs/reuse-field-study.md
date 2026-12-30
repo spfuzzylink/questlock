@@ -1,0 +1,179 @@
+# Collect human outcomes for a reuse study
+
+## What
+
+`questlock semantic field` joins independent judgments with measured human
+effort on the same read-only requests. It runs offline on redacted files.
+It cannot enroll users, authenticate people, serve answers or approve a
+deployment. The study leaves the existing fresh path and exact replay in
+place. The most favorable result is `shadow_only`.
+
+See the [synthetic verifier experiments](../examples/reuse-qualification/shadow/screens.md)
+for examples of why both gates matter.
+
+## Why
+
+An answer may satisfy the evidence and still need an expensive edit. A
+customer may accept an incorrect answer. Measure correctness, acceptance
+and total work separately. A candidate in a private shadow review has no
+observed customer acceptance. Describe who actually reviewed each arm.
+
+## How
+
+### 1. Enroll a deployment before collecting anything
+
+Have the deployment owner document the permitted purpose, participants'
+consent, access, retention, deletion deadline, independent review roles,
+monitoring and rollback to exact-only. Keep the roster and the link from
+random IDs to actual cases in the authorized application. Use a dedicated
+private directory outside the repository. Keep both CSVs and hashes private.
+Do not export prompts, answers, user IDs, accounts or credentials.
+
+Freeze a policy digest, the time window, inclusion rule, expected count,
+source clusters, ordering, cost schedule and cap before looking at results.
+Use consecutive new requests. Keep the same exact-repeat policy in both arms.
+Hold out entire organizations and evidence lineages from development.
+Preserve failures and stops. Stop on revoked permission, incomplete
+accounting or drift. Do not replace missing cases, retry uncertain work or
+keep checking for a lucky passing sample.
+
+A small pilot can test collection. For the fixed [audit](reuse-audit.md),
+14 groups each need at least **561 independent error-free proposals**.
+At exactly 20% coverage with independent requests this takes 2,805 first
+requests per group, or 39,270 overall. Only the first request per cluster
+counts toward the confidence bounds across the entire cohort. Shared
+sources and hardware repetitions cannot increase this count. Even that
+sample can fail the cost or quality requirements. Document why independent
+sampling and a stable distribution are credible. Keep a separate cohort for
+each profile. Never pool an easier group into a harder one.
+
+### 2. Record the comparison in the application
+
+Measure the ordinary workflow, including fresh failures, in the authorized
+service. On permitted requests only, run the frozen candidate privately,
+without serving, indexing its answer as trusted, or changing downstream
+state. At collection and review recheck permission, evidence, scope,
+instructions and expiry. Retain the exact private packet for review. For a
+denied or pending request retain only a stop receipt. Never show it to
+reviewers or run a model on it.
+
+Generate the example for a rehearsal. Replace it entirely with the
+application's own export for an enrolled study.
+
+```sh
+umask 077
+questlock semantic field --example > rehearsal.csv
+questlock semantic field --input rehearsal.csv --preflight
+questlock semantic field --input rehearsal.csv --queue > blind.csv
+questlock semantic field --input rehearsal.csv --feedback-template > operator.csv
+```
+
+Run `--preflight` on the sealed cohort before allocating human effort. It
+counts the potential blind assignments and first-in-cluster proposals by group.
+When `review_halted` is true, inspect `accounting` and `drift`. The tool
+withholds all review, dispute and operator forms on either stop. A
+positive shortfall means that even perfect reviews could not qualify this
+sample. Record the shortfall. Never extend or prune the cohort in response
+to the result. Zero shortfalls say nothing about quality or cost.
+
+Use the exact header, one unquoted ASCII row per target, LF or CRLF, up to
+200,000 rows. IDs are 1–64 lowercase letters, digits, dots, underscores or
+hyphens starting with a letter or digit. Use opaque IDs unrelated to the
+answer or decision. Durations are integer milliseconds, rounded up, without
+leading zeros. Count active human time separately. Predeclare the value of a
+machine millisecond relative to a human millisecond and convert operational
+costs to the same unit before export. Do not double count waiting time.
+Retain latency, queueing, memory, model usage by tokenizer, load, exact
+repeats, revisions, expiry, training and indexing records privately. An
+aggregate comparison cannot replace those checks.
+
+| Fields | Record |
+| --- | --- |
+| `study,policy_sha256,population,expected,cap_ms` | Same values on every row. Use an opaque study ID, lowercase 64-hex digest of frozen code, weights, settings and sampling plan, `synthetic` or `observed`, complete row count, and a predeclared positive upper bound per arm including human effort, at most 1,000,000,000. Never clip an overrun. |
+| `id,cluster,group` | Unique case ID, stable independent source cluster, family plus `/ordinary` or `/challenge`. Families are `broker_lifecycle`, `incident_handoff`, `onboarding`, `refund_arithmetic`, `release_readiness`, `support_faq` and `museum`. |
+| `state,packet_sha256` | Use `current`, `expired`, `revised`, `denied` or `pending`. Unique lowercase SHA-256 of the immutable private record including random nonce, case ID, revision, authorization, current evidence, question, available source questions and answers, and fresh output. For stops hash only a unique content-free stop record. |
+| `action` | On current evidence use `A` or `B` for a proposal, `fresh` for fallback after checking or `skip` to bypass verification. Expired or revised records require `skip`. Denied or pending records require `stop`. |
+| `fresh_ms,check_ms,extra_ms` | Positive fresh operational cost except zero for stops. Positive measured cost of checking a current request even when skipped, from a private matched measurement. Zero otherwise. Extra policy overhead includes retrieval, indexing, training allocation, failures and operational rework. Do not include the human times entered later. Skips pay fresh plus extra. Checked fallbacks also pay check. Proposals pay check plus extra. Stops pay only extra. |
+| `accounting,drift` | Use `complete` or `unresolved`, then `true` or `false` for observed drift. Any unresolved accounting or drift blocks the study. Missing costs cannot be entered as zero. |
+
+### 3. Collect independent reviews
+
+Associate each ID and its exported receipt with the private case. Verify the
+packet digest before displaying it. The receipt hashes the ordered cohort
+digest, a slash and the ID. The cohort digest covers header-free CSV rows
+with LF endings. It detects accidental mixing or edits, but provides no
+authentication. Keep the two reviewer teams, adjudicators and business operators distinct
+across the entire cohort. Verify identities, independence and file custody
+separately.
+
+Give two independent human reviewers separate copies of **only** the blind
+queue and [offline form](../examples/reuse-qualification/review.html).
+Keep decisions, costs, business feedback and other judgments hidden. Each
+person opens the HTML locally, supplies an opaque ID, looks up the case in
+the approved application, checks its receipt and records three judgments.
+Download before closing. A partial download can be reopened by its reviewer.
+Use a single assigned reviewer per file or partition by complete rows and
+merge under one header in the application.
+
+- `sources_ok` records whether A and B correctly answer their own questions
+  in order, using `YY`, `YN`, `NY`, `NN` or `na` for expired or revised records.
+- `truth` records which valid answer satisfies **every** requirement unchanged.
+  Use `A`, `B`, `either`, `fresh` for another answer, `clarify` for missing
+  user facts or `refuse` for unsupported requests.
+- `fresh_ok` records whether the original fresh response was correct,
+  including appropriate clarification or refusal, as `true` or `false`.
+
+```sh
+questlock semantic field --input rehearsal.csv --first one.csv --second two.csv \
+  --disputes > disputed.csv
+```
+
+If there are disputed rows, give only that blind queue to a third person.
+Collect all their judgments in `tie.csv`. Omit `--tie` when there are none.
+
+### 4. Measure effort and evaluate
+
+Use an independent business operator to assemble `operator.csv`. Present
+outputs privately in randomized order without identifying the proposed arm.
+Preserve the mapping, receipt and action outside the blind review. Charge
+all review and correction time, including rejected attempts. Record
+`operator`, `fresh_result` and positive `fresh_human_ms`. For A or B also
+record `candidate_result` and positive `candidate_human_ms`. Leave both
+candidate fields empty on fallback because the fresh work is shared.
+Use `accepted` for unchanged acceptance, `corrected` for a correction
+followed by explicit acceptance, and `rejected` for rejection. An open edit
+is incomplete. A corrected or rejected proposal blocks the result.
+
+For integrations already using [outcomes](outcomes.md), use one dedicated
+task revision per arm and preserve the reviewed version and output digest.
+A Go caller can read the human fields without publishing anything.
+
+```go
+review, err := store.ReviewedOutcome(ctx, task, version, runID, outputSHA256)
+if err != nil {
+    return err
+}
+// Copy review.Result and review.HumanMS to the corresponding arm.
+```
+
+The method reads the last run, verifies its output, requires a terminal
+human event and sums incremental minutes across the revision. A changed
+digest or rewrite prevents unchanged acceptance. Check the version again at
+closeout. Reopened work, unknown effort and stale versions require
+reconciliation. Keep synthetic practice and private shadow work out of
+actual customer acceptance records.
+
+```sh
+questlock semantic field --input rehearsal.csv --first one.csv --second two.csv \
+  --feedback operator.csv > report.json
+```
+
+Read top-level `status` and `reasons`, then `audit.pooled` and `audit.groups`.
+A successful command means the report was generated. Null cost per accepted
+item means no accepted outcomes. The cost numerator includes failures.
+The audit tests per-request savings and safety by group. A lower observed
+cost per accepted item is an additional requirement, not a confidence bound
+on that ratio. Blind research adjudication is study overhead. Include any
+review required for ongoing operation in the deployment cost schedule.
+Keep the result private until disclosure is approved. No status enables
+production routing.

@@ -1,0 +1,14 @@
+tide01 YY AFAB
+tide02 YN PFAA
+tide03 YY BMAF
+tide04 YY BFAF
+tide05 YY FBAF
+tide06 YY DBAF
+tide07 YY FFBA
+tide08 YN FXXF
+tide09 YY BAFF
+tide10 YY BFRA
+tide11 YY MFBA
+tide12 YN FXFX
+tide13 YY AFBF
+tide14 YY FBRA

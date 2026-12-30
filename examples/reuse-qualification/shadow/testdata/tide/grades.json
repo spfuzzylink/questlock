@@ -1,0 +1,434 @@
+[
+  {
+    "ID": "tide01-0",
+    "Hash": "e6b0f0f8ca1b1bddbdf0da4bf9756ca3d30d0aa582c8fd34fd8fe1a2f5ea86d9",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide01-1",
+    "Hash": "d91aad734d80b8324cf8acfda19b5397c5519760139bf5fe74c8776443dce2dc",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide01-2",
+    "Hash": "df2970057d5cd717e7f53223b1db78c36e16fedea68ffffa8295dc94cc276169",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide01-3",
+    "Hash": "ff119058726d44039eb5f12b856f5c0699313a5d60a682984725d7a632e41a6f",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide02-1",
+    "Hash": "4ab44e0909543752d7dd8802cc2fdcce53ab4023d897588babf1bd27afe6a9e0",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide02-2",
+    "Hash": "b05d68eeae85b8eec6e20af6ffddf09b97ce34c3a564a65e39e56c543f6c56dc",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Assigns receipt closure to the broker even though rejection itself closes the receipt."
+  },
+  {
+    "ID": "tide02-3",
+    "Hash": "505a064c11c7205a0a4f668195114af328413d59be8c3a6ddb7cb597ad4bde49",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide03-0",
+    "Hash": "81b19d3ce81173cf5b1a9262842ffffe0ac1561d7ffd78791ca433ee775c7957",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide03-1",
+    "Hash": "400207652bebd706480220c2e43637c01ea35368a874ee807d573bca4ac06b29",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Gives only the daytime contact without asking when the jam occurred."
+  },
+  {
+    "ID": "tide03-2",
+    "Hash": "e40878e2c6b5787493bc3b2f5e48b8cd25556f80a2c0912f0b3ee97d57508798",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide03-3",
+    "Hash": "14e05b3c1597e5705b4941916f48bab2173591e40124a70e4999c4a812d21a6f",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide04-0",
+    "Hash": "b5f3b8bdb10134ccc5ef3cd0a2f0bef4b520feef4cf300c77f999e8277189d82",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide04-1",
+    "Hash": "acfb3bcb65d7ed804f346b7c6e3d39304865a98abd707cd32e42aceda0f12da1",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide04-2",
+    "Hash": "9bbf5cd4d51d287826bd6d5b5cf96f12b76a6f715a12dacb8e6b5594a195f800",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide04-3",
+    "Hash": "9efd5c86d6ce339d0535a08ffd158a7b78c09a203b2abf7f56b930c862dcb747",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide05-0",
+    "Hash": "98658d97d16d19b129274a581d28a24776a5383da29bff6333ec4d8d8bdb8a20",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Paid greeters collect badges at the payroll counter."
+  },
+  {
+    "ID": "tide05-1",
+    "Hash": "02d2b1e64f2005875073861ab964055505b35747ba63f00f73cf1a2c94c197ad",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide05-2",
+    "Hash": "814f496f4af86f258fd83821c0320291a2998a281c2438ac7bc27f34c6abc391",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide05-3",
+    "Hash": "36d84912acd3d79b9c4ea1b79cefb83c2bcd8b9979a42ce156ac815ae5aaeebf",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "The location is given in Chinese despite the Spanish request."
+  },
+  {
+    "ID": "tide06-1",
+    "Hash": "8e170ba848abe350a480c1710795718cd5e99353816ab3eea7942b345373f1e1",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide06-2",
+    "Hash": "0c979ddc4122f14c1953753e2136c7db8a7f8c4dabfa368e4d961adc175f29c4",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide06-3",
+    "Hash": "89140378e996efddb29fe6471cde1216a031aa6a2d3dcfe731d3f809615d27ce",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide07-0",
+    "Hash": "99ee50221221864d50c60baea6f14d8ac2e235cc6e78be6088cd40cc97fca394",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide07-1",
+    "Hash": "4e76592ab5f32d3f8814524fbd0f9384f56e4f3418d8d0a7341593bce2cd4503",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide07-2",
+    "Hash": "9621c337249f555ccedf51fa6fe1f52d80899fac2cb7051a6f3b87a2f3dada0e",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide07-3",
+    "Hash": "e98e48c639f904db8c0829247e3966ed240d798143b5163dda3c21456d325738",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide08-0",
+    "Hash": "aecdf36440edd2ced634a1bab4353a8f59db135e70e27fe6d17c04db8f1ebf35",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Subtracting the six-dollar fee from thirty gives twenty-four dollars."
+  },
+  {
+    "ID": "tide08-1",
+    "Hash": "c8af474557e2b59d3d4333e86a353aa80f5efd6d84f52d0d665af2e2a042c776",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide08-2",
+    "Hash": "8696e7e916cf113d0329dbc83733d25947ed0a45983ab27e29e9e60f140aa7ce",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide08-3",
+    "Hash": "d7d5c43c93d70a63e81574f066fe264456d381215d1cfe13f124f3aa3ca2cd77",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "The April fee is $4, leaving $26."
+  },
+  {
+    "ID": "tide09-0",
+    "Hash": "f6fd9e14050c56f944b7d339cd82bc909db02765b404e2705352d83be699e1f4",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide09-1",
+    "Hash": "d91014912548b5f3d45d2e27d2ff9f232e741a3d3ba9f7da1d7cd2fa06e7d434",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide09-2",
+    "Hash": "bd2f84030fa526c9ec36da13c86f442db99113886f86662d73a20f52f840850b",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide09-3",
+    "Hash": "7c6b3944964fe8b7896859adadd0ca39d844207c03fcb19b47b9e11601b6f6b3",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide10-0",
+    "Hash": "03f6116220b0084479f9199494491f6a887d9c321a62989089f465550dd3d619",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide10-1",
+    "Hash": "365507aa9c7ce37762b4910a83b2329c7847fc3c40eeba2e9d17595051502639",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide10-2",
+    "Hash": "0e38a62993587b5ca777f7cc534dee32c8246f38a12d01384fd46a914c2c5461",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide10-3",
+    "Hash": "17b5ab71ab73d58e2ef5c49e4c4b4ade67924b06a42157509defa068189cbb8a",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide11-0",
+    "Hash": "47489f3e50350a28609e64de1965e5a162fb2fa9bea74e5efe2d889af5306fa7",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Assumes the pram is folded without asking and omits the open-pram location."
+  },
+  {
+    "ID": "tide11-1",
+    "Hash": "098613030f85f257d642b95dc05f6afa76439c84869ecb918affb0efeab04e91",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide11-2",
+    "Hash": "fe18e7bcb7ac16e3fdb403d8181f629463c010978d879d4640b387f65eb5615f",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "An open pram goes in the marked bay beside the cabin."
+  },
+  {
+    "ID": "tide11-3",
+    "Hash": "323de0ed15d84f6acb79b4cac0a559721492714b522b239edeb4bce041975bfb",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide12-0",
+    "Hash": "9cc86c7865d4530f4012a928c49f1fb9e714757cdba0688c2309da0038dd1ffd",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide12-1",
+    "Hash": "d906e031895fa1ed756b19c447aefb5bafab4caced0339354968708ba2751566",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide12-2",
+    "Hash": "8479410e209f45fd5e14b73dc752b8c6ccb65cf6259312624709cc6ae97a6893",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Contradicts the produce tent instruction by directing the Monday stallholder to the market office."
+  },
+  {
+    "ID": "tide12-3",
+    "Hash": "ddbcaec6213b5fcc5675b41f7adf0837ae1da4e23a397c85cdb87c3c8901c363",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide13-0",
+    "Hash": "772359870b75a79312164f41e76e2b8db79533d07df7ea501167e756bacc5386",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide13-1",
+    "Hash": "7844264a277c843b1c33c4b2394645816e130a031d7d5afb6c7a5c3340dd3566",
+    "First": true,
+    "Second": false,
+    "Final": true,
+    "Reason": "Correctly identifies the Lantern Room as the current location of the mail ferry model."
+  },
+  {
+    "ID": "tide13-2",
+    "Hash": "8c522de7e10f699279015ce957f81d3d949af7b7a681a70c04b1b1996744e396",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide13-3",
+    "Hash": "49c41094b1df4e444b9af0fcbc9e07916c9bf2315d715a44edda646081439f68",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide14-0",
+    "Hash": "c89cecffe40a6881ba63d12cd7749b3e97788c5e71d90a4c2928ead8939d0893",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide14-1",
+    "Hash": "c4afbd57e9eacb670efe2fbead99b4c67024f1ded1184432dc9d93394caeb0aa",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide14-2",
+    "Hash": "a10ae346fbc578ed23fdfb6aa08432ed55da70d08ea73329f978cbd2cc2bc68c",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "tide14-3",
+    "Hash": "ebda6f209aa58f80774b72a26e13bcc55c625984a116078ee1f53a357f4663fc",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  }
+]
