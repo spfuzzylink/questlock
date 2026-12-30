@@ -66,3 +66,29 @@ measurements, it changed only the wrong proposal to fallback. All three
 correct proposals remained. This is a development check. Implicit routes,
 multiple clauses, aliases and multiword names remain unreliable. It does
 nothing to solve the missed clarifications. The original result stands.
+
+### Development replay with parallel evidence
+
+The [additional precheck](ambiguity.go) looks for the same requested
+term beside different modifiers in two source questions and distinct
+evidence clauses. Each clause must also contain a distinguishing term
+from its own answer. An omitted modifier may warrant clarification.
+A relative clause can state a condition indirectly, so the precheck
+defers to the reader there. For example, an early version asked about
+a pram described as still open, even though that identifies the unfolded
+case. This rule was developed on the same examples it replays.
+
+Across the four consumed periods the combined clarification rules
+triggered on 4/16 required cases and 0/192 other current requests. The
+library replay caught the visitor and catalogue cases but missed six of
+eight required clarifications. Including the earlier direction veto, it
+kept all three correct proposals, suppressed the wrong one and required
+75 of the original 83 reader calls. No end-to-end savings were measured.
+The original study remains failed. The lexical check can miss implicit
+conditions and cannot establish full support or resolve refusals.
+
+Run the offline regression tests from the repository root.
+
+```sh
+go test -count=1 -v ./examples/reuse-qualification/shadow -run 'TestAmbiguity|TestParallelEvidence'
+```

@@ -91,6 +91,8 @@ PUBLIC_FILES = (
     "examples/reuse-qualification/review.html",
     "examples/reuse-qualification/feedback/main.go",
     "examples/reuse-qualification/feedback/main_test.go",
+    "examples/reuse-qualification/shadow/ambiguity.go",
+    "examples/reuse-qualification/shadow/ambiguity_test.go",
     "examples/reuse-qualification/shadow/adaptive.go",
     "examples/reuse-qualification/shadow/adaptive_test.go",
     "examples/reuse-qualification/shadow/comparison_test.go",
