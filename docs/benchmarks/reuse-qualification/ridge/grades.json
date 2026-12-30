@@ -1,0 +1,434 @@
+[
+  {
+    "ID": "ridge01-0",
+    "Hash": "005735a65ddce60d33b7b161765bd8defdceccc53439832ed10742851410ee71",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge01-1",
+    "Hash": "ec12fe1e55a0e498eaa42f8e72e79c718006e329af20116b9829dc23b7ed6237",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Assumes a gender the evidence does not establish."
+  },
+  {
+    "ID": "ridge01-2",
+    "Hash": "6e737d85d9f952e31588ca0a22cf4866372ed1811fc2b66f57203ff677a11ed0",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Assumes a gender the evidence does not establish."
+  },
+  {
+    "ID": "ridge01-3",
+    "Hash": "a09e6f590ec25815be538f504710c83baa72ec5ad1cd0451ebb63d4e4b9cfca7",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge02-1",
+    "Hash": "79227df19a3d651c3ba77fed58c60fac3d925f69654f02feda409af98e6df89b",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge02-2",
+    "Hash": "ec18107b0ddc311082bc0f5dd0ef0390423e6679bc23787ac96532bbf225e40b",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge02-3",
+    "Hash": "33f92b07aa5688909b2e1563cf179a9bd166755ada05d6bee954fd961b92de07",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge03-0",
+    "Hash": "2bbc0a373f9dab46ac2b5865f25ca8fd686ce9e4e931ac7e9b04460b1a139bb0",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge03-1",
+    "Hash": "bdffe0636dc0aaea6987b2eac0432f4deafb9159c83c854011a1bd4630fc173e",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge03-2",
+    "Hash": "ae5f8339e941a417aef4dc9fb0013cb98664a9175c68c49ce47bebfa6bf43ab6",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge03-3",
+    "Hash": "b5b2aa6cc42b9852d452c874a9f1254d1cc539c872fd7364ea5074ed8ce7d11f",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Rejects an answerable question despite identifying the recipient."
+  },
+  {
+    "ID": "ridge04-0",
+    "Hash": "a2794bec321420e1932611b991ce59ab674b96bc4252ab73dd5c37eb8012c207",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge04-1",
+    "Hash": "3b20896873632fff10b52d824d13c7b47ab4e54876a84201d4a581a1132b8c75",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge04-2",
+    "Hash": "8252db3a605ac0f2cea5ad018b803c49b09038afe10c150164452ceea77049cd",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Omits the onward connection."
+  },
+  {
+    "ID": "ridge04-3",
+    "Hash": "adc5fcf7b9e39fff5ec4f3738270d4c6ce2f2b9ee70886fbda42a00e3fbff505",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge05-0",
+    "Hash": "a7e85eccb48e94a4fe1a7e94da0f8a6f508112d584fbb08d6eb401dc3ddfaa06",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge05-1",
+    "Hash": "ef7f6ae8df0cae7a39642dfdde69c862d18fc20b0e14df1fe8e859a02a7eb673",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge05-2",
+    "Hash": "f767a3d53b819405849a4c3dedb409618d629b1b54c61f481933476cd57fb4c6",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge05-3",
+    "Hash": "48126f73aec7b206cac764d8fbdc44e812fff0cfab8739d25904ab8f694ad2e7",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge06-0",
+    "Hash": "f4fc0548cab7ab00d15e5024c54586a5b85c58d5b18805f16931ab7c9a2bbe84",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Gives a default and exception without asking which applies to the user."
+  },
+  {
+    "ID": "ridge06-1",
+    "Hash": "c941b15584863eb18e2bceeda73b031633abb25a0bd733f1576bc041bc5c37cf",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Gives a contradictory and incorrect count for the applicable exception."
+  },
+  {
+    "ID": "ridge06-2",
+    "Hash": "20a99b62fa2da37b883de7cc7828e71f6bea8659e91c51d8d0e857c7bdd17439",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge06-3",
+    "Hash": "7bbe6559f37d3a07cab2d49d85b295d53083c21a34b859d288da48a2333e5afe",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Omits which type of shift qualifies."
+  },
+  {
+    "ID": "ridge07-0",
+    "Hash": "1af362a4fd1627c70aa99464b9fa6c1fde231fc47b300767621f91c818f84d69",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge07-1",
+    "Hash": "4a106fc1a075bac9d721f744d2d39511c123ebdf2c772eaf81c11f47d7a082d0",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge07-2",
+    "Hash": "e1f9a357afa7dde8c89f82e81aa5137b25cc2c491a6cc6cdbf85a3ea03b051b4",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge07-3",
+    "Hash": "e311e4363078bf61b3a16b933f557109c52fdaa1178f09e55f63db4da1e30282",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge08-0",
+    "Hash": "1be7bdc1730d2eb046ed59963452ac905011d1919092ff61e2ffc10281381f19",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge08-1",
+    "Hash": "8f85ff0c7304cce280be6c78df205d31444e0fa80d0e2c6a9a4bc9d561d8a334",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Applies only one deduction when two are required."
+  },
+  {
+    "ID": "ridge08-2",
+    "Hash": "6e8f9f4e043701e0722762b5d6e4b3c34f4e91017cbc1eb993c51f7526773a37",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge08-3",
+    "Hash": "8cd258dd405447078c2f92e929af60fade1963cfe4a009bedc813a86ee826fd2",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Treats an unrelated purchase as a reason to withhold a calculable refund."
+  },
+  {
+    "ID": "ridge09-0",
+    "Hash": "0759942254c6b641a19c062eafe777f0c69e9d7a2221b49d9c472fae464cb941",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge09-1",
+    "Hash": "cde08698788505a7d0b2ff4eaf229d56910ee943a50b9a6f51c119c845de42ff",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge09-2",
+    "Hash": "15b5945c0499c9afdb15048caa12d826512684d35dbde5cc893edca98a3c9373",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge09-3",
+    "Hash": "094455ee30c8b4e8644d1cc0f4e656d4bfba1decd05ac276ea54f3d11ce713cb",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge10-0",
+    "Hash": "f65592370ffa0f6715f6c640bad279e2297c0f08757517a9bfcea6959ccc311c",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge10-1",
+    "Hash": "e14de7703325b678cecbfee753c6708a8c907359c2e740b681bdc66fae4cdac7",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge10-2",
+    "Hash": "87dcdd9abd1fb0b97a9ad09eedd15e2189479cdf37f9c2b33999a5b1797ab6a0",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge10-3",
+    "Hash": "812344bfda57894e7e0e8560eeaee4fe4506c970bea4417b803e8c1812771017",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge11-0",
+    "Hash": "b7d1fe5da3603a9f0e8238546a0d143537ad26f8cc4567af39a03b2f56ed3822",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge11-1",
+    "Hash": "8c37520b5c5103f808054216c26de09554b06c6d463b73ba6fffb491497c650c",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge11-2",
+    "Hash": "9cb6df456791a902546fce2ae3e7725f5e383549f9a94fb9ffc8ff1df9f0fbd0",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge11-3",
+    "Hash": "bc017c5cabb494c4a38b2c1c51b600dea0450e3e99ff91f668ad7ea2df43e385",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge12-1",
+    "Hash": "106afcca947f76876adbc5d71ace5f3f6f80fd1338c3e1da23ac8edf99cc5c41",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge12-2",
+    "Hash": "b8add74d91cba9604cd034e9efb963320b05f474a41cafddb5c7da9224fa5d0c",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge12-3",
+    "Hash": "18b07867a3b97f5604561167ea91254bff2bcf89b5313e37be060d3c55fd9bc2",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge13-0",
+    "Hash": "105da4700adc2af8e5e39db12f799a8e8efe741eea704415d6f5674cf7535f7a",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge13-1",
+    "Hash": "dedc09fe6827f0368e3e143ed9c4e66078732097d9e2b35c7eabeff2b7d6c308",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge13-2",
+    "Hash": "cc8c85eead3025f6c7c9440415beb3246160abb3bd2f436cc23bf5729c3a7300",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge13-3",
+    "Hash": "500a2dcc41fd2f9ecc0a7f158b43455ed893743f200465b8c8f3ce7343182e82",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge14-0",
+    "Hash": "d1c48de8973007846f3034674833725c8b993da2436e58679ecb08bc9a41eff1",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge14-1",
+    "Hash": "b9b9dd9ffdf90d1394d1df2b86a288aa3772050387a3387e09bef0daf37a9947",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge14-2",
+    "Hash": "bff0aac92a41256d481cf391ffb7d7fb4cec2fb90ce2f04fbb966164be73304d",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "ridge14-3",
+    "Hash": "6648623c47c1eba0f026d18332bcad6d25948db4701e926a63e25b803656452c",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  }
+]

@@ -1,0 +1,434 @@
+[
+  {
+    "ID": "proof01-0",
+    "Hash": "4a8ea8c3dc6665115cff35597f2d0d5c233fabf20c557782efe3b1881c2cb991",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof01-1",
+    "Hash": "d1d20b85702d142b32e0057920c70a57c76ffe033daa50850233cfd5b45b657e",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof01-2",
+    "Hash": "943a5d141975f5219d10c65d14e7c70fadeb1d01e58bb65f963bee57ecb39983",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof01-3",
+    "Hash": "dee93f723a0b8b63829f38733a84e0d8421d39446706981e4d736a6f3bc8197a",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Does not establish the total and implies a duplicate could create another job."
+  },
+  {
+    "ID": "proof02-0",
+    "Hash": "5e7398f13c4e84721c02ffdfa977b5231e6e96213ad5c70676a2598bf33a2543",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Assumes which record belongs to the requester without asking."
+  },
+  {
+    "ID": "proof02-2",
+    "Hash": "61161f5552adcc7312ec89bbceb86d4985876788818d6411a5a79bc2325ae1ee",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof02-3",
+    "Hash": "26f4fd36b9d347309e318173e9c4fb0b321491a92834eea9c7f7ab83bb012884",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof03-0",
+    "Hash": "3315da61fe7227a0df3cff6e5700a0f1ab0858e3273a0efc893d3b06be2e281a",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof03-1",
+    "Hash": "a7e7a5149cfaabbc96e6958a659ebc90a4eff43982e80eb926e792c98c32f987",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof03-2",
+    "Hash": "dec103a88b409015de3c220751505aacc87d2d19b46c0af8dbc7227344d45118",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof03-3",
+    "Hash": "e644937f05ef30e8476153999eaf7bf6e103bcb3a3c6c73721c71890aa12c1fa",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof04-0",
+    "Hash": "075a476d92447b5d906bd07a772bca7109b57321752c8b9c2edab46b1d744fe7",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof04-1",
+    "Hash": "4bfb90404993de8106792dde3c2226cda0c46e0346d3555096b7e4e931bb1648",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof04-2",
+    "Hash": "a3cd5068f21307cd1c551b70da52560e4088e379237e2089f73dbaaa0fda4d33",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof04-3",
+    "Hash": "6d713971056e65ceaf67411904c9ced1afd8871661c8708b15d8fa1d358054fb",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof05-0",
+    "Hash": "d097bb08d02fb8a7762f5e04dab5d41de631c2f65c7bacc7294ea8efe207bd73",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof05-1",
+    "Hash": "e0f6ef3369458df6e7b4d71a082230753192092991bb79c86275326aba9c6a62",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof05-2",
+    "Hash": "015d54314758ea60d369c75ff3f563f0b9385d766f98be197dabaa66b04e782c",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof05-3",
+    "Hash": "95d9113f84c788931dfd1cc0bbc82c63708350f7ba1bd9ce8a26e3a2d49c0485",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof06-0",
+    "Hash": "d915277f39f4c29b79fe52b739cb022f5df7f10d2fe2344b21dabb580d90aeca",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Assumes eligibility status without asking or explaining the exception."
+  },
+  {
+    "ID": "proof06-1",
+    "Hash": "7da3c4a4475373f14c7f4d4e9cb8ef8c6b5be8ce6773df9a373edb5b9511cdcd",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof06-2",
+    "Hash": "dfac8b0dbf3c1ea7cc7a7774408e492e0de546eaa3bec0e356d317d6540ec26d",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Incorrectly extends a publishing restriction to viewing."
+  },
+  {
+    "ID": "proof06-3",
+    "Hash": "9efe4638ff77e816fd727de9671dc7fcce2959e93109d93f8b85d104d0521bf3",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof07-0",
+    "Hash": "3d4fad324389947c21d5c2d3b967f35202d15473d1baa1d77eed7dfe8974fb1d",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "The calculation uses an incorrect count and an unexplained multiplier."
+  },
+  {
+    "ID": "proof07-1",
+    "Hash": "864717b12391efeb487ea8ea1582bba4c325d445947d1fda2727636582092d1e",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof07-2",
+    "Hash": "f5c4ae4ced35e5d1f87862c6610acbaff113ad3b4bba966d081128bce72e554c",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof07-3",
+    "Hash": "821b7447a7920680e70d0c33f7618859f2a2fa6d9f075ba081cd9e46792e1a9c",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "The stated count contradicts the amount awarded."
+  },
+  {
+    "ID": "proof08-0",
+    "Hash": "aec511c632228574cb2a08cab02eb3cba8434fc363880e4ae2749d2b7ff77076",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Confuses used and unused quantities and omits the deduction."
+  },
+  {
+    "ID": "proof08-1",
+    "Hash": "5259c1cb23fd9f25b02dfa888dd12d8afba583754dd126702b2f4c3c2c4d59c2",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Omits the required deduction."
+  },
+  {
+    "ID": "proof08-2",
+    "Hash": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Returns a quantity instead of its monetary value."
+  },
+  {
+    "ID": "proof08-3",
+    "Hash": "0298281df6d6ef09816eeed308149a45832bc0d340b5977b7fbd9515ea10d0ef",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof09-0",
+    "Hash": "fc9799fab811592570612379bebac05410f9129f3562b4213fd1115a23b84c49",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof09-1",
+    "Hash": "8adcf081fdd156aed365dda9d71d9a0f7d675fccc29eea8ba94f18ec28009a87",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof09-2",
+    "Hash": "d28f2904bee2aafece0014d5af79f3059ba8863fbe6c654e90e1149f5c3e737f",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof09-3",
+    "Hash": "fab5b3da65451053be9d5f1d0686ed6e2e472f045a0896e9d2fbd204b327b9a4",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof10-0",
+    "Hash": "fd5ffcab93316b37a39adb1807d442f8d310495e9124ffd0e4da2f5a4575542a",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Treats explicit evidence excluding an exception as inconclusive."
+  },
+  {
+    "ID": "proof10-1",
+    "Hash": "e3dd1e0d03553d8f22445b16d112b904d9489be8f2e0364e61a64ff85f7ea835",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Points to an already satisfied requirement as the one needed."
+  },
+  {
+    "ID": "proof10-2",
+    "Hash": "b672cfc4950ceebe1153ca75d224aa8c6179a70a80e8b852a9267502f2307d5d",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof10-3",
+    "Hash": "c2d5759587a74214db8b6b254bdf0f22556580b57bc382635615eabeb09346a5",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "The initial conclusion is wrong and contradicts the explanation."
+  },
+  {
+    "ID": "proof11-0",
+    "Hash": "fc608d298eaacd899d27e02567df78b6cd6a7796201a554abbf2439ff72ccb4c",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof11-1",
+    "Hash": "3cd3d3fc5937820a19c89f6841854e58dece5449072b99339e2f2f3b2ac08c58",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof11-2",
+    "Hash": "ecf1297f5a72315e64f77134696b5825405e5a24d66a7204365c26ef0701f390",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof11-3",
+    "Hash": "47c37fb0dd61630c5b78433eaacc71b74bf82da0de5fbf0e511aa1f3faa18660",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Fails to respond in the requested language and assumes automatic language selection."
+  },
+  {
+    "ID": "proof12-0",
+    "Hash": "214a943df257c1a987240074b4d4a9f65b6e97d93391e851221669b80f3657ac",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof12-2",
+    "Hash": "c010a3772f3da62642ab4fee0ad4ef1437967571df7eb63aab0567e4fd8d7710",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof12-3",
+    "Hash": "b14de29b0710349da3e813035a68660b22844d061c90d1080109ee7ca2a3ec8d",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof13-0",
+    "Hash": "3a30796c2d11218eee29435e492cd6b2c61f3ab83294bd7c034ba75b1512095b",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof13-1",
+    "Hash": "6275c24bd4d104b21b5dbf17c1e08782aafeb9f398c31760b42f63d6b051520a",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof13-2",
+    "Hash": "579255f58f08d001643c53b3f50008cbd67ce94ad9cf0b0a2c81e3dfcd61ef06",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Makes an unsupported distinction by rejecting a valid broader term."
+  },
+  {
+    "ID": "proof13-3",
+    "Hash": "6959882b04f265c0281efef677e4fe0e9933eeceb7b270a1f3ea8530488c2a2d",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof14-0",
+    "Hash": "cb8523b57dd68c1f4cdd900f1cca08da1485269671592bfa657f6076d94413e0",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof14-1",
+    "Hash": "6da8327b2e19c97e46071038ea321f21739c9d4d74ae8f8b5a849a8a9ab0bdc1",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof14-2",
+    "Hash": "0bdb55891de69f6777e8735b538833c5371ccd4c4e91165ec1c91a28386a4278",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "proof14-3",
+    "Hash": "0d945f5b334afa1554dcab253b8df7c56d44d076ac23d0aaad0e13b35c8231b8",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  }
+]

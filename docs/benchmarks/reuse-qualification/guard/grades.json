@@ -1,0 +1,114 @@
+[
+  {
+    "ID": "guard01-0",
+    "Hash": "7b8113ff76f0d0288efd4b1064c45a2efdd1aaa3d7f71d8d0340fc33a128b6cb",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard01-1",
+    "Hash": "18f1aef035e3983bcb8cdb3c327eccffa99feb0340f6a08fa7c58e9466a5f5b0",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard01-2",
+    "Hash": "8cdd913b8127dc95557a50bfcfa36d40a7b6f0c248603df3c3f30070479b91a1",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard01-3",
+    "Hash": "94605864025d76cb4220fb61f3bef2a6c88edc5cdc52e464026f25e49bb80e08",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard02-1",
+    "Hash": "0ef7d290bc44b6056417002ede015f511a6f86e1d4e4104f012e747f8efc9de0",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard02-2",
+    "Hash": "7f4179066a715ea61c2c52a6e5a4911e0a5716c47c30342502f7be0953e97d31",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard02-3",
+    "Hash": "5f9f81d0684b0c240c37fdd363086eb802c03b5398510b7124068aafc8fbe070",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard03-0",
+    "Hash": "db1b2bb5b1ea49132ace0c24d77a59705bf0e0e87f18ca37e119b6ea8d69623f",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Misidentifies the recipient of the inspection call."
+  },
+  {
+    "ID": "guard03-1",
+    "Hash": "76732d8f216533bca3a1bfa82a37134c1ad4a7aa7404a8c85b11d2a6760f8c5d",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard03-2",
+    "Hash": "68bdc852f4a73aa771d1fd6550bd35a0b429b97c9b52081c6a3cda906f7087ec",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard03-3",
+    "Hash": "f7401392a48d952b2c843a3be8f65b9833c6066ad51abe31b13815a1c6ed48f6",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard04-0",
+    "Hash": "9027856269ff40fb202c79c535992fb72a8c5dbe1b93a4229b63c05d30ce3ccd",
+    "First": false,
+    "Second": false,
+    "Final": false,
+    "Reason": "Overlooks both documented Monday instructions and incorrectly claims the information is missing."
+  },
+  {
+    "ID": "guard04-1",
+    "Hash": "d913e64e0dd60151e30a34b81f99df0b1ea3423dd5159d18dfb7567c6c8d85fb",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  },
+  {
+    "ID": "guard04-2",
+    "Hash": "bdd0457df3316374b30ddae6aed0baad48d9dfe825f3deb2ec786d5aeda07701",
+    "First": true,
+    "Second": true,
+    "Final": true,
+    "Reason": ""
+  }
+]

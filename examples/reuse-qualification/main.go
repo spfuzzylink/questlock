@@ -58,6 +58,9 @@ func checkRuntime(ctx context.Context, address string) error {
 }
 
 func run(args []string) error {
+	if len(args) == 2 && (args[0] == "--contrast-live" || args[0] == "--ridge-live" || args[0] == "--guard-live" || args[0] == "--guard-remaining") {
+		return liveContrast(args[1], args[0])
+	}
 	if len(args) == 2 && args[0] == "--shadow-live" {
 		return liveStudy(args[1])
 	}

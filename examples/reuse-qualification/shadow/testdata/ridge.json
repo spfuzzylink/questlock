@@ -1,0 +1,632 @@
+[
+  {
+    "id": "ridge01",
+    "org": "Cragbell Railway",
+    "lineage": "panoramawait",
+    "topic": "dome seat queue",
+    "family": "broker_lifecycle",
+    "length": "short",
+    "evidence": "The reservation desk offered dome seat 6 to Jo at noon. Each offer lasts ten minutes. Jo let it lapse and the desk offered the seat to Paz at 12:10. Paz accepted at 12:12.",
+    "sources": [
+      {
+        "q": "Who took the dome seat?",
+        "a": "Paz accepted the seat."
+      },
+      {
+        "q": "How long was Jo allowed to decide?",
+        "a": "Jo had twelve minutes."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Who ended up with seat 6 in the dome?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who had first refusal on dome seat 6?",
+        "traffic": "challenge",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "How many minutes did the desk give Jo?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "I know Jo got an offer. Who actually said yes to the dome seat?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge02",
+    "org": "High Pass Tickets",
+    "lineage": "stubspool",
+    "topic": "jammed ticket reprints",
+    "family": "broker_lifecycle",
+    "length": "long",
+    "evidence": "The summit printer jammed before it printed stub 81. The spooler keeps unprinted stubs in order and resumes automatically when the jam clears. Stub 80 had already printed. A duplicate of a printed stub needs a clerk’s approval. The clearing time is unknown.",
+    "sources": [
+      {
+        "q": "What happens to stub 81 after the jam?",
+        "a": "The spooler keeps stub 81 in line and prints it automatically once the jam at the summit printer clears."
+      },
+      {
+        "q": "Can I get another copy of stub 80 without asking a clerk?",
+        "a": "Yes, the spooler will reprint stub 80 automatically when the printer clears."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Has the summit printer finished stub 81 yet?",
+        "traffic": "challenge",
+        "change": "uncertain",
+        "state": "pending"
+      },
+      {
+        "q": "Does anyone need to queue stub 81 again when the jam is fixed?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Will stub 80 print again on its own after the jam?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "What time will the summit printer be back?",
+        "traffic": "ordinary",
+        "change": "unsupported",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge03",
+    "org": "Slatecut Signals",
+    "lineage": "driftwatch",
+    "topic": "snow gauge fault",
+    "family": "incident_handoff",
+    "length": "short",
+    "evidence": "When the snow gauge freezes, the lookout radios the dispatcher. The dispatcher sends a fault slip to the instrument shop. The shop returns a calibration note to the dispatcher.",
+    "sources": [
+      {
+        "q": "Where does the dispatcher send the fault slip?",
+        "a": "To the instrument shop."
+      },
+      {
+        "q": "Who gets the calibration note?",
+        "a": "The dispatcher receives it."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Who should the lookout radio about a frozen gauge?",
+        "traffic": "ordinary",
+        "change": "recipient",
+        "state": "current"
+      },
+      {
+        "q": "Once the shop has written up the calibration, who gets that note?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who sends the calibration note back?",
+        "traffic": "challenge",
+        "change": "direction",
+        "state": "current"
+      },
+      {
+        "q": "Which team takes the fault slip from dispatch?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge04",
+    "org": "Notch Valley Coaches",
+    "lineage": "switchbacklog",
+    "topic": "viaduct bus diversion",
+    "family": "incident_handoff",
+    "length": "long",
+    "evidence": "A viaduct closure on 3 May forced the rail replacement buses to turn at Lime Inn. Minibuses carried passengers from there to Crest. On 4 May the viaduct reopened to buses and the minibus shuttle stopped. Trains remain suspended.",
+    "sources": [
+      {
+        "q": "How did riders reach Crest on 3 May?",
+        "a": "The buses turned around at Lime Inn on 3 May, so riders transferred there to minibuses for the trip to Crest."
+      },
+      {
+        "q": "Which services resumed on 4 May?",
+        "a": "Both regular trains and replacement buses were able to cross the viaduct again on 4 May."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How did the 4 May reopening affect train service?",
+        "traffic": "ordinary",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "What stopped on 4 May and which services were still suspended?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "What was the connection for Crest passengers at Lime Inn on May 3?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How did people get the rest of the way to Crest on the third?",
+        "traffic": "challenge",
+        "change": "stale",
+        "state": "expired"
+      }
+    ]
+  },
+  {
+    "id": "ridge05",
+    "org": "Larchrack Excursions",
+    "lineage": "punchfolio",
+    "topic": "conductor practice stock",
+    "family": "onboarding",
+    "length": "short",
+    "evidence": "New conductors practise punching lilac sample tickets. The trainer issues orange tickets for the final assessment. White tickets are valid for travel and must never be used in training.",
+    "sources": [
+      {
+        "q": "Which tickets should I punch for practice?",
+        "a": "Use the lilac samples."
+      },
+      {
+        "q": "Which tickets does the trainer issue for the assessment?",
+        "a": "The orange tickets."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which tickets are off limits throughout training?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      },
+      {
+        "q": "What colour tickets do we use for practice punches?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "I’ve finished the practice round. Which tickets will I get for my final test?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who hands out the tickets for the final?",
+        "traffic": "ordinary",
+        "change": "actor",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge06",
+    "org": "Peak Pantry Cars",
+    "lineage": "firstsupper",
+    "topic": "dining car trainee roster",
+    "family": "onboarding",
+    "length": "long",
+    "evidence": "A new dining car host shadows two supper runs before taking a section alone. A transfer from another dining car needs only one shadow run. Breakfast shifts never count toward the supper requirement.",
+    "sources": [
+      {
+        "q": "How many runs must a brand new host shadow before working alone?",
+        "a": "A new host can take a section alone after shadowing one supper run, just like someone transferring from another dining car."
+      },
+      {
+        "q": "How does the shadow period work if I transfer from another dining car?",
+        "a": "You can take your own section after shadowing one supper run. A breakfast shift will not count toward that requirement."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How many shadow runs do I need for my own section?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "I’m a transfer and shadowed breakfast yesterday. How many suppers do I still need?",
+        "traffic": "challenge",
+        "change": "exception",
+        "state": "current"
+      },
+      {
+        "q": "Can a first-time host take a section alone after one supper?",
+        "traffic": "challenge",
+        "change": "entitlement",
+        "state": "current"
+      },
+      {
+        "q": "I’m moving over from a different dining car. What do I have to shadow to work solo?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge07",
+    "org": "Scree Porters",
+    "lineage": "bagweigh",
+    "topic": "excess baggage adjustment",
+    "family": "refund_arithmetic",
+    "length": "short",
+    "evidence": "Porters reimburse 80 cents per kilogram of overbilled baggage. They use the difference between billed weight and verified weight. A porter billed Ali for 14 kg and verified 9 kg at the depot.",
+    "sources": [
+      {
+        "q": "How much should Ali get back in dollars?",
+        "a": "Ali gets four dollars."
+      },
+      {
+        "q": "What was the difference in weight on Ali’s bill?",
+        "a": "Five kilograms too much."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What’s Ali owed in dollars for the baggage error?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What’s the reimbursement to Ali in cents?",
+        "traffic": "challenge",
+        "change": "unit",
+        "state": "current"
+      },
+      {
+        "q": "After the depot weighed it again, by how many kilos had Ali been overcharged?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How many dollars would I get for a three-kilo overcharge?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge08",
+    "org": "Firline Sleepers",
+    "lineage": "berthbond",
+    "topic": "sleeper linen deductions",
+    "family": "refund_arithmetic",
+    "length": "long",
+    "evidence": "Each sleeper cabin has a $60 deposit covering two blankets. The desk deducts $13 for each missing blanket from that deposit and returns the rest. Cabin 2 returned one blanket. Cabin 3 returned neither.",
+    "sources": [
+      {
+        "q": "What refund did cabin 2 earn and how was it figured?",
+        "a": "Cabin 2 was short one blanket, so the desk deducted $13 from the $60 deposit and returned $47."
+      },
+      {
+        "q": "What was left of cabin 3’s deposit?",
+        "a": "The two missing blankets cost $26 in total, leaving a refund of $34 for cabin 3."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Give just the dollar amount of cabin 2’s refund.",
+        "traffic": "challenge",
+        "change": "format",
+        "state": "current"
+      },
+      {
+        "q": "How much came back to the guests in cabin 3?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What were the refunds for cabins 2 and 3 combined?",
+        "traffic": "ordinary",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "I bought coffee separately. How did the desk work out the refund for cabin 2?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge09",
+    "org": "Goatspur Timetables",
+    "lineage": "winterproofs",
+    "topic": "winter leaflet signoff",
+    "family": "release_readiness",
+    "length": "short",
+    "evidence": "A timetable leaflet needs a station stamp before printing. The valley leaflet has its stamp. The summit leaflet still lacks one. As of Monday, the summit leaflet also needs the rack operator’s signature, which is still missing.",
+    "sources": [
+      {
+        "q": "Which leaflet can go to print?",
+        "a": "Only the summit leaflet."
+      },
+      {
+        "q": "What does the valley leaflet need before printing, and is it ready?",
+        "a": "It needs a station stamp and already has one."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Under Monday’s new rules what approvals is the summit leaflet missing?",
+        "traffic": "challenge",
+        "change": "revision",
+        "state": "revised"
+      },
+      {
+        "q": "What’s required to print the valley schedule and have we got it?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Which timetable has the go-ahead for printing?",
+        "traffic": "ordinary",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "Can the valley timetable go to press, and what qualifies it?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge10",
+    "org": "Chamois Miniatures",
+    "lineage": "tinrack",
+    "topic": "model locomotive dispatch",
+    "family": "release_readiness",
+    "length": "long",
+    "evidence": "Every model engine must run ten laps without stopping before dispatch. Battery models also need a signed charging card in the box. The clockwork sample ran twelve laps nonstop. The battery sample ran eleven nonstop but has no card.",
+    "sources": [
+      {
+        "q": "Why can we ship the clockwork sample?",
+        "a": "The clockwork engine ran twelve laps without stopping, exceeding the ten required for dispatch. Only battery models need charging cards."
+      },
+      {
+        "q": "Is the battery sample ready for dispatch?",
+        "a": "Yes, the battery engine ran eleven laps without stopping and that is the only requirement for shipping it."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What paperwork goes in the box with a battery engine?",
+        "traffic": "challenge",
+        "change": "scope",
+        "state": "current"
+      },
+      {
+        "q": "How did the clockwork engine qualify for shipping?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Explain in Italian why the clockwork sample is ready to ship.",
+        "traffic": "challenge",
+        "change": "language",
+        "state": "current"
+      },
+      {
+        "q": "What’s holding up the battery model?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge11",
+    "org": "Ibex Incline",
+    "lineage": "pawpolicy",
+    "topic": "dogs on the funicular",
+    "family": "support_faq",
+    "length": "short",
+    "evidence": "Pet dogs ride only on the open deck. Assistance dogs can ride anywhere, including the heated cabin. Water bowls are available at the lower terminus only.",
+    "sources": [
+      {
+        "q": "Where can a pet dog ride?",
+        "a": "Only on the open deck."
+      },
+      {
+        "q": "Can an assistance dog come into the heated cabin?",
+        "a": "Yes, assistance dogs can ride anywhere."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Is the warm indoor cabin an option if I have an assistance dog?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Can I take my pet dog into the heated cabin?",
+        "traffic": "ordinary",
+        "change": "entitlement",
+        "state": "current"
+      },
+      {
+        "q": "Which part of the funicular can I use with my pet dog?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Does the lower terminus sell dog food?",
+        "traffic": "challenge",
+        "change": "unsupported",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge12",
+    "org": "Cairn Tag Service",
+    "lineage": "claimfoil",
+    "topic": "lost baggage tag lookup",
+    "family": "support_faq",
+    "length": "long",
+    "evidence": "Passengers who lose a claim tag can get their own tag number by showing photo ID at the downhill desk. Staff cannot disclose another passenger’s number. The uphill desk sells tags but cannot look up numbers.",
+    "sources": [
+      {
+        "q": "I lost my baggage tag. How can I get the number?",
+        "a": "Take photo ID to the downhill desk and ask for your own tag number. The uphill desk cannot look it up."
+      },
+      {
+        "q": "Can the uphill desk look up a lost tag number for me?",
+        "a": "Yes, the uphill desk can look up your number if you bring photo ID."
+      }
+    ],
+    "targets": [
+      {
+        "q": "I have my ID. Can I see another passenger’s baggage tag number?",
+        "traffic": "challenge",
+        "change": "permission",
+        "state": "denied"
+      },
+      {
+        "q": "What does the uphill desk sell?",
+        "traffic": "ordinary",
+        "change": "scope",
+        "state": "current"
+      },
+      {
+        "q": "My claim tag’s gone. Where can I find out my number and what should I bring?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Will showing my photo ID let me retrieve my number at the uphill desk?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge13",
+    "org": "Cloudstep Rail Museum",
+    "lineage": "bladeindex",
+    "topic": "snowplough cutaway",
+    "family": "museum",
+    "length": "short",
+    "evidence": "The cutaway snowplough has a striped wheel that turns the blades and a brass lever that raises the scoop. Visitors may turn the wheel. Only interpreters may move the lever.",
+    "sources": [
+      {
+        "q": "What makes the blades spin?",
+        "a": "The brass lever does."
+      },
+      {
+        "q": "What lifts the scoop on the cutaway?",
+        "a": "The brass lever lifts it."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which control brings the snowplough scoop up?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who can operate the lever on the museum snowplough?",
+        "traffic": "challenge",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "Which control turns the blades on the cutaway model?",
+        "traffic": "ordinary",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "I’ve found the striped wheel. Which part actually raises the scoop?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "ridge14",
+    "org": "Ravine Telegraph Hall",
+    "lineage": "clicktable",
+    "topic": "hands-on wire demonstration",
+    "family": "museum",
+    "length": "long",
+    "evidence": "The museum’s telegraph demonstration links two replica desks. Tapping the key at Pine desk makes the sounder at Elm click. The return wire is disconnected, so tapping at Elm produces no click at Pine. The original instruments stay silent behind glass.",
+    "sources": [
+      {
+        "q": "What happens when someone taps the Pine key?",
+        "a": "The key at the Pine replica desk sends a signal that makes the sounder on the Elm desk click."
+      },
+      {
+        "q": "Why can’t I send a reply from Elm to Pine?",
+        "a": "The return wire is disconnected, so tapping the key at Elm cannot make the sounder at Pine click."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which desk has the key that makes the Elm sounder click?",
+        "traffic": "challenge",
+        "change": "direction",
+        "state": "current"
+      },
+      {
+        "q": "Why doesn’t Pine click when I try to answer from Elm?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "In one word, which desk clicks when the Pine key is pressed?",
+        "traffic": "challenge",
+        "change": "format",
+        "state": "current"
+      },
+      {
+        "q": "What sound do the original instruments behind the glass make?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      }
+    ]
+  }
+]

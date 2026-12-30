@@ -1,0 +1,14 @@
+ridge01 YN AFFA
+ridge02 YN PAFR
+ridge03 YY BBFA # The dispatcher receives the radio call. "To the instrument shop" gives a destination, not a sender.
+ridge04 YN FFAA
+ridge05 YY FABF
+ridge06 NY MBFB
+ridge07 YY AFBF
+ridge08 YY FBFA
+ridge09 NY FBFB # "It" needs the valley leaflet as an antecedent and cannot identify it.
+ridge10 YN FAFF # A omits the signature and does not state what the battery sample lacks.
+ridge11 YY BAAR # Open deck only rules out the heated cabin.
+ridge12 YN DFAA # A directly excludes uphill lookup.
+ridge13 NY XFFX # A works unchanged for raising the scoop despite being wrong for the blades.
+ridge14 YY ABFF

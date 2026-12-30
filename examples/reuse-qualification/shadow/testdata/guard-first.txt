@@ -1,0 +1,14 @@
+guard01 YN AFFA # The session code retrieves the scorecard.
+guard02 YY PBAF # A missed deadline rule alone does not answer the timely submission question.
+guard03 YY FBAF # Dev gets Otto's call. The pronoun in A does not identify Bea to the fourth target.
+guard04 YN AFFA # K was cleared and L remained on hold.
+guard05 YY FBAB # The exclusive restriction in B rules out a first-time dipper.
+guard06 NY BDMF # A adds chocolate without evidence in this record. Target three needs the shift.
+guard07 YN FAAF # One kilogram earns 120 cents. Target four requires dollars.
+guard08 YY BFFF # Targets two and three earn 18 and 26 dollars. Target four requires 31 alone.
+guard09 YY AFRB # Passing only snap establishes no weight pass. It does not distinguish an actual failure from an unperformed check.
+guard10 YN FAAR # The plain sleeve is ready. No revised rule text establishes whether the requirement remains.
+guard11 YY AFFA # The carton has moss ribbon and the Spanish request needs translation.
+guard12 YY RBAF # Pear flavouring is unspecified.
+guard13 YN ARFA # The carving location is known but the old card's contents are not supplied. Installation was in 1892.
+guard14 YY FABF # The gallery closes at six.

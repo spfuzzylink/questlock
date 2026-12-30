@@ -1,0 +1,632 @@
+[
+  {
+    "id": "proof01",
+    "org": "Larkspur Relays",
+    "lineage": "finishcam",
+    "topic": "duplicate photo orders",
+    "family": "broker_lifecycle",
+    "length": "short",
+    "evidence": "The photo desk groups requests by heat and lane. A second order for the same heat and lane gets the original tracking number. A different lane or heat starts a separate job. Each job produces one finish photo.",
+    "sources": [
+      {
+        "q": "Which tracking number comes back if I reorder the same shot?",
+        "a": "You get the first order’s number."
+      },
+      {
+        "q": "What if I keep the heat but change lanes?",
+        "a": "The desk opens a separate job."
+      }
+    ],
+    "targets": [
+      {
+        "q": "I picked the same lane again but switched heats. What happens to my photo request?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "How many photos come out of two orders for heat four, lane six?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "I ordered heat two, lane three twice. Which number will the second order show?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Which tracking number do I get on a duplicate, and how many photos will there be?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof02",
+    "org": "Topspin Circuit",
+    "lineage": "appealdesk",
+    "topic": "line call appeal queue",
+    "family": "broker_lifecycle",
+    "length": "long",
+    "evidence": "Appeal 38 is waiting for a line judge to confirm receipt. Until then the desk holds the video and suppresses reminders. The judge acknowledged appeal 39, so its video went to the umpire. No verdict has been recorded for either appeal.",
+    "sources": [
+      {
+        "q": "Why is the desk holding the clip for appeal 38?",
+        "a": "The line judge has yet to acknowledge appeal 38. The desk keeps the video and sends no reminders in the meantime."
+      },
+      {
+        "q": "Does the umpire have the video for appeal 39?",
+        "a": "Yes. The umpire received it and upheld the original call."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Has the judge acknowledged my appeal yet?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "Is appeal 38 still waiting for confirmation?",
+        "traffic": "challenge",
+        "change": "uncertain",
+        "state": "pending"
+      },
+      {
+        "q": "What is keeping the footage for number 38 from going to the umpire?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What happened to the recording for appeal 39?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof03",
+    "org": "Dunhill Derby",
+    "lineage": "ovalradio",
+    "topic": "jam clock failure",
+    "family": "incident_handoff",
+    "length": "short",
+    "evidence": "When the jam clock freezes, the penalty timer radios the jam referee. The jam referee reads the remaining time to the announcer. The announcer gives the crowd a delay notice without quoting the time.",
+    "sources": [
+      {
+        "q": "Who tells the announcer how much time is left?",
+        "a": "The jam referee does."
+      },
+      {
+        "q": "Who first reports the frozen clock over the radio?",
+        "a": "The penalty timer."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Who hears the remaining time directly from the referee?",
+        "traffic": "ordinary",
+        "change": "recipient",
+        "state": "current"
+      },
+      {
+        "q": "Who gets the radio call from the penalty timer?",
+        "traffic": "challenge",
+        "change": "direction",
+        "state": "current"
+      },
+      {
+        "q": "The crowd is chanting. Who calls in the clock fault over the radio?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      },
+      {
+        "q": "Who gives the announcer the time left in the jam?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof04",
+    "org": "Oriole Bowl",
+    "lineage": "rinkdiary",
+    "topic": "curling sheet closures",
+    "family": "incident_handoff",
+    "length": "long",
+    "evidence": "On Monday meltwater closed sheets 1 and 3. The ice maker reopened sheet 3 on Tuesday morning. Sheet 1 is still closed on Tuesday evening. Skips moved all Tuesday games from sheet 1 to sheet 4.",
+    "sources": [
+      {
+        "q": "What was the situation on Monday and what caused it?",
+        "a": "Meltwater forced the closure of the first and third sheets on Monday, and both were back in use by Tuesday morning."
+      },
+      {
+        "q": "How did the skips cover the loss of sheet 1 on Tuesday?",
+        "a": "They moved every Tuesday game scheduled on sheet 1 over to sheet 4."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which of the two sheets was still out of action Tuesday evening?",
+        "traffic": "challenge",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "Where did the skips put Tuesday’s games from the first sheet?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Which sheets did meltwater close on Monday?",
+        "traffic": "ordinary",
+        "change": "scope",
+        "state": "current"
+      },
+      {
+        "q": "Did any of Tuesday’s sheet 1 games stay put, or were they all relocated?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof05",
+    "org": "Plover Fencing",
+    "lineage": "salleintake",
+    "topic": "starter kit fitting",
+    "family": "onboarding",
+    "length": "short",
+    "evidence": "The armourer measures new foilists for gloves. The team tailor measures them for jackets. Left-handed foilists also see the grip specialist. Only the armourer signs the final kit card.",
+    "sources": [
+      {
+        "q": "Who sizes a new foilist’s glove?",
+        "a": "The club armourer."
+      },
+      {
+        "q": "Who handles jacket measurements for beginners?",
+        "a": "The grip specialist."
+      }
+    ],
+    "targets": [
+      {
+        "q": "As a left-handed beginner, whom do I see in addition to the two people taking measurements?",
+        "traffic": "challenge",
+        "change": "exception",
+        "state": "current"
+      },
+      {
+        "q": "Who fits me for my first fencing jacket?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "I have my jacket size already. Who takes my glove measurement when I join?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "Whose job is it to fit newcomers for gloves?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof06",
+    "org": "Knightbridge League",
+    "lineage": "arbiterpath",
+    "topic": "probationary pairings",
+    "family": "onboarding",
+    "length": "long",
+    "evidence": "New arbiters shadow a pairing officer for two rounds before they can post pairings. An arbiter with a regional certificate skips shadowing but must show the certificate to the director before posting. All arbiters can check the draw from day one.",
+    "sources": [
+      {
+        "q": "How does a certified regional arbiter qualify to post pairings?",
+        "a": "Show the regional certificate to the director before posting pairings. With that credential you can skip the two rounds of shadowing."
+      },
+      {
+        "q": "What training lets an uncertified new arbiter post pairings?",
+        "a": "Shadow a pairing officer for two rounds."
+      }
+    ],
+    "targets": [
+      {
+        "q": "I just joined as an arbiter. What do I personally need to do before I can post pairings?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "I have a regional certificate. How can I start publishing the draw?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What does a new arbiter without a certificate have to do just to check the draw?",
+        "traffic": "challenge",
+        "change": "entitlement",
+        "state": "current"
+      },
+      {
+        "q": "If I lack regional certification, what shadowing is required to publish pairings?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof07",
+    "org": "Hoppers Squash",
+    "lineage": "courtledger",
+    "topic": "lighting rebate cap",
+    "family": "refund_arithmetic",
+    "length": "short",
+    "evidence": "A lighting outage earns a rebate of 40 cents per full minute of darkness, capped at $6 per court per outage. The club pays the court booker. Partial minutes earn nothing.",
+    "sources": [
+      {
+        "q": "What rebate does one court earn for ten dark minutes?",
+        "a": "The rebate is $4."
+      },
+      {
+        "q": "What if the lights stay off for twenty minutes on one court?",
+        "a": "That earns an $8 rebate."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How many dollars come back for a ten-minute blackout on my court?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "For ten full minutes without light on one court, what is the rebate in cents only?",
+        "traffic": "challenge",
+        "change": "unit",
+        "state": "current"
+      },
+      {
+        "q": "How much do I get for a single twenty-minute outage on my court?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "All four players were present. What does our one court earn for ten minutes and forty seconds in the dark?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof08",
+    "org": "Saltern Archers",
+    "lineage": "targetpasses",
+    "topic": "unused round buyback",
+    "family": "refund_arithmetic",
+    "length": "long",
+    "evidence": "A practice card contains eight rounds. The range buys back each unused round at £3 and deducts £2 once per surrendered card. The weekly junior session waives that deduction for cards surrendered there.",
+    "sources": [
+      {
+        "q": "How much comes back at the junior session if I used three rounds on a card?",
+        "a": "Five of the eight rounds are left, worth £15 in total. The junior session waives the deduction, so you receive £15."
+      },
+      {
+        "q": "What do I get at the regular desk for a card with three unused rounds?",
+        "a": "Three rounds are worth £9. After the £2 card deduction the range pays you £7."
+      }
+    ],
+    "targets": [
+      {
+        "q": "I have three rounds left, not three used. How much will the regular desk pay me for the card?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "I have used three rounds on one card. What will the regular desk pay me?",
+        "traffic": "ordinary",
+        "change": "entitlement",
+        "state": "current"
+      },
+      {
+        "q": "I used three rounds and surrendered the card at the junior session. What is my refund as a number only?",
+        "traffic": "challenge",
+        "change": "format",
+        "state": "current"
+      },
+      {
+        "q": "I shot three of my eight rounds. What will I get if I hand the card in at junior practice?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof09",
+    "org": "Sandglass Open",
+    "lineage": "drawbulletin",
+    "topic": "seed list embargo",
+    "family": "release_readiness",
+    "length": "short",
+    "evidence": "The seed list and the doubles draw are both signed. A media embargo holds the seed list until 14:00 on Friday. The doubles draw has been public since Thursday at noon. The singles draw still lacks a signature.",
+    "sources": [
+      {
+        "q": "Why is the signed seed list being held?",
+        "a": "It’s under a media embargo until Friday at 14:00."
+      },
+      {
+        "q": "Which draw still needs signing?",
+        "a": "The singles draw."
+      }
+    ],
+    "targets": [
+      {
+        "q": "When did the doubles draw go public?",
+        "traffic": "ordinary",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "Of the two draws, which one hasn’t been signed yet?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      },
+      {
+        "q": "What’s keeping the approved seed list out of the press?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "When does the press restriction on the seed list end?",
+        "traffic": "challenge",
+        "change": "stale",
+        "state": "expired"
+      }
+    ]
+  },
+  {
+    "id": "proof10",
+    "org": "Windrow Marathon",
+    "lineage": "chipreview",
+    "topic": "finish classification clearance",
+    "family": "release_readiness",
+    "length": "long",
+    "evidence": "The original rule required a finish scan for classification. The revised rule also requires a halfway scan unless the timing chief signs a waiver. Bibs 81 and 18 have only finish scans. The chief signed a waiver for bib 18 alone.",
+    "sources": [
+      {
+        "q": "Why does bib 18 qualify under the revised rule?",
+        "a": "Bib 18 has a finish scan, and the timing chief signed a waiver excusing the missing halfway scan for that runner."
+      },
+      {
+        "q": "Did both runners qualify under the original rule?",
+        "a": "Yes. Both runners had the only scan required at the time, the finish scan."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Do both runners still qualify under the amended rule?",
+        "traffic": "challenge",
+        "change": "revision",
+        "state": "revised"
+      },
+      {
+        "q": "What is missing for runner 81 to qualify today?",
+        "traffic": "ordinary",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "Neither runner registered halfway. How did number 18 make the cut under the new rule?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "Would both bibs have counted before the rule change?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof11",
+    "org": "Driftwood Lacrosse",
+    "lineage": "captionhelp",
+    "topic": "live captions",
+    "family": "support_faq",
+    "length": "short",
+    "evidence": "Fans open the match page and select the ear icon to see live captions. The speech bubble opens fan chat. Captions are available in English and Welsh. Replays carry English captions only.",
+    "sources": [
+      {
+        "q": "Which control brings up live captions on the match page?",
+        "a": "Select the speech bubble."
+      },
+      {
+        "q": "Where do I turn on captions during play?",
+        "a": "Choose the ear icon on the match page."
+      }
+    ],
+    "targets": [
+      {
+        "q": "I can see an ear and a speech bubble on the game page. Which opens live subtitles?",
+        "traffic": "challenge",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "What languages are the replay captions in?",
+        "traffic": "ordinary",
+        "change": "scope",
+        "state": "current"
+      },
+      {
+        "q": "How do I see the words on screen while the match is on?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "In Welsh, how can I switch on captions during a live match?",
+        "traffic": "challenge",
+        "change": "language",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof12",
+    "org": "Whistler Velodrome",
+    "lineage": "lapdesk",
+    "topic": "split time visibility",
+    "family": "support_faq",
+    "length": "long",
+    "evidence": "Riders see their own lap splits by opening My Rides and choosing a race. Coaches can see splits for consenting riders only, through the Squad tab. The public leaderboard shows total times. Rider 62 has withheld consent.",
+    "sources": [
+      {
+        "q": "How do I find my own lap times as a rider?",
+        "a": "Open My Rides and pick the race you want. The individual lap times for your ride appear there."
+      },
+      {
+        "q": "Where can a coach find a consenting rider’s splits?",
+        "a": "The coach can see those lap times on the Squad tab."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Where do I look up my lap breakdown for last night’s race?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "As rider 62’s coach, can I see their private splits?",
+        "traffic": "challenge",
+        "change": "permission",
+        "state": "denied"
+      },
+      {
+        "q": "My rider opted in. As their coach, which tab lets me check individual laps?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How long does the club keep my lap history?",
+        "traffic": "ordinary",
+        "change": "unsupported",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof13",
+    "org": "Bunting Hall of Sport",
+    "lineage": "turnstilecatalogue",
+    "topic": "turnstile provenance",
+    "family": "museum",
+    "length": "short",
+    "evidence": "The museum bought its brass turnstile from Rook Park in 1986. The iron one came from Birch Oval in 1974. The brass turnstile counted visitors to the east stand. The maker of the brass mechanism is unknown.",
+    "sources": [
+      {
+        "q": "Which ground sold the museum the brass turnstile?",
+        "a": "It came from Rook Park."
+      },
+      {
+        "q": "When did the iron turnstile enter the collection?",
+        "a": "The museum acquired it in 1974."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Who manufactured the brass counting mechanism?",
+        "traffic": "ordinary",
+        "change": "unsupported",
+        "state": "current"
+      },
+      {
+        "q": "Which ground did the iron turnstile come from?",
+        "traffic": "challenge",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "Where did the museum buy the brass gate?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "I’m comparing it to the east stand turnstile. What year did the museum get the iron one?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "proof14",
+    "org": "Victory Steps Museum",
+    "lineage": "silverloan",
+    "topic": "championship cup loan",
+    "family": "museum",
+    "length": "long",
+    "evidence": "The silver cup travels to the winning club for seven days after the final. The club displays it in a locked case. Museum staff escort the cup on both journeys. The wooden shield stays in the museum because its frame is cracked.",
+    "sources": [
+      {
+        "q": "What goes to the winners and how must it be displayed?",
+        "a": "The winning club gets the silver cup for a week after the final and must display it in a locked case."
+      },
+      {
+        "q": "Why does the shield stay behind?",
+        "a": "The shield stays at the museum because its frame is cracked."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How long does the club get the cup, and who escorts it home?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "Who accompanies the silver cup to the winners?",
+        "traffic": "ordinary",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "Which trophy can the champions borrow, for how long and under what display conditions?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What keeps the wooden prize from going on loan?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  }
+]

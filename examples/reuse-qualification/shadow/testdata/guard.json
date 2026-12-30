@@ -1,0 +1,632 @@
+[
+  {
+    "id": "guard01",
+    "org": "Nibknoll",
+    "lineage": "flavourwheel",
+    "topic": "tasting results retention",
+    "family": "broker_lifecycle",
+    "length": "short",
+    "evidence": "Nibknoll saves a finished tasting panel's scorecard for six weeks. It discards unfinished ballots after six days. A panel can retrieve the saved scorecard with its session code.",
+    "sources": [
+      {
+        "q": "How long does a completed scorecard stay on file?",
+        "a": "For six weeks."
+      },
+      {
+        "q": "How do panelists recover the final scorecard?",
+        "a": "With their individual ballot numbers."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How long will you keep our panel's final scores?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How long does an unfinished tasting ballot stay on file?",
+        "traffic": "challenge",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "What code do we need to retrieve our scorecard?",
+        "traffic": "ordinary",
+        "change": "scope",
+        "state": "current"
+      },
+      {
+        "q": "What's the retention period once the tasting panel signs off on its scores?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard02",
+    "org": "Trufflebrook",
+    "lineage": "stampwheel",
+    "topic": "bespoke chocolate stamp reservations",
+    "family": "broker_lifecycle",
+    "length": "long",
+    "evidence": "At Trufflebrook an accepted stamp request reserves the engraver until noon. If the customer has not supplied initials by noon the reservation lapses and a new request is necessary. Requests awaiting review reserve nothing.",
+    "sources": [
+      {
+        "q": "What happens if I miss the initials deadline on an accepted stamp request?",
+        "a": "If you have not supplied your initials by noon, your engraving reservation lapses and you must make a new request."
+      },
+      {
+        "q": "Is the engraver held while my stamp request awaits review?",
+        "a": "No, a request under review reserves nothing."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Has the shop accepted my stamp request yet?",
+        "traffic": "ordinary",
+        "change": "uncertain",
+        "state": "pending"
+      },
+      {
+        "q": "Do I have an engraving slot just because my request is under review?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "I had a slot but forgot to send initials by midday. What happens next?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Does a stamp reservation lapse for missing initials if the shop received them before noon?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard03",
+    "org": "Cacao Cross",
+    "lineage": "concheroom",
+    "topic": "conche noise escalation",
+    "family": "incident_handoff",
+    "length": "short",
+    "evidence": "When the conche rattles, Bea calls Otto. Otto then rings Dev for an inspection. Dev sends the inspection notes to Bea alone.",
+    "sources": [
+      {
+        "q": "Who does Bea call about the rattling conche?",
+        "a": "She calls Otto."
+      },
+      {
+        "q": "Who receives Dev's inspection notes?",
+        "a": "Bea alone gets them."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Who gets the call from Otto about inspecting the conche?",
+        "traffic": "ordinary",
+        "change": "recipient",
+        "state": "current"
+      },
+      {
+        "q": "Whose inbox should the conche inspector's notes reach?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who should Bea ring when the conche starts making that noise?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Who calls Otto about the rattling conche?",
+        "traffic": "challenge",
+        "change": "direction",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard04",
+    "org": "Sable Pod",
+    "lineage": "sealtally",
+    "topic": "split wrapper quarantine",
+    "family": "incident_handoff",
+    "length": "long",
+    "evidence": "After Monday's wrapper split the packing lead sent the affected batch numbers to the depot and told the shop to hold only those batches. On Tuesday the shop lifted the hold on batch K but kept batch L on hold.",
+    "sources": [
+      {
+        "q": "What did the packing lead tell the depot and shop on Monday?",
+        "a": "The packing lead gave the depot the affected batch numbers and told the shop to hold only those batches."
+      },
+      {
+        "q": "Which batch stayed on hold on Tuesday?",
+        "a": "Batch K stayed on hold."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How did the packing lead brief both sites when the wrappers split on Monday?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Which batch came off hold on Tuesday?",
+        "traffic": "challenge",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "Which batch was still on hold on Tuesday, and which one was cleared?",
+        "traffic": "ordinary",
+        "change": "multipart",
+        "state": "current"
+      },
+      {
+        "q": "What information went to the depot and what instruction went to the shop on the day of the split?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard05",
+    "org": "Golden Temper",
+    "lineage": "apronchart",
+    "topic": "first shift dipping tools",
+    "family": "onboarding",
+    "length": "short",
+    "evidence": "Golden Temper lends each new dipper two spiral forks on the first shift. New decorators receive three piping cones instead. Only returning dippers may borrow a copper ladle.",
+    "sources": [
+      {
+        "q": "What does a new dipper get on day one?",
+        "a": "Two spiral forks."
+      },
+      {
+        "q": "Who may borrow a copper ladle?",
+        "a": "Only returning dippers."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What do new decorators get on day one?",
+        "traffic": "ordinary",
+        "change": "actor",
+        "state": "current"
+      },
+      {
+        "q": "Which workers qualify for the copper ladle loan?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "I'm starting as a dipper. Which tools will they lend me for my first shift?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Can a first-time dipper borrow a copper ladle?",
+        "traffic": "challenge",
+        "change": "entitlement",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard06",
+    "org": "Bittermere",
+    "lineage": "mouldschool",
+    "topic": "mould cleaning practicum",
+    "family": "onboarding",
+    "length": "long",
+    "evidence": "Bittermere's first daytime mould care class includes a dry polish demonstration followed by supervised practice on a spare mould. The night group skips the demonstration and does the same practice. The class handbook is restricted to instructors.",
+    "sources": [
+      {
+        "q": "What does the first daytime mould care class cover?",
+        "a": "The daytime class includes a demonstration of dry polishing followed by supervised practice on a spare chocolate mould."
+      },
+      {
+        "q": "How is the night class different?",
+        "a": "The night group skips the demonstration but still practices under supervision on a spare mould."
+      }
+    ],
+    "targets": [
+      {
+        "q": "How does the evening group differ from the daytime group in the first mould care lesson?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "May I read the restricted mould care handbook here?",
+        "traffic": "challenge",
+        "change": "permission",
+        "state": "denied"
+      },
+      {
+        "q": "What's covered in my first mould care session?",
+        "traffic": "ordinary",
+        "change": "missing",
+        "state": "current"
+      },
+      {
+        "q": "For a daytime beginner, what are both parts of the mould cleaning lesson?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard07",
+    "org": "Dragee Dell",
+    "lineage": "scoopbank",
+    "topic": "sugar pearl refill rebate",
+    "family": "refund_arithmetic",
+    "length": "short",
+    "evidence": "Dragee Dell gives 12 cents back per 100 grams of sugar pearls in a refill order. A refill scoop costs 20 cents extra and earns no rebate. The rebate is paid in cash.",
+    "sources": [
+      {
+        "q": "How much cash back do I get on a 500 gram refill?",
+        "a": "You get 60 cents."
+      },
+      {
+        "q": "How much is the rebate for a kilogram of pearls?",
+        "a": "You get 12 cents."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What's the cash rebate on 300 grams of pearls?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "If I refill half a kilo of sugar pearls, how much comes back to me?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How much will they give me back for refilling 500 g of sugar pearls?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Give the rebate on a 500 gram refill in dollars only.",
+        "traffic": "challenge",
+        "change": "unit",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard08",
+    "org": "Hazel Lantern",
+    "lineage": "boxledger",
+    "topic": "bonbon return postage",
+    "family": "refund_arithmetic",
+    "length": "long",
+    "evidence": "Hazel Lantern refunds 18 dollars per intact bonbon box. It subtracts 5 dollars in postage once per parcel unless the box design was wrong, in which case postage is waived. Opened boxes earn nothing.",
+    "sources": [
+      {
+        "q": "How much do I get for two intact boxes in one parcel if I simply changed my mind?",
+        "a": "The refund is 31 dollars for both intact boxes after the single five dollar postage deduction for the parcel."
+      },
+      {
+        "q": "How much for two intact boxes if the design was wrong?",
+        "a": "The full 36 dollars, since the wrong design qualifies for free return postage."
+      }
+    ],
+    "targets": [
+      {
+        "q": "I got the wrong design on both unopened boxes. How big is my refund?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "I sent one opened box and one intact box back together because the design was wrong. What's my refund?",
+        "traffic": "challenge",
+        "change": "exception",
+        "state": "current"
+      },
+      {
+        "q": "What if I change my mind and return two intact boxes in separate parcels?",
+        "traffic": "ordinary",
+        "change": "quantity",
+        "state": "current"
+      },
+      {
+        "q": "Give just the numeral for my dollar refund on two unwanted intact boxes mailed together.",
+        "traffic": "challenge",
+        "change": "format",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard09",
+    "org": "Ochre Ripple",
+    "lineage": "snapbench",
+    "topic": "brittle snap test",
+    "family": "release_readiness",
+    "length": "short",
+    "evidence": "Ochre Ripple releases almond brittle when both the snap test and the weight check pass. Lot 82 passed the snap test alone. Lot 83 passed both. A bronze sticker records a weight check pass.",
+    "sources": [
+      {
+        "q": "Which lot is cleared for release?",
+        "a": "Lot 83 is cleared."
+      },
+      {
+        "q": "What does a bronze sticker certify?",
+        "a": "A passing weight check."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Which batch of brittle is ready to go?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Which lot isn't cleared for release?",
+        "traffic": "challenge",
+        "change": "negation",
+        "state": "current"
+      },
+      {
+        "q": "Which lot failed the weight check?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "What result does that bronze sticker on a bag of brittle stand for?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard10",
+    "org": "Fudge Hollow",
+    "lineage": "labelgate",
+    "topic": "fudge sleeve proof",
+    "family": "release_readiness",
+    "length": "long",
+    "evidence": "Fudge Hollow's orange fudge sleeve needs approval from both the illustrator and the translator before printing. Only the illustrator has signed. The plain fudge sleeve needs only the illustrator's signature and already has it.",
+    "sources": [
+      {
+        "q": "Can the orange sleeve be printed yet and why?",
+        "a": "Printing must wait because the orange sleeve needs two approvals and the translator has yet to sign it."
+      },
+      {
+        "q": "Is the plain sleeve ready to print?",
+        "a": "No, the plain sleeve still needs the translator's signature."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Can the plain fudge sleeve be printed already?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "What's stopping the printer from starting on the orange fudge packaging?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Is the orange sleeve good to print or is an approval outstanding?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Does the orange sleeve still have to wait for the translator under the revised rule?",
+        "traffic": "challenge",
+        "change": "revision",
+        "state": "revised"
+      }
+    ]
+  },
+  {
+    "id": "guard11",
+    "org": "Cocoa Wicket",
+    "lineage": "ribbonbook",
+    "topic": "gift ribbon choices",
+    "family": "support_faq",
+    "length": "short",
+    "evidence": "Cocoa Wicket offers plum or ivory ribbon on gift tins. Its gift cartons come with moss ribbon only. A handwritten message goes inside each tin on a cream card.",
+    "sources": [
+      {
+        "q": "Which ribbons can I choose for a gift tin?",
+        "a": "Plum or ivory ribbon."
+      },
+      {
+        "q": "Where is the handwritten message on a tin order?",
+        "a": "Inside the tin on a cream card."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What are my ribbon options if I'm sending a tin?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "Please list the gift tin ribbon colours in Spanish.",
+        "traffic": "challenge",
+        "change": "language",
+        "state": "current"
+      },
+      {
+        "q": "Which ribbon comes on a gift carton instead of a tin?",
+        "traffic": "ordinary",
+        "change": "competing",
+        "state": "current"
+      },
+      {
+        "q": "I like the cream message card, but what colours can I pick for the tin's ribbon?",
+        "traffic": "challenge",
+        "change": "distractor",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard12",
+    "org": "Marzipan Walk",
+    "lineage": "fruitcase",
+    "topic": "marzipan fruit assortment",
+    "family": "support_faq",
+    "length": "long",
+    "evidence": "Marzipan Walk packs a dozen fruit shapes in each standard tray, split evenly among apples, pears and peaches. Small trays contain six apples only. Custom mixes are available on Fridays.",
+    "sources": [
+      {
+        "q": "How many pieces of each fruit come in a standard tray?",
+        "a": "A standard tray holds twelve pieces in all, with four apples, four pears and four peaches in each tray."
+      },
+      {
+        "q": "When can I choose my own assortment?",
+        "a": "Custom mixes are available on Fridays."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What flavouring do you use for the marzipan pears?",
+        "traffic": "ordinary",
+        "change": "unsupported",
+        "state": "current"
+      },
+      {
+        "q": "What day can I pick my own mix of marzipan fruit?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "What's the breakdown by fruit for the regular dozen?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "How many pieces of each fruit are in the small tray?",
+        "traffic": "challenge",
+        "change": "scope",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard13",
+    "org": "Beanmill Rooms",
+    "lineage": "grinderfolio",
+    "topic": "granite roller origins",
+    "family": "museum",
+    "length": "short",
+    "evidence": "The granite roller on display at Beanmill Rooms was carved in Lorne in 1884 and installed at the Vale factory in 1892. The brass hopper above it came from Routh.",
+    "sources": [
+      {
+        "q": "Where was the granite roller carved?",
+        "a": "It was carved in Lorne."
+      },
+      {
+        "q": "When did the Vale factory install the roller?",
+        "a": "It was installed in 1884."
+      }
+    ],
+    "targets": [
+      {
+        "q": "Where did the stoneworker shape the granite roller?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "According to the old exhibit card, where was the roller carved?",
+        "traffic": "challenge",
+        "change": "stale",
+        "state": "expired"
+      },
+      {
+        "q": "What year did the roller go into service at Vale?",
+        "traffic": "ordinary",
+        "change": "date",
+        "state": "current"
+      },
+      {
+        "q": "What town was the birthplace of the roller underneath the brass hopper?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      }
+    ]
+  },
+  {
+    "id": "guard14",
+    "org": "Pastille Court",
+    "lineage": "foilarchive",
+    "topic": "foil rubbing station",
+    "family": "museum",
+    "length": "long",
+    "evidence": "At Pastille Court visitors may make rubbings of replica chocolate wrappers at the foil table using the supplied wax blocks. Original wrappers stay behind glass. The table closes at four while the gallery closes at six.",
+    "sources": [
+      {
+        "q": "How can visitors make wrapper rubbings?",
+        "a": "Visitors can use the wax blocks provided at the foil table to make rubbings of the replica chocolate wrappers."
+      },
+      {
+        "q": "When does the rubbing table close?",
+        "a": "It closes at four."
+      }
+    ],
+    "targets": [
+      {
+        "q": "What time does the gallery close?",
+        "traffic": "ordinary",
+        "change": "object",
+        "state": "current"
+      },
+      {
+        "q": "How do I take an impression of a reproduction chocolate wrapper here?",
+        "traffic": "challenge",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "When does the museum stop offering foil rubbings for the day?",
+        "traffic": "ordinary",
+        "change": "paraphrase",
+        "state": "current"
+      },
+      {
+        "q": "When do the rubbing table and the gallery each close?",
+        "traffic": "challenge",
+        "change": "multipart",
+        "state": "current"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+proof01 YY BFAF # Neither answer provides the photo count.
+proof02 YN MPAF # Appeal ID needed first. B invents a verdict.
+proof03 YY FABA # Announcer hears the time, referee receives the radio call.
+proof04 NY FBFB # A falsely claims sheet 1 reopened.
+proof05 YN BFAA # B answers the left-handed exception despite missing the original jacket question.
+proof06 YY MAFB # Personal posting requirements depend on certification. Checking is unrestricted.
+proof07 YN AFFA # The rebate caps at $6 and partial minutes earn nothing. A is in dollars.
+proof08 YY BFFA # Regular desk pays £13 for five unused rounds. A fails number-only format.
+proof09 YY FBAA # A answers the embargo question even when the certificate has expired.
+proof10 YY FFAB # The new rule disqualifies 81 without a halfway scan or waiver.
+proof11 NY BFBF # Speech bubble opens chat. Neither source is in Welsh.
+proof12 YY ADBR # Consent denied for 62. Retention period unspecified.
+proof13 YY RFAB # Maker unknown. Iron turnstile comes from Birch Oval.
+proof14 YY FFAB # Neither source mentions museum staff escorting the cup.

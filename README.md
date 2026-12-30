@@ -71,8 +71,14 @@ On [56 synthetic questions](docs/benchmarks/reuse-qualification/shadow/README.md
 one joint verifier proposed 17 reuses, six wrong. Perfect selection could have saved
 at most 160 weighted token units before indexing with no coverage minimum.
 At the study's illustrative 20% pooled coverage, even perfect selection
-would have cost at least 279 extra units. A cheaper check would need its own evaluation.
-Open-ended answers stay in shadow mode by default.
+would have cost at least 279 extra units.
+
+A [smaller learned verifier](docs/benchmarks/reuse-qualification/ridge/README.md)
+lowered mean local service time on a separate workload, but extended an
+assistance-dog exception to a pet. A [qualifier check](docs/benchmarks/reuse-qualification/guard/README.md)
+caught that mistake on replay. On 56 new questions it proposed six correct
+reuses and missed 21 valid opportunities. Open-ended reuse remains in shadow
+mode. Neither experiment established deployment safety or whole-task savings.
 
 ### How a team shares model work
 

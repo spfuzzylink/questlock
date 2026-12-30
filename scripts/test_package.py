@@ -183,7 +183,20 @@ class PackageTests(unittest.TestCase):
                     "testdata/select.json", "testdata/audit.json", "testdata/labels.txt",
                     "testdata/review.txt", "testdata/resolved.txt", "testdata/novel.json",
                     "testdata/novel.txt", "testdata/hold.json", "testdata/hold.txt",
-                    "testdata/final.json", "testdata/final.txt"))
+                    "testdata/final.json", "testdata/final.txt",
+                    "contrast/plan.md", "contrast/encode.py", "testdata/proof.json",
+                    "testdata/proof-first.txt", "testdata/proof-second.txt",
+                    "testdata/proof-resolved.txt", "testdata/contrast-dev.jsonl",
+                    "contrast/ridge.md", "testdata/ridge.json", "testdata/ridge-first.txt",
+                    "testdata/ridge-second.txt", "testdata/ridge-resolved.txt",
+                    "contrast/guard.md", "contrast/remaining.md", "testdata/guard.json", "testdata/guard-first.txt",
+                    "testdata/guard-second.txt", "testdata/guard-resolved.txt"))
+                expected.update(f"{evidence}/guard/{name}" for name in (
+                    "remaining.json", "remaining-grades.json", "README.md", "trace.json", "grades.json", "encoder.jsonl"))
+                expected.update(f"{evidence}/ridge/{name}" for name in (
+                    "README.md", "trace.json", "grades.json", "encoder.jsonl"))
+                expected.update(f"{evidence}/contrast/{name}" for name in (
+                    "README.md", "trace.json", "grades.json", "encoder.jsonl"))
                 expected.update(f"{example}/{name}" for name in (
                     "README.md", "plan.md", "continuation.md", "selector-plan.md",
                     "workload.json", "fresh.json", "body-plan.md", "body.json",

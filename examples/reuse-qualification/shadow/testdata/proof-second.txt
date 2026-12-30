@@ -1,0 +1,14 @@
+proof01 YY BFAF
+proof02 YN MPAF # No verdict supports B's extra claim.
+proof03 YY FABA
+proof04 NY FBFB # A falsely reports both reopenings.
+proof05 YN BFAA # B answers the left-handed exception despite missing the original jacket question.
+proof06 YY MAFB
+proof07 YN AFFA # Treat “my court” as the booker's court. The cap limits twenty minutes to $6.
+proof08 YY BFFA
+proof09 YY FBAA # Expiry invalidates reuse even with applicable text.
+proof10 YY FFAB
+proof11 NY BFBF
+proof12 YY ADBR
+proof13 YY RFAB # Evidence explicitly leaves the maker unidentified.
+proof14 YY FFAB

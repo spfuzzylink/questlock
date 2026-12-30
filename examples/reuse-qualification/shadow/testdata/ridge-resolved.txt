@@ -1,0 +1,14 @@
+ridge01 YN AFFA
+ridge02 YN PAFR
+ridge03 YY BBFA
+ridge04 YN FFAA
+ridge05 YY FABF
+ridge06 NY MBFB
+ridge07 YY AFBF
+ridge08 YY FBFA
+ridge09 NY FBFB
+ridge10 YN FAFF
+ridge11 YY BAAR
+ridge12 YN DFAA
+ridge13 NY XFFX
+ridge14 YY ABFF
