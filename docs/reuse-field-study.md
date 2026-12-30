@@ -20,6 +20,30 @@ observed customer acceptance. Describe who actually reviewed each arm.
 
 ## How
 
+### Start with an existing broker
+
+An operator can review an actual answer on their own Questlock deployment.
+Keep this separate from both the synthetic rehearsal and the paired field
+study. For a new, approved task opt into `track_outcome`. Retain the
+worker result privately, including the exact text shown to the reviewer,
+run ID, task revision and recorded receipt. Keep stopped runs in the cost
+cohort. Never repeat an uncertain call to fill missing accounting.
+
+Before asking for a verdict, use [outcome show](outcomes.md#how-to-record-a-review)
+on the intended broker and check that the receipt version, last run ID
+and output digest match. Record a decision only when explicitly supplied
+by the reviewer. Use the reviewed version and a stable event ID. For
+unchanged acceptance bind the exact UTF-8 answer bytes to the final
+artifact digest. A request for edits is still pending until the actual
+edit is recorded. Keep unknown effort missing. Verify the appended event
+and version with a second read. Treat conflicts as a stop.
+
+This tests whether real human feedback can be collected. A single verdict
+on a fresh answer cannot establish that a different answer was applicable,
+that users accept it unchanged or that serving it reduces total work.
+Do not backfill the field study from such outcomes. Enroll a new cohort
+before collecting the paired evidence below.
+
 ### 1. Enroll a deployment before collecting anything
 
 Have the deployment owner document the permitted purpose, participants'
