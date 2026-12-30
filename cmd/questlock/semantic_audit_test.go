@@ -77,3 +77,29 @@ func TestAuditCLIIndependentSample(t *testing.T) {
 		t.Fatal(err, r)
 	}
 }
+
+func TestAuditCLIBounds(t *testing.T) {
+	p := auditExample()
+	p.Groups = append(p.Groups, "empty")
+	p.Rows = p.Rows[:1]
+	for _, wrong := range []bool{false, true} {
+		if wrong {
+			p.Rows[0].Action = "B"
+		}
+		data, err := json.Marshal(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var out bytes.Buffer
+		if err = semanticAudit([]string{"--input", "-"}, bytes.NewReader(data), &out, io.Discard); err != nil {
+			t.Fatal(err)
+		}
+		text := out.String()
+		if !strings.Contains(text, "representative, independent first observations") ||
+			!strings.Contains(text, "empty • 0 proposals on first cluster observations • zero-error bound unavailable • savings bound unavailable") ||
+			strings.Contains(text, "error upper bound 97.5%") == wrong ||
+			!strings.Contains(text, "savings lower bound -") || !strings.Contains(text, "synthetic_population") {
+			t.Fatal(text)
+		}
+	}
+}

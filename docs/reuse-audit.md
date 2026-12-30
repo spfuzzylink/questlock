@@ -69,7 +69,8 @@ misses and stops. Use separate analyses for changed prices or different
 hardware profiles. Never concatenate correlated reruns as new evidence.
 
 Use `--example` for a complete JSON template. All fields are required. The
-reader accepts one object up to 8 MiB, with at most 30,000 rows and 256 groups.
+reader accepts one object up to 96 MiB, with at most 200,000 rows and 256 groups.
+It reads the JSON incrementally and retains the decoded plan in memory.
 Use lowercase opaque IDs of 1–64 characters starting with a letter or digit.
 Subsequent characters can also include `_`, `.`, `/` and `-`. Group names are
 printed. Keep raw content, identities, customer data and secrets out of plans.
@@ -135,6 +136,15 @@ If independent and representative, zero errors among n first proposals
 give a one-sided upper limit of `1 − alpha^(1/n)`. A fixed 1% risk target
 requires 299 such proposals at 95% confidence for one group. Splitting 0.05
 across 14 groups requires 561 each. Other cases report null for that bound.
+
+For example, if exactly one in five first requests receives a proposal in
+each of 14 groups, plan for 2,805 independent first requests per group,
+or **39,270** in total. Additional requests from those clusters count toward
+the row and byte limits and affect costs and coverage. They cannot supply
+missing independent proposals. Keep all groups in one plan so the analysis
+counts each cluster once and uses the full number of groups. A synthetic
+plan of this size still yields `blocked`.
+
 Mean savings on first rows use a one-sided Hoeffding lower limit of
 `mean − cost_cap × sqrt(2 × log(1/alpha) / n)`, where n here includes all
 cluster first rows. Each arm must actually lie in the declared range. This

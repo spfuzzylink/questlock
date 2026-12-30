@@ -4,10 +4,12 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"io"
 	"math"
 	"slices"
 	"strings"
 	"testing"
+	"testing/iotest"
 )
 
 func auditPlan(n int) AuditPlan {
@@ -177,8 +179,24 @@ func TestAuditStrictJSON(t *testing.T) {
 		t.Fatal(err)
 	}
 	base := string(data)
+	escaped := strings.Replace(base, "ops", strings.Repeat(`\u0061`, 64), 1)
+	if _, err := ReadAudit(iotest.OneByteReader(strings.NewReader(escaped))); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ReadAudit(io.MultiReader(bytes.NewReader(data), iotest.ErrReader(io.ErrUnexpectedEOF))); err == nil {
+		t.Fatal("ignored read error after plan")
+	}
 	for _, bad := range []string{
-		base + "{}", strings.Repeat(" ", 8<<20) + base,
+		base + "{}",
+		strings.Replace(base, "ops", strings.Repeat("a", 65), 1),
+		strings.Replace(base, "ops", strings.Repeat("a", 1000), 1),
+		strings.Replace(base, "2000", "9223372036854775808", 1),
+		strings.Replace(base, "2000", "2e3", 1),
+		strings.Replace(base, "2000", "[1]", 1),
+		strings.Replace(base, "2000", "\"2000\"", 1),
+		strings.Replace(base, "false", "0", 1),
+		strings.Replace(base, "\"ops\"", "false", 1),
+		strings.Replace(base, "\"ops\"", "\"ops\""+strings.Repeat(",\"x\"", 256), 1),
 		strings.Replace(base, `"extra":2`, `"extra":2,"extra":0`, 1),
 		strings.Replace(base, `"extra":2`, `"extra":2,"EXTRA":0`, 1),
 		strings.Replace(base, `"extra":2`, `"Extra":0`, 1),
@@ -194,32 +212,102 @@ func TestAuditStrictJSON(t *testing.T) {
 	}
 }
 
-func TestReadAuditStudySizes(t *testing.T) {
-	for _, n := range []int{299, 561, 30000} {
-		p := auditPlan(n)
-		if n == 30000 {
-			for i := 1; i < 256; i++ {
-				p.Groups = append(p.Groups, fmt.Sprint(i))
-			}
+func TestAuditByteLimit(t *testing.T) {
+	data, _ := json.Marshal(auditPlan(1))
+	padding := strings.Repeat(" ", 1<<20)
+	for _, extra := range []int{0, 1} {
+		parts := []io.Reader{bytes.NewReader(data)}
+		for n := maxAuditBytes - len(data) + extra; n > 0; n -= len(padding) {
+			parts = append(parts, strings.NewReader(padding[:min(n, len(padding))]))
 		}
-		data, err := json.Marshal(p)
-		if err != nil {
-			t.Fatal(err)
+		if _, err := ReadAudit(io.MultiReader(parts...)); (err == nil) != (extra == 0) {
+			t.Fatalf("extra bytes %d: %v", extra, err)
 		}
-		got, err := ReadAudit(bytes.NewReader(data))
-		if err != nil || len(got.Rows) != n || len(got.Groups) != len(p.Groups) {
-			t.Fatalf("rows=%d groups=%d: %v", n, len(p.Groups), err)
+	}
+}
+
+func TestReadAuditCohort(t *testing.T) {
+	const perGroup = 561 * 5
+	p := auditPlan(14 * perGroup)
+	p.Population = "synthetic"
+	p.Groups = nil
+	for i := range 14 {
+		p.Groups = append(p.Groups, fmt.Sprintf("workflow-%02d", i))
+	}
+	for i := range p.Rows {
+		r := &p.Rows[i]
+		r.Group = p.Groups[i/perGroup]
+		r.ID, r.Cluster = fmt.Sprintf("%040d", i), fmt.Sprintf("%040d", i)
+		if i%5 != 0 {
+			r.Truth, r.Action = "fresh", "skip"
 		}
-		report := evaluateAudit(t, got)
-		if report.Total.FirstReturns != n || n == 299 && report.Status != "shadow_only" {
-			t.Fatal(report.Status)
+	}
+	data, err := json.Marshal(p)
+	if err != nil || len(data) <= 8<<20 {
+		t.Fatal("expected a large plan", err)
+	}
+	got, err := ReadAudit(bytes.NewReader(data))
+	if err != nil || !slices.Equal(got.Rows, p.Rows) {
+		t.Fatal("round trip", err)
+	}
+	report := evaluateAudit(t, got)
+	if report.Status != "blocked" || !slices.Contains(report.Reasons, "synthetic_population") || report.NeededPerGroup != 561 || report.Total.First != 39_270 || report.Total.FirstReturns != 7854 {
+		t.Fatal(report)
+	}
+	for _, group := range p.Groups {
+		m := report.Groups[group]
+		if m.First != perGroup || m.FirstReturns != 561 || m.Required != 561 || len(m.Reasons) != 0 {
+			t.Fatal(group, m)
 		}
-		if n == 30000 {
-			p.Rows = append(p.Rows, p.Rows[0])
-			data, _ = json.Marshal(p)
-			if _, err = ReadAudit(bytes.NewReader(data)); err == nil {
-				t.Fatal("accepted 30001 rows")
-			}
-		}
+	}
+	// Additional proposals in another group cannot replace one missing
+	// independent return, even when pooled counts exceed the minimum.
+	for i := range 2 {
+		r := got.Rows[perGroup]
+		r.ID, r.Cluster = fmt.Sprint(i), got.Rows[i].Cluster
+		got.Rows = append(got.Rows, r)
+	}
+	got.Rows[perGroup].Action = "skip"
+	m := evaluateAudit(t, got).Groups[p.Groups[1]]
+	if m.FirstReturns != 560 || m.Proposed != 562 || !slices.Contains(m.Reasons, "insufficient_independent_returns") {
+		t.Fatal(m)
+	}
+}
+
+func TestAuditLimits(t *testing.T) {
+	p := auditPlan(1)
+	p.Population = "synthetic"
+	p.Cap, p.CoverageBPS = 1_000_000_000, 10000
+	for i := 1; i < maxAuditGroups; i++ {
+		p.Groups = append(p.Groups, fmt.Sprint(i))
+	}
+	p.Rows = slices.Repeat(p.Rows, maxAuditRows)
+	for i := range p.Rows {
+		p.Rows[i].ID = fmt.Sprint(i)
+		p.Rows[i].Fresh = p.Cap
+	}
+	m := evaluateAudit(t, p).Total
+	if m.Required != 200_000 || m.Fresh != 200_000_000_000_000 {
+		t.Fatal(m)
+	}
+	data, err := json.Marshal(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := ReadAudit(bytes.NewReader(data))
+	if err != nil || len(got.Rows) != maxAuditRows || len(got.Groups) != maxAuditGroups {
+		t.Fatal("limit", err)
+	}
+	p.Rows = append(p.Rows, p.Rows[0])
+	p.Rows[maxAuditRows].ID = "new"
+	if _, err := AuditReuse(p); err == nil {
+		t.Fatal("accepted excess rows")
+	}
+	row, _ := json.Marshal(p.Rows[maxAuditRows])
+	data = append(data[:len(data)-2], ',')
+	data = append(data, row...)
+	data = append(data, ']', '}')
+	if _, err := ReadAudit(bytes.NewReader(data)); err == nil {
+		t.Fatal("read excess rows")
 	}
 }

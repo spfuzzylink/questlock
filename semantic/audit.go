@@ -1,7 +1,6 @@
 package semantic
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -85,100 +84,155 @@ type AuditReport struct {
 
 var auditName = regexp.MustCompile(`^[a-z0-9][a-z0-9_./-]{0,63}$`)
 
+const (
+	maxAuditGroups = 256
+	maxAuditRows   = 200_000
+	maxAuditBytes  = 96 << 20
+)
+
+var errAuditDocument = errors.New("invalid audit document: supply every field exactly once, at most 96 MiB")
+
 // ReadAudit rejects missing, duplicate, null, misspelled and extra fields.
 // Avoid reflecting sensitive input or parser errors into logs.
 func ReadAudit(r io.Reader) (AuditPlan, error) {
-	const limit = 8 << 20
-	data, err := io.ReadAll(io.LimitReader(r, limit+1))
-	invalid := errors.New("invalid audit document: supply every field exactly once, at most 8 MiB")
-	if err != nil || len(data) > limit || !utf8.Valid(data) {
-		return AuditPlan{}, invalid
-	}
-	// Check structure before allocating a typed slice. Sync pages intentionally
-	// have a smaller item limit than the number of independent audit observations.
-	d := json.NewDecoder(bytes.NewReader(data))
-	if !auditFields(d, planKeys) {
-		return AuditPlan{}, invalid
-	}
-	if _, err = d.Token(); err != io.EOF {
-		return AuditPlan{}, invalid
-	}
+	input := &auditInput{LimitedReader: io.LimitedReader{R: r, N: maxAuditBytes + 1}}
+	d := json.NewDecoder(input)
+	d.UseNumber()
 	var p AuditPlan
-	if json.Unmarshal(data, &p) != nil {
-		return AuditPlan{}, invalid
+	if !auditFields(d, map[string]any{
+		"coverage_bps": &p.CoverageBPS, "cost_cap": &p.Cap, "groups": &p.Groups,
+		"population": &p.Population, "accounting": &p.Accounting, "drift": &p.Drift, "rows": &p.Rows,
+	}) {
+		return AuditPlan{}, errAuditDocument
+	}
+	if _, err := d.Token(); err != io.EOF || input.N == 0 || input.failed {
+		return AuditPlan{}, errAuditDocument
 	}
 	return p, nil
 }
 
-const (
-	maxAuditGroups = 256
-	maxAuditRows   = 30000
-)
+// Decoder.Token buffers a whole scalar and may repeatedly scan whitespace.
+// Bound both before decoding. Every valid string fits in 64 ASCII characters,
+// even when each is written as a six-byte Unicode escape.
+type auditInput struct {
+	io.LimitedReader
+	quoted, escaped, space, failed bool
+	width                          int
+}
 
-var (
-	planKeys = []string{"coverage_bps", "cost_cap", "groups", "population", "accounting", "drift", "rows"}
-	rowKeys  = []string{"id", "cluster", "group", "state", "truth", "action", "fresh_ok", "fresh", "check", "extra"}
-)
+func (a *auditInput) Read(buf []byte) (int, error) {
+	for {
+		n, err := a.LimitedReader.Read(buf)
+		a.failed = a.failed || err != nil && err != io.EOF
+		out := 0
+		for _, b := range buf[:n] {
+			if a.quoted {
+				if b == '"' && !a.escaped {
+					a.quoted = false
+				}
+				a.escaped = b == '\\' && !a.escaped
+			} else {
+				space := b == ' ' || b == '\t' || b == '\r' || b == '\n'
+				if space && a.space {
+					continue
+				}
+				a.space = space
+				a.quoted = b == '"'
+				if space || b == ',' || b == ':' || b == '[' || b == '{' || b == ']' || b == '}' {
+					a.width = 0
+				}
+			}
+			a.width++
+			if a.width > 6*64+3 {
+				a.failed = true
+				return 0, errAuditDocument
+			}
+			buf[out] = b
+			out++
+		}
+		if out != 0 || err != nil || n == 0 {
+			return out, err
+		}
+	}
+}
 
 func auditDelimiter(d *json.Decoder, want json.Delim) bool {
 	t, err := d.Token()
 	return err == nil && t == want
 }
 
-func auditScalar(d *json.Decoder) bool {
-	value, err := d.Token()
-	if err != nil || value == nil {
-		return false
-	}
-	switch v := value.(type) {
-	case json.Delim:
-		return false
-	case string:
-		return !strings.ContainsRune(v, utf8.RuneError)
-	default:
-		return true
-	}
-}
-
-// Only the root has arrays. A row consists entirely of required scalars.
-// The typed decode below checks their exact Go types and integer ranges.
-func auditFields(d *json.Decoder, keys []string) bool {
+// Consume each required destination exactly once. Never decode an unchecked
+// array or nested value into an interface.
+func auditFields(d *json.Decoder, fields map[string]any) bool {
 	if !auditDelimiter(d, '{') {
 		return false
 	}
-	var seen uint
 	for d.More() {
 		key, err := d.Token()
 		name, ok := key.(string)
-		i := slices.Index(keys, name)
-		if err != nil || !ok || i < 0 || seen&(1<<i) != 0 {
+		if err != nil || !ok || fields[name] == nil || !auditValue(d, fields[name]) {
 			return false
 		}
-		seen |= 1 << i
-		switch name {
-		case "groups", "rows":
-			if !auditDelimiter(d, '[') {
-				return false
-			}
-			for n := 1; d.More(); n++ {
-				if name == "groups" {
-					if n > maxAuditGroups || !auditScalar(d) {
-						return false
-					}
-				} else if n > maxAuditRows || !auditFields(d, rowKeys) {
-					return false
-				}
-			}
-			if !auditDelimiter(d, ']') {
-				return false
-			}
-		default:
-			if !auditScalar(d) {
-				return false
-			}
-		}
+		delete(fields, name)
 	}
-	return seen == (1<<len(keys))-1 && auditDelimiter(d, '}')
+	return len(fields) == 0 && auditDelimiter(d, '}')
+}
+
+func auditArray[T any](d *json.Decoder, dst *[]T, limit int) bool {
+	if !auditDelimiter(d, '[') {
+		return false
+	}
+	*dst = []T{}
+	for d.More() {
+		var item T
+		if len(*dst) >= limit || !auditValue(d, &item) {
+			return false
+		}
+		*dst = append(*dst, item)
+	}
+	return auditDelimiter(d, ']')
+}
+
+func auditValue(d *json.Decoder, dst any) bool {
+	switch v := dst.(type) {
+	case *[]string:
+		return auditArray(d, v, maxAuditGroups)
+	case *[]AuditRow:
+		return auditArray(d, v, maxAuditRows)
+	case *AuditRow:
+		return auditFields(d, map[string]any{
+			"id": &v.ID, "cluster": &v.Cluster, "group": &v.Group, "state": &v.State,
+			"truth": &v.Truth, "action": &v.Action, "fresh_ok": &v.FreshOK,
+			"fresh": &v.Fresh, "check": &v.Check, "extra": &v.Extra,
+		})
+	}
+	t, err := d.Token()
+	if err != nil {
+		return false
+	}
+	switch v := dst.(type) {
+	case *string:
+		s, ok := t.(string)
+		*v = s
+		return ok && len(s) <= 64 && !strings.ContainsRune(s, utf8.RuneError)
+	case *bool:
+		b, ok := t.(bool)
+		*v = b
+		return ok
+	case *int, *int64:
+		num, ok := t.(json.Number)
+		n, err := num.Int64()
+		if !ok || err != nil {
+			return false
+		}
+		if i, ok := dst.(*int); ok {
+			*i = int(n)
+			return int64(*i) == n
+		}
+		*dst.(*int64) = n
+		return true
+	}
+	return false
 }
 
 type auditTally struct {
@@ -282,7 +336,7 @@ func ratioCost(cost int64, n int) *float64 {
 func (t *auditTally) finish(p AuditPlan, alpha float64, needed int) AuditMetrics {
 	t.FreshPerOK = ratioCost(t.Fresh, t.FreshOK)
 	t.PolicyPerOK = ratioCost(t.Policy, t.PolicyOK)
-	t.Required = (p.CoverageBPS*t.Targets + 9999) / 10000
+	t.Required = int((int64(p.CoverageBPS)*int64(t.Targets) + 9999) / 10000)
 	// Exchange argument: the best k choices take the k largest differences.
 	// Beyond the minimum, take every remaining positive difference. Allow
 	// profitable mandatory clarifications/refusals as free extra opportunities.
