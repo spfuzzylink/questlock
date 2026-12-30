@@ -144,6 +144,68 @@ Use `accepted` for unchanged acceptance, `corrected` for a correction
 followed by explicit acceptance, and `rejected` for rejection. An open edit
 is incomplete. A corrected or rejected proposal blocks the result.
 
+#### Randomized business review
+
+The [offline example](../examples/reuse-qualification/feedback/main.go)
+helps keep the action out of view during a small, single-operator pilot.
+Build the command in the repository. Use **separate private workspaces**
+for custody and review. Use the synthetic example to rehearse the entire
+process before enrolling anyone.
+
+```sh
+go build -o ./bin/feedback ./examples/reuse-qualification/feedback
+```
+
+The custodian runs the following with the built command on PATH. Replace
+`rehearsal.csv` only with an authorized, sealed export. Use a new directory.
+
+```sh
+umask 077
+feedback prepare rehearsal.csv allocation
+```
+
+Keep `allocation/private.key` and `allocation/private.csv` with the
+custodian. The latter maps random tickets to a case receipt and an output.
+Tie each ticket to the authorized application's exact private revision.
+Check permission, drift and the packet digest again before display. Denied
+and pending cases have no tickets. A shared fallback has one. A proposal
+has two, for the fresh answer and the proposed answer separately.
+
+Give the business operator only a copy of `allocation/queue.txt` and
+access to an approved viewer that displays one ticket at a time without
+the action or arm name. Use an opaque operator alias distinct from all
+graders. In the operator's workspace run the following.
+
+```sh
+umask 077
+feedback review queue.txt operator1 timed.csv
+```
+
+For each ticket enter `start` before looking at the work. Enter `pause`
+and `resume` around breaks. Finish with `accepted`, `corrected` or
+`rejected` under the rules above. Press Return after each command. Count
+time spent fixing and accepting edits. Active intervals are summed and
+rounded up once per output. A partial session or invalid command stops
+collection. Preserve the incomplete file and reconcile missing effort
+privately. Never restart to discard an attempt.
+
+The custodian receives the completed file and joins the results in the
+original workspace. Use a new filename distinct from the blank template.
+
+```sh
+feedback join rehearsal.csv allocation timed.csv measured.csv
+```
+
+Pass `measured.csv` as `--feedback` to the final evaluation below.
+The join rechecks the cohort, private mapping, order, single operator alias and completeness.
+It cannot verify identities, honest timing or what the viewer actually
+displayed. A single operator may recognize repeated cases even in random
+order. Retain that limitation with the results. A study review does not
+establish customer acceptance. Apply the deployment deletion policy to
+the key, mapping, queues, tickets, local files and all copies.
+
+#### Existing recorded outcomes
+
 For integrations already using [outcomes](outcomes.md), use one dedicated
 task revision per arm and preserve the reviewed version and output digest.
 A Go caller can read the human fields without publishing anything.

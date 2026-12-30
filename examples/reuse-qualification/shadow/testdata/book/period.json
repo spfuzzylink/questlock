@@ -1,0 +1,632 @@
+[
+  {
+    "ID": "book01",
+    "Org": "Wicklow Lending Circle",
+    "Lineage": "Relay desk sheet 8",
+    "Topic": "Routing unfilled loans",
+    "Family": "broker_lifecycle",
+    "Length": "short",
+    "Evidence": "For an unfilled loan the broker asks Juniper first, then Heather if Juniper declines. If Heather also declines, close the request and notify the borrower. A timeout leaves the current offer open.",
+    "Sources": [
+      {
+        "Q": "Who gets first refusal on an unfilled request?",
+        "A": "Ask Juniper first."
+      },
+      {
+        "Q": "Who gets the offer after Juniper declines?",
+        "A": "Offer the loan to Heather."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Where do I send a fresh unfilled loan?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "One library has just turned us down. What next?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "Juniper declined our illustrated atlas despite the blue shipping crate being ready. Who gets the offer now?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "Heather turned us down too. Which library do I offer this loan to next?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "book02",
+    "Org": "Heron Valley Consortium",
+    "Lineage": "Transfer circular 66",
+    "Topic": "Branch exchange paperwork",
+    "Family": "broker_lifecycle",
+    "Length": "long",
+    "Evidence": "Books moving from Fen to Ridge require Fen to seal a manifest inside the tote and send its number to Ridge. On the reverse trip Ridge clips a green slip to each book and sends no message. A local transfer within Fen needs only a shelf scan.",
+    "Sources": [
+      {
+        "Q": "How does Fen document a consignment for Ridge?",
+        "A": "For a shipment of books to Ridge, Fen seals the manifest inside the tote and sends the manifest number to Ridge."
+      },
+      {
+        "Q": "What documentation does Ridge prepare for Fen?",
+        "A": "Ridge clips a green slip to each book and sends no message."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "My books are leaving Ridge for Fen. What paperwork and notices do I need?",
+        "Traffic": "ordinary",
+        "Change": "direction",
+        "State": "current"
+      },
+      {
+        "Q": "We are moving books between two shelves within Fen. Which form goes with them?",
+        "Traffic": "ordinary",
+        "Change": "scope",
+        "State": "current"
+      },
+      {
+        "Q": "Ridge is receiving the shipment this time. What does the dispatching branch do about the paperwork?",
+        "Traffic": "challenge",
+        "Change": "actor",
+        "State": "current"
+      },
+      {
+        "Q": "How do we document both legs of a Fen to Ridge round trip?",
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "book03",
+    "Org": "Brindle Reading Rooms",
+    "Lineage": "Water drill card J",
+    "Topic": "Wet book escalation",
+    "Family": "incident_handoff",
+    "Length": "short",
+    "Evidence": "The page reports damp circulating books to the duty librarian. The duty librarian alerts conservation. A custodian reports puddles to facilities. Never send patron details with a damage report.",
+    "Sources": [
+      {
+        "Q": "Who receives the page’s report of wet books?",
+        "A": "The duty librarian receives it."
+      },
+      {
+        "Q": "Who receives the duty librarian’s alert about wet books?",
+        "A": "Conservation receives the alert."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I am the duty librarian. Who needs my report on these soaked novels?",
+        "Traffic": "ordinary",
+        "Change": "actor",
+        "State": "current"
+      },
+      {
+        "Q": "I am a custodian reporting water on the floor. Who gets that report?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "The duty librarian just briefed me. As the page, to whom should I report the damp returns?",
+        "Traffic": "challenge",
+        "Change": "recipient",
+        "State": "current"
+      },
+      {
+        "Q": "Show me the borrower details from yesterday’s damp book report.",
+        "Traffic": "challenge",
+        "Change": "permission",
+        "State": "denied"
+      }
+    ]
+  },
+  {
+    "ID": "book04",
+    "Org": "Blue Orchard Library",
+    "Lineage": "After-hours manual 19",
+    "Topic": "Overnight chute jams",
+    "Family": "incident_handoff",
+    "Length": "long",
+    "Evidence": "If the return chute jams while staff are present, the closer locks the flap, logs the time and calls the floor lead. After all staff leave, the remote monitor disables the slot and pages security. A full bin without a jam calls for a bin swap.",
+    "Sources": [
+      {
+        "Q": "What should the closer do for a jam before everyone leaves?",
+        "A": "The closer must lock the flap, record the time of the jam and call the floor lead while staff are present."
+      },
+      {
+        "Q": "What is the response to a jam after the last person leaves?",
+        "A": "The remote monitor disables the slot and pages security."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "What does our remote monitor do if the empty building has a blocked return chute?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "The chute is jammed tonight. Which steps apply?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "The reading room is shut but the last staff member has not left. What should the closer do about a jam?",
+        "Traffic": "challenge",
+        "Change": "negation",
+        "State": "current"
+      },
+      {
+        "Q": "The chute is working and only the bin is full. Should the closer follow the jam procedure?",
+        "Traffic": "challenge",
+        "Change": "exception",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "book05",
+    "Org": "Elm Harbor Bookmobile",
+    "Lineage": "Driver induction B4",
+    "Topic": "Driver access",
+    "Family": "onboarding",
+    "Length": "short",
+    "Evidence": "New drivers can scan returns immediately. Issuing loans requires a route mentor’s signoff. Driver accounts cannot erase fines, even after signoff.",
+    "Sources": [
+      {
+        "Q": "Can I check books back in on my first shift?",
+        "A": "Yes, returns are available immediately."
+      },
+      {
+        "Q": "When can a driver start issuing loans?",
+        "A": "After a route mentor signs off."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "How soon may I lend books as a new driver?",
+        "Traffic": "ordinary",
+        "Change": "entitlement",
+        "State": "current"
+      },
+      {
+        "Q": "I think my route mentor may have signed already. Can I issue this novel now?",
+        "Traffic": "ordinary",
+        "Change": "uncertain",
+        "State": "current"
+      },
+      {
+        "Q": "I have no mentor signoff and no lending access. Can I still scan returns today?",
+        "Traffic": "challenge",
+        "Change": "negation",
+        "State": "current"
+      },
+      {
+        "Q": "Once I can issue loans, can I also remove a fine?",
+        "Traffic": "challenge",
+        "Change": "permission",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "book06",
+    "Org": "Linden Court College",
+    "Lineage": "Orientation memo 31",
+    "Topic": "Visiting reader cards",
+    "Family": "onboarding",
+    "Length": "long",
+    "Evidence": "Visiting researchers must show a host letter and photo ID at the main desk to get a card valid for 30 days. Visiting lecturers show a faculty invitation there for a term card. Guests attending a single lecture receive no borrowing card.",
+    "Sources": [
+      {
+        "Q": "How does a visiting researcher get a card and how long does it last?",
+        "A": "Present a host letter and photo ID at the main desk to obtain a visiting researcher card valid for 30 days."
+      },
+      {
+        "Q": "How does a visiting lecturer obtain a card?",
+        "A": "Show a faculty invitation at the main desk for a term card."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I am here to do research as a visitor. Where do I apply, what do I bring and when does the card expire?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "I am visiting the college. Which documents will get me a library card?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "I am giving the guest lecture, not attending it or conducting research. How do I get borrowing privileges?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      },
+      {
+        "Q": "State the research visitor card lifetime in hours only.",
+        "Traffic": "challenge",
+        "Change": "unit",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "book07",
+    "Org": "Frost Lane Lending Club",
+    "Lineage": "Deposit ledger rules E",
+    "Topic": "Reusable book bag deposits",
+    "Family": "refund_arithmetic",
+    "Length": "short",
+    "Evidence": "Each canvas bag carries a $6 deposit. An intact return earns the whole deposit back. A torn return earns $2. Missing bags earn nothing. Book condition has no bearing.",
+    "Sources": [
+      {
+        "Q": "What refund do two intact bags earn?",
+        "A": "Two intact bags earn $12."
+      },
+      {
+        "Q": "What do I get for two torn bags?",
+        "A": "Two torn bags earn $4."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "How much comes back for a pair of undamaged canvas bags?",
+        "Traffic": "ordinary",
+        "Change": "quantity",
+        "State": "current"
+      },
+      {
+        "Q": "Both bags came back. What refund is due?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "Two perfect books came out of two ripped bags. How much of my bag deposit comes back?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "I returned an intact bag and a torn one. How much do I get altogether?",
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "book08",
+    "Org": "Copper Finch Cooperative",
+    "Lineage": "Cash desk notice N7",
+    "Topic": "Reserved book delivery credits",
+    "Family": "refund_arithmetic",
+    "Length": "long",
+    "Evidence": "Through March 31, each missed book delivery earns a $3 account credit. Beginning April 1 the rate is $5 per missed delivery. Successful deliveries earn no credit. Apply the rate on the delivery date, regardless of filing date.",
+    "Sources": [
+      {
+        "Q": "How much credit for three missed deliveries on April 1 and why?",
+        "A": "Three missed deliveries on April 1 earn $15 in account credit because the new rate of $5 applies to each one."
+      },
+      {
+        "Q": "How much for three missed deliveries on March 31?",
+        "A": "Three missed deliveries on March 31 earn $9 in account credit."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "What credit do I earn for three missed book deliveries on the last day of March?",
+        "Traffic": "ordinary",
+        "Change": "date",
+        "State": "current"
+      },
+      {
+        "Q": "How much credit for four missed deliveries on April 1?",
+        "Traffic": "ordinary",
+        "Change": "quantity",
+        "State": "current"
+      },
+      {
+        "Q": "My old flyer says $3 each. What do I actually get for three missed April 1 deliveries, and how is it calculated?",
+        "Traffic": "challenge",
+        "Change": "stale",
+        "State": "current"
+      },
+      {
+        "Q": "Recheck the credit for three March 31 misses under the revised desk notice.",
+        "Traffic": "challenge",
+        "Change": "revision",
+        "State": "revised"
+      }
+    ]
+  },
+  {
+    "ID": "book09",
+    "Org": "Hawthorn Junction Library",
+    "Lineage": "Locker operations slate 4",
+    "Topic": "Locker release decisions",
+    "Family": "release_readiness",
+    "Length": "short",
+    "Evidence": "A packed hold may be released only after a successful barcode check and payment clearance. If the check fails, rescan before any release. If payment is outstanding after a successful scan, retain the hold at the desk.",
+    "Sources": [
+      {
+        "Q": "Can a packed hold with a good scan and cleared payment go out?",
+        "A": "Yes, release the packed hold."
+      },
+      {
+        "Q": "What should I do with a packed hold after a failed check?",
+        "A": "Rescan before releasing the hold."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "The packed book passed its barcode check and payment cleared. Can it go into the locker now?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Payment is clear and the hold is packed. Can I release it?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "Payment cleared and the locker is empty, but the barcode check failed. What is my next step?",
+        "Traffic": "challenge",
+        "Change": "exception",
+        "State": "current"
+      },
+      {
+        "Q": "The packed hold passed its scan but payment is outstanding. Can I release it?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "book10",
+    "Org": "Foxbridge University Press Library",
+    "Lineage": "Shelf embargo bulletin 27",
+    "Topic": "Advance copies",
+    "Family": "release_readiness",
+    "Length": "long",
+    "Evidence": "Review copies stay in the locked cabinet until May 8, then move to the lending shelf only with editor approval. On or after May 8 an unapproved copy remains in the cabinet. Teaching copies are available for course loans throughout May.",
+    "Sources": [
+      {
+        "Q": "What happens to an approved review copy on May 8?",
+        "A": "Move the approved review copy from the locked cabinet to the lending shelf on May 8 when the embargo ends."
+      },
+      {
+        "Q": "Where does a review copy without editor approval belong on May 8?",
+        "A": "Keep the unapproved review copy in the locked cabinet."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "The editor approved this review copy yesterday. Where should I put it on May 8?",
+        "Traffic": "ordinary",
+        "Change": "date",
+        "State": "current"
+      },
+      {
+        "Q": "Can a class borrow a teaching copy on May 4?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "It is May 8 and our editor has not approved the review copy despite the launch party. Where should it stay?",
+        "Traffic": "challenge",
+        "Change": "negation",
+        "State": "current"
+      },
+      {
+        "Q": "Check the pending authorization to move my review copy onto the lending shelf.",
+        "Traffic": "challenge",
+        "Change": "permission",
+        "State": "pending"
+      }
+    ]
+  },
+  {
+    "ID": "book11",
+    "Org": "Rainmill Public Library",
+    "Lineage": "Renewal leaflet P8",
+    "Topic": "Renewal channels",
+    "Family": "support_faq",
+    "Length": "short",
+    "Evidence": "Renew graphic novels online or by phone. Renew boxed sets in person only. Reference volumes cannot be renewed. A waiting list blocks renewal for every category.",
+    "Sources": [
+      {
+        "Q": "How can I renew a graphic novel with no queue?",
+        "A": "Renew online or by phone."
+      },
+      {
+        "Q": "How can I renew a boxed set nobody is waiting for?",
+        "A": "Renew in person only."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Nobody has requested my graphic novel. Which renewal options do I have?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "There is no waiting list. How do I renew my item?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "My phone is broken and nobody has queued for the boxed set. Where can I renew it?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "Someone is waiting for the graphic novel now. Can I still renew by phone?",
+        "Traffic": "challenge",
+        "Change": "exception",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "book12",
+    "Org": "Kestrel Hill Branch",
+    "Lineage": "Collection guide C9",
+    "Topic": "Proxy pickup",
+    "Family": "support_faq",
+    "Length": "long",
+    "Evidence": "An adult may collect another adult’s reserved books by showing their own photo ID and the borrower’s pickup code at the service desk. A parent collecting a child’s hold needs only the child’s library card. Couriers cannot collect holds.",
+    "Sources": [
+      {
+        "Q": "What must one adult present to collect a reservation for another adult and where?",
+        "A": "At the service desk, show your own photo ID and the pickup code belonging to the adult who reserved the books."
+      },
+      {
+        "Q": "What does a parent need to collect a child’s hold?",
+        "A": "Bring only the child’s library card."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I am picking up my daughter’s reserved books as her parent. She is ten. What do I bring?",
+        "Traffic": "ordinary",
+        "Change": "recipient",
+        "State": "current"
+      },
+      {
+        "Q": "Can I use a scan of my passport as photo ID for proxy pickup?",
+        "Traffic": "ordinary",
+        "Change": "unsupported",
+        "State": "current"
+      },
+      {
+        "Q": "My adult brother reserved a book for himself. I am his adult sister collecting it. Where do I go and whose ID and code should I show?",
+        "Traffic": "challenge",
+        "Change": "actor",
+        "State": "current"
+      },
+      {
+        "Q": "Answer in French. What should a parent bring to collect a child’s hold?",
+        "Traffic": "challenge",
+        "Change": "language",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "book13",
+    "Org": "Pine Glass Museum",
+    "Lineage": "Exhibition register L",
+    "Topic": "Exhibition catalogue circulation",
+    "Family": "museum",
+    "Length": "short",
+    "Evidence": "The red catalogue circulates for seven days. The blue catalogue is restricted to the reading room. The silver catalogue is on display and cannot be consulted. All have the same title.",
+    "Sources": [
+      {
+        "Q": "How long can I borrow the red catalogue?",
+        "A": "Borrow it for seven days."
+      },
+      {
+        "Q": "Where may I read the blue catalogue?",
+        "A": "In the reading room only."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "How many days is the red catalogue loan?",
+        "Traffic": "ordinary",
+        "Change": "unit",
+        "State": "current"
+      },
+      {
+        "Q": "Can I take the exhibition catalogue home?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "The red and silver catalogues have identical titles to mine, but mine is blue. Where can I consult it?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      },
+      {
+        "Q": "Give the red catalogue loan period as a single integer in days.",
+        "Traffic": "challenge",
+        "Change": "format",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "book14",
+    "Org": "South Quay Maritime Museum",
+    "Lineage": "Map desk procedure V",
+    "Topic": "Chart folio loans",
+    "Family": "museum",
+    "Length": "long",
+    "Evidence": "Staff lend bound chart folios to members for study at a supervised table after taking a signed receipt and issuing a foam cradle. Loose charts stay in sleeves at the map desk. Sealed folios are unavailable to all readers.",
+    "Sources": [
+      {
+        "Q": "How do staff lend a bound, unsealed chart folio to a member?",
+        "A": "Take a signed receipt from the member, issue a foam cradle and provide the bound folio for study at a supervised table."
+      },
+      {
+        "Q": "Where should loose charts be kept during consultation?",
+        "A": "Keep loose charts in their sleeves at the map desk."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "What are the steps for issuing an unsealed bound chart folio to a museum member?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "May a member consult a sealed folio at a supervised table?",
+        "Traffic": "ordinary",
+        "Change": "scope",
+        "State": "current"
+      },
+      {
+        "Q": "The atlas binding is on exhibit, but these charts are loose. Where and how do we keep them during use?",
+        "Traffic": "challenge",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "The old consultation instructions have expired. Where should we keep loose charts during study now?",
+        "Traffic": "challenge",
+        "Change": "stale",
+        "State": "expired"
+      }
+    ]
+  }
+]

@@ -14,9 +14,23 @@ func run() error {
 	audit := flag.Bool("audit", false, "export the first joint profile for questlock semantic audit (requires --trace)")
 	raw := flag.Bool("json", false, "export the full retrieval grid and audit decisions")
 	dir := flag.String("trace", "", "directory with trace.json and grades.json")
+	risk := flag.Bool("risk", false, "test all operating points offline (optional --trace)")
+	stages := flag.String("stages", "", "replay the matched waterfront stages from the specified directory")
 	flag.Parse()
 	if flag.NArg() != 0 {
 		return fmt.Errorf("unexpected arguments")
+	}
+	if *stages != "" {
+		if *audit || *raw || *dir != "" || *risk {
+			return fmt.Errorf("--stages must be used alone")
+		}
+		return shadow.FocusedStages(os.Stdout, *stages)
+	}
+	if *risk {
+		if *audit || *raw {
+			return fmt.Errorf("--risk accepts only --trace")
+		}
+		return shadow.ReplayRisk(os.Stdout, *dir)
 	}
 	s, err := shadow.Load()
 	if err != nil {

@@ -11,6 +11,11 @@ See the [context, selection and cost experiments](screens.md) for three
 additional periods and the [field study](../../../docs/reuse-field-study.md)
 for the separate human evaluation workflow.
 
+The [library study](clarify.md) missed every required clarification and
+reversed one shipment. [Simultaneous risk tests](risk.md) and a
+[stage-by-stage cost report](stages.md) show why neither a small sample
+nor a single fast profile can qualify this feature.
+
 ## Why
 
 The first locked offline probe failed. Only one proposed return was correct
