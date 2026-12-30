@@ -29,6 +29,11 @@ func TestSemanticFieldCLI(t *testing.T) {
 		return out.String()
 	}
 	cohort := write("data", run("--example"))
+	halted := write("drift", strings.Replace(run("--example"), ",complete,false", ",complete,true", 1))
+	var inventory semantic.FieldInventory
+	if json.Unmarshal([]byte(run("--input", halted, "--preflight")), &inventory) != nil || !inventory.ReviewHalted || !inventory.Drift {
+		t.Fatal(inventory)
+	}
 	queue := run("--input", cohort, "--queue")
 	first := strings.Replace(queue, ",,,,", ",one,A,true,YY", 1)
 	first = strings.Replace(first, ",,,,", ",one,fresh,true,YY", 1)
@@ -44,7 +49,7 @@ func TestSemanticFieldCLI(t *testing.T) {
 	if err := json.Unmarshal([]byte(run(append(args, "--feedback", write("feedback", fb))...)), &report); err != nil || report.Status != "blocked" || report.Policy.Accepted != 3 {
 		t.Fatal(err, report)
 	}
-	for _, v := range [][]string{{}, {"--input", cohort}, {"--queue", "--example"}, {"--example", "--first", "sensitive"}, {"--example", "--input", cohort}, {"--input", "sensitive", "--queue"}, {"--input", cohort, "--feedback", "sensitive"}, {"--input", cohort, "--queue", "--tie", "sensitive"}, {"--unknown-sensitive"}} {
+	for _, v := range [][]string{{"--input", halted, "--queue"}, {"--input", halted, "--feedback-template"}, {}, {"--input", cohort}, {"--queue", "--example"}, {"--example", "--first", "sensitive"}, {"--example", "--input", cohort}, {"--input", "sensitive", "--queue"}, {"--input", cohort, "--feedback", "sensitive"}, {"--input", cohort, "--queue", "--tie", "sensitive"}, {"--unknown-sensitive"}} {
 		var out, diag bytes.Buffer
 		if err := semanticField(v, &out, &diag); err == nil || strings.Contains(err.Error(), "sensitive") || diag.Len() != 0 || out.Len() != 0 {
 			t.Fatal(v, err)

@@ -139,7 +139,10 @@ func TestFieldRefusesIncompleteOrMixedInputs(t *testing.T) {
 		}
 	}
 	d := study(t, strings.Replace(data, ",complete,false", ",unresolved,true", 1))
-	a, b, c = formFiles(t, d)
+	// An independent integration may already have outcome files. Even
+	// matching imported receipts must not let a stopped cohort pass.
+	replace := strings.NewReplacer(s.receipt("q1"), d.receipt("q1"), s.receipt("q2"), d.receipt("q2"), s.receipt("q3"), d.receipt("q3"))
+	a, b, c = replace.Replace(a), replace.Replace(b), replace.Replace(c)
 	v, err := d.Evaluate(rd(a), rd(b), nil, rd(c))
 	if err != nil || !slices.Contains(v.Audit.Reasons, "unresolved_accounting") || !slices.Contains(v.Audit.Reasons, "drift") {
 		t.Fatal(v.Audit.Reasons, err)
@@ -183,5 +186,20 @@ func TestFieldInventory(t *testing.T) {
 	second := study(t, strings.Join(lines, "\n")).Preflight()
 	if second.Groups["support_faq/ordinary"].FirstProposed != 0 || inv.Seal == second.Seal {
 		t.Fatal(second)
+	}
+}
+
+func TestFieldHaltBeforeAssignment(t *testing.T) {
+	data := fieldSample(t)
+	for _, flag := range []string{"complete,true", "unresolved,false", "unresolved,true"} {
+		s := study(t, strings.Replace(data, ",complete,false", ","+flag, 1))
+		inv := s.Preflight()
+		if !inv.ReviewHalted || inv.Drift != strings.HasSuffix(flag, "true") || inv.Accounting != strings.Split(flag, ",")[0] {
+			t.Fatal(inv)
+		}
+		var b bytes.Buffer
+		if s.WriteReviewQueue(&b) == nil || s.WriteFeedbackTemplate(&b) == nil || b.Len() != 0 {
+			t.Fatal("exported blocked cohort")
+		}
 	}
 }

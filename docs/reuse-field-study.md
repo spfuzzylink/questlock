@@ -69,7 +69,9 @@ questlock semantic field --input rehearsal.csv --feedback-template > operator.cs
 ```
 
 Run `--preflight` on the sealed cohort before allocating human effort. It
-counts the blind assignments and first-in-cluster proposals by group. A
+counts the potential blind assignments and first-in-cluster proposals by group.
+When `review_halted` is true, inspect `accounting` and `drift`. The tool
+withholds all review, dispute and operator forms on either stop. A
 positive shortfall means that even perfect reviews could not qualify this
 sample. Record the shortfall. Never extend or prune the cohort in response
 to the result. Zero shortfalls say nothing about quality or cost.

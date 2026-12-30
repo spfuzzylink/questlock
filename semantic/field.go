@@ -146,6 +146,9 @@ func (s *FieldStudy) form(w io.Writer, only map[string]bool, business bool) erro
 	if s == nil || s.seal == "" {
 		return errors.New("empty study")
 	}
+	if s.reviewHalted() {
+		return errors.New("review halted due to drift or unresolved accounting")
+	}
 	b := bufio.NewWriter(w)
 	if business {
 		fmt.Fprintln(b, feedbackHeader)
@@ -405,11 +408,14 @@ func WriteFieldExample(w io.Writer) error {
 // FieldInventory describes workload size before opening the labels. It
 // cannot establish correctness, independence, consent or cost savings.
 type FieldInventory struct {
-	Seal        string                  `json:"cohort_sha256"`
-	Population  string                  `json:"population"`
-	Assignments int                     `json:"blind_assignments_before_disputes"`
-	Needed      int                     `json:"first_proposals_needed_per_group"`
-	Groups      map[string]*FieldCounts `json:"groups"`
+	ReviewHalted bool                    `json:"review_halted"`
+	Accounting   string                  `json:"accounting"`
+	Drift        bool                    `json:"drift"`
+	Seal         string                  `json:"cohort_sha256"`
+	Population   string                  `json:"population"`
+	Assignments  int                     `json:"blind_assignments_before_disputes"`
+	Needed       int                     `json:"first_proposals_needed_per_group"`
+	Groups       map[string]*FieldCounts `json:"groups"`
 }
 
 // FieldCounts bounds feasibility assuming all proposals prove correct.
@@ -422,14 +428,21 @@ type FieldCounts struct {
 	CoverageShortfall int `json:"coverage_shortfall_count"`
 }
 
+func (s *FieldStudy) reviewHalted() bool {
+	return s == nil || s.seal == "" || s.plan.Drift || s.plan.Accounting != "complete"
+}
+
 // Preflight helps an operator estimate review effort on a closed cohort.
 // A previous target consumes the cluster's first position even if stopped.
 func (s *FieldStudy) Preflight() FieldInventory {
 	if s == nil || s.seal == "" {
-		return FieldInventory{}
+		return FieldInventory{ReviewHalted: true}
 	}
 	_, needed := auditRequirements(len(s.plan.Groups))
-	inv := FieldInventory{Seal: s.seal, Population: s.plan.Population, Needed: needed, Groups: map[string]*FieldCounts{}}
+	inv := FieldInventory{
+		Seal: s.seal, Population: s.plan.Population, Needed: needed, Groups: map[string]*FieldCounts{},
+		ReviewHalted: s.reviewHalted(), Accounting: s.plan.Accounting, Drift: s.plan.Drift,
+	}
 	for _, name := range s.plan.Groups {
 		inv.Groups[name] = &FieldCounts{}
 	}
