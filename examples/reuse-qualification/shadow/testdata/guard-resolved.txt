@@ -1,0 +1,14 @@
+guard01 YN AFFA
+guard02 YY PBAF
+guard03 YY FBAF
+guard04 YN AFFA
+guard05 YY FBAB
+guard06 NY BDMF # A specifies a chocolate mould without evidence. Target four needs the two daytime activities without that claim.
+guard07 YN FAAF
+guard08 YY BFFF
+guard09 YY AFRB # Lot 82 lacks a weight pass. The record does not establish that the check took place and failed.
+guard10 YN FAAR
+guard11 YY AFFA
+guard12 YY RBAF
+guard13 YN ARFA
+guard14 YY FABF

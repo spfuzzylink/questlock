@@ -63,6 +63,10 @@ const families = "broker_lifecycle incident_handoff onboarding refund_arithmetic
 const changes = "paraphrase actor object recipient direction unit quantity entitlement scope negation exception date revision stale format language multipart missing distractor unsupported competing permission uncertain"
 
 func validate(s Study) error {
+	return validateSplits(map[string][]Case{"train": s.Train, "calibrate": s.Calibrate, "select": s.Select, "audit": s.Audit})
+}
+
+func validateSplits(parts map[string][]Case) error {
 	seen := map[string]bool{}
 	unique := func(k, v string) bool {
 		x := normalize(v)
@@ -73,7 +77,7 @@ func validate(s Study) error {
 		seen[key] = true
 		return true
 	}
-	for name, part := range map[string][]Case{"train": s.Train, "calibrate": s.Calibrate, "select": s.Select, "audit": s.Audit} {
+	for name, part := range parts {
 		if len(part) != 14 {
 			return fmt.Errorf("bad split size %s", name)
 		}

@@ -36,6 +36,13 @@ func studySpec(c shadow.Case, i int, joint bool) inference.Spec {
 	s := inference.Spec{Provider: "ollama", Model: model, Task: "shadow-" + c.ID, Revision: "study-v1", Input: c.Targets[i].Q, Instructions: answerTask, MaxContextBytes: 16384, MaxInputTokens: 8192, MaxOutputTokens: 192, ReuseForSeconds: 3600, DailyTokenBudget: &answerCap,
 		Ollama:  &inference.OllamaOptions{KeepAliveSeconds: &keep, Think: &think, Temperature: &temp, GenerationTimeoutSeconds: &timeout},
 		Context: []inference.ContextItem{{ID: "evidence", Text: c.Evidence, Required: true, Stable: true}}}
+	if strings.HasPrefix(c.ID, "ridge") {
+		s.DailyTokenBudget = &inference.TokenBudget{InputTokens: 90000, OutputTokens: 4800, TotalTokens: 94800}
+	}
+	if strings.HasPrefix(c.ID, "guard") {
+		s.Instructions += shadow.GuardInstruction
+		s.DailyTokenBudget = &inference.TokenBudget{InputTokens: 80000, OutputTokens: 3000, TotalTokens: 83000}
+	}
 	if joint {
 		s.Task += "-judge"
 		s.Instructions = jointTask

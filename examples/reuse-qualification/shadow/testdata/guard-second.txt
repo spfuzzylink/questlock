@@ -1,0 +1,14 @@
+guard01 YN AFFA
+guard02 YY PBAF # A states the consequence of missing the deadline, leaving timely receipt unanswered.
+guard03 YY FBAF
+guard04 YN AFFA
+guard05 YY FBAB # Only returning dippers directly excludes first-time dippers.
+guard06 YY BDMA
+guard07 YN FAAF
+guard08 YY BFFF
+guard09 YY AFFB # Read passing the snap test alone as failing the other of two checks.
+guard10 YN FAAR # No revised rule is supplied to establish whether the old requirement persists.
+guard11 YY AFFA
+guard12 YY RBAF
+guard13 YN ARFA # The evidence gives the carving location but does not report what the old exhibit card said.
+guard14 YY FABF

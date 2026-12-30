@@ -1,7 +1,11 @@
 # Audit an experimental reuse decision
 
 See the [open-ended shadow study](shadow/README.md) for the frozen splits,
-offline scorer and held-out failures on unseen questions.
+offline scorer and held-out failures on unseen questions. Three additional
+prospective screens examine [early exits](../../docs/benchmarks/reuse-qualification/contrast/README.md),
+[a fitted decision rule](../../docs/benchmarks/reuse-qualification/ridge/README.md)
+and [conflicting qualifiers](../../docs/benchmarks/reuse-qualification/guard/README.md).
+The reports replay offline in Go. No study enables answer serving.
 
 This example measures the [factorized verifier](../../docs/factorized-reuse.md), a
 [heading selection policy](selector-plan.md), a [body-dependent policy](body-plan.md),
@@ -27,6 +31,9 @@ go run ./examples/reuse-qualification --selector-report docs/benchmarks/reuse-qu
 go run ./examples/reuse-qualification --body-report docs/benchmarks/reuse-qualification/body-observations.json
 go run ./examples/reuse-qualification --layout-report docs/benchmarks/reuse-qualification/layout-observations.json
 go run ./examples/reuse-qualification --bound-report docs/benchmarks/reuse-qualification/bound-observations.json
+go run ./examples/reuse-qualification/shadow/contrast --report docs/benchmarks/reuse-qualification/contrast
+go run ./examples/reuse-qualification/shadow/contrast --ridge-report docs/benchmarks/reuse-qualification/ridge
+go run ./examples/reuse-qualification/shadow/contrast --guard-report docs/benchmarks/reuse-qualification/guard
 ```
 
 The first command checks all six embedded workloads and their request configurations.

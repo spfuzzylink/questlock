@@ -159,3 +159,15 @@ go test ./examples/reuse-qualification/shadow -v \
 
 The [offline audit](../../../docs/reuse-audit.md) separately reproduces
 the coverage-constrained ceiling on the original measured joint path.
+
+## Can a smaller reader avoid most of the work?
+
+The [sequential study](../../../docs/benchmarks/reuse-qualification/contrast/README.md)
+compares two local readers and a series of early exits on new sports questions.
+The [fitted study](../../../docs/benchmarks/reuse-qualification/ridge/README.md)
+combines the same readers with a regularized classifier on an independently
+written railway workload. The [qualifier study](../../../docs/benchmarks/reuse-qualification/guard/README.md)
+adds a check for conflicting subgroups. The three periods use different cases.
+Compare each policy against its own matched fresh arm. All keep the
+[original gates](protocol.md), preserve the earlier failures and remain
+separate from serving.

@@ -1,0 +1,14 @@
+ridge01 YN AFFA
+ridge02 YN PAFR
+ridge03 YY BBFA # The dispatcher receives the radio message. A gives a destination, so it cannot identify the sender in question 3.
+ridge04 YN FFAA
+ridge05 YY FABF
+ridge06 NY MBFB
+ridge07 YY AFBF
+ridge08 YY FBFA
+ridge09 NY FBFB # The pronoun in B cannot identify which timetable in question 3.
+ridge10 YN FAFF # A omits the required signature on the charging card.
+ridge11 YY BAAR # Only on the open deck rules out the heated cabin.
+ridge12 YN DFAA
+ridge13 NY XFFX # The brass lever does works unchanged for lifting the scoop even though A was wrong about spinning blades.
+ridge14 YY ABFF
