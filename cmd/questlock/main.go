@@ -51,7 +51,7 @@ Usage:
   questlock worker run --request PATH [--broker URL] [--allow-paid]
   questlock worker serve --workspace ROOT [--broker URL] [--allow-paid]
   questlock writing init|plan|record|show [flags]
-  questlock outcome record|feedback|show|report [flags]
+  questlock outcome record|feedback|show|report|intake [flags]
   questlock outcome quest
   questlock model quest
   questlock edge quest

@@ -20,6 +20,7 @@ const outcomeUsage = `Usage: questlock outcome record --task ID --revision REV -
        questlock outcome feedback --task ID --revision REV --expected-version N --event PATH [--broker URL]
        questlock outcome show --task ID --revision REV [--broker URL]
        questlock outcome report (--cohort PATH | --task ID --revision REV) [--hourly-rate-usd N] [--broker URL]
+       questlock outcome intake --cohort PATH --since UTC_RFC3339 [--broker URL] [--timeout DURATION]
        questlock outcome quest
 Feedback is an explicit operator report; passing model checks never implies human acceptance.`
 
@@ -39,7 +40,7 @@ func outcomeCommandIO(args []string, output, diagnostics io.Writer) error {
 		return errors.New("use outcome --help")
 	}
 	command := args[0]
-	if command != "record" && command != "feedback" && command != "show" && command != "report" {
+	if command != "record" && command != "feedback" && command != "show" && command != "report" && command != "intake" {
 		return errors.New("unknown outcome command; use outcome --help")
 	}
 	f := flag.NewFlagSet("outcome "+command, flag.ContinueOnError)
@@ -48,7 +49,7 @@ func outcomeCommandIO(args []string, output, diagnostics io.Writer) error {
 	revision := f.String("revision", "", "explicit task snapshot revision")
 	brokerURL := f.String("broker", "http://127.0.0.1:8080", "authenticated broker endpoint")
 	timeout := f.Duration("timeout", 15*time.Second, "bounded broker operation; maximum one minute")
-	var runPath, eventPath, cohortPath *string
+	var runPath, eventPath, cohortPath, sinceText *string
 	var expectedVersion *int64
 	var hourlyRate *float64
 	switch command {
@@ -57,9 +58,13 @@ func outcomeCommandIO(args []string, output, diagnostics io.Writer) error {
 	case "feedback":
 		eventPath = f.String("event", "", "explicit feedback JSON")
 		expectedVersion = f.Int64("expected-version", -1, "version from outcome show; feedback never rebases")
-	case "report":
+	case "report", "intake":
 		cohortPath = f.String("cohort", "", "JSON array of explicit task/revision pairs")
-		hourlyRate = f.Float64("hourly-rate-usd", 0, "explicit valuation of recorded review/correction minutes")
+		if command == "intake" {
+			sinceText = f.String("since", "", "inclusive UTC start of the review window")
+		} else {
+			hourlyRate = f.Float64("hourly-rate-usd", 0, "explicit valuation of recorded review/correction minutes")
+		}
 	}
 	f.Usage = func() { fmt.Fprintln(diagnostics, outcomeUsage) }
 	if err := f.Parse(args[1:]); err != nil {
@@ -70,6 +75,18 @@ func outcomeCommandIO(args []string, output, diagnostics io.Writer) error {
 	}
 	if f.NArg() != 0 || *timeout <= 0 || *timeout > time.Minute {
 		return errors.New("outcome accepts flags only; timeout must be positive and at most one minute")
+	}
+	var since time.Time
+	if command == "intake" {
+		if *cohortPath == "" {
+			return errors.New("outcome intake requires --cohort")
+		}
+		var err error
+		since, err = time.Parse(time.RFC3339, *sinceText)
+		_, offset := since.Zone()
+		if err != nil || since.IsZero() || offset != 0 || since.After(time.Now()) {
+			return errors.New("--since must be a UTC RFC3339 timestamp no later than now")
+		}
 	}
 	var tasks []outcomes.Task
 	if cohortPath != nil && *cohortPath != "" {
@@ -129,10 +146,18 @@ func outcomeCommandIO(args []string, output, diagnostics io.Writer) error {
 		result, err = store.Get(ctx, tasks[0])
 	case "report":
 		result, err = store.Report(ctx, tasks, rate)
+	case "intake":
+		result, err = store.Intake(ctx, tasks, since)
 	}
 	if err != nil {
 		// Broker errors may contain its endpoint or caller-controlled response.
 		// Local CLI output stays content-free; original scope records remain.
+		if command == "intake" {
+			if errors.Is(err, outcomes.ErrInvalid) {
+				return errors.New("outcome intake requires 1 to 256 distinct valid task revisions")
+			}
+			return errors.New("outcome intake could not read the selected ledgers. Check broker URL, credentials and timeout")
+		}
 		if errors.Is(err, outcomes.ErrConflict) || errors.Is(err, outcomes.ErrIDConflict) {
 			return errors.New("outcome version or event/run ID conflict; inspect outcome show before a deliberate new event")
 		}

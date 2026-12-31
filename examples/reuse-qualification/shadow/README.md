@@ -11,6 +11,10 @@ See the [context, selection and cost experiments](screens.md) for three
 additional periods and the [field study](../../../docs/reuse-field-study.md)
 for the separate human evaluation workflow.
 
+The [missing facts study](condition.md) compares local model instructions
+and tests an evidence check on a fresh textile workshop workload. It missed
+all seven required clarifications.
+
 The [library study](clarify.md) missed every required clarification and
 reversed one shipment. [Simultaneous risk tests](risk.md) and a
 [stage-by-stage cost report](stages.md) show why neither a small sample

@@ -182,6 +182,15 @@ class PackageTests(unittest.TestCase):
                 expected.update(f"{example}/shadow/{name}" for name in (
                     "screens.md",
                     "clarify.md",
+                    "condition.md",
+                    "testdata/condition.csv",
+                    "testdata/order.csv",
+                    "testdata/loom/a.txt",
+                    "testdata/loom/b.txt",
+                    "testdata/loom/measure.jsonl",
+                    "testdata/loom/period.json",
+                    "testdata/loom/plan.md",
+                    "testdata/loom/resolved.txt",
                     "risk.md",
                     "stages.md",
                     "testdata/book/a.txt",
@@ -246,6 +255,7 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual({name for name in names if name.startswith(
                     (example + "/", evidence + "/"))}, expected)
                 expected.update(("docs/reuse-field-study.md", "semantic/field.go", "outcomes/field.go",
+                                 "docs/reviewer-onboarding.md", "outcomes/intake.go",
                                  "docs/reuse-audit.md", "semantic/audit.go", "questions/topic.go", "examples/approved-replies/questions.md",
                                  "examples/approved-replies/invitation-topic.json",
                                  "examples/approved-replies/README.md", "examples/approved-replies/invitations.json",
