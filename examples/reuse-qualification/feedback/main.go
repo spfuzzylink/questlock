@@ -63,7 +63,7 @@ func plan(cohort io.Reader, key []byte) (*batch, error) {
 			continue
 		}
 		for _, offset := range []int{3, 6} {
-			if offset == 6 && row[5] != "A" && row[5] != "B" {
+			if offset == 6 && !slices.Contains([]string{"A", "B", "clarify", "refuse"}, row[5]) {
 				continue
 			}
 			mac := hmac.New(sha256.New, key)

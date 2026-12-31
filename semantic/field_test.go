@@ -203,3 +203,122 @@ func TestFieldHaltBeforeAssignment(t *testing.T) {
 		}
 	}
 }
+
+// The predicted action is correct in both rows. Its wording still needs an
+// independent judgment. No business acceptance can override a wrong reply.
+func controlCohort() string {
+	const start = "study,"
+	prefix := start + strings.Repeat("a", 64) + ",observed,2,10000,"
+	return fieldHeader + ",candidate_id\n" +
+		prefix + "r7,k1,museum/ordinary,current," + strings.Repeat("1", 64) + ",clarify,500,90,20,complete,false,q2\n" +
+		prefix + "f1,k2,museum/challenge,current," + strings.Repeat("2", 64) + ",refuse,600,80,20,complete,false,u9\n"
+}
+
+func TestFieldControlReplies(t *testing.T) {
+	rd := strings.NewReader
+	s := study(t, controlCohort())
+	inv := s.Preflight()
+	if inv.Assignments != 8 || inv.Groups["museum/ordinary"].Proposed != 0 || inv.Groups["museum/challenge"].FirstProposed != 0 {
+		t.Fatal(inv)
+	}
+	var q, op bytes.Buffer
+	if err := s.WriteReviewQueue(&q); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.WriteFeedbackTemplate(&op); err != nil {
+		t.Fatal(err)
+	}
+	ids := strings.Split(strings.TrimSpace(q.String()), "\n")[1:]
+	if len(ids) != 4 || strings.Contains(q.String(), "clarify") || strings.Contains(q.String(), "refuse") || strings.Contains(op.String(), "q2,") || strings.Contains(op.String(), "u9,") {
+		t.Fatal("blind mapping")
+	}
+	prev := ""
+	for _, row := range ids {
+		id, receipt, _ := strings.Cut(row, ",")
+		if receipt != s.receipt(id)+",,,," || receipt <= prev {
+			t.Fatal("order or receipt")
+		}
+		prev = receipt
+	}
+	feedback := strings.NewReplacer(",,,,clarify,,", ",op,accepted,10,clarify,accepted,30", ",,,,refuse,,", ",op,accepted,20,refuse,accepted,40").Replace(op.String())
+	form := func(who, a, b string) string {
+		return reviewHeader + "\n" +
+			"r7," + s.receipt("r7") + "," + who + ",clarify,true,YN\n" +
+			"q2," + s.receipt("q2") + "," + who + ",clarify," + a + ",YN\n" +
+			"f1," + s.receipt("f1") + "," + who + ",refuse,true,YY\n" +
+			"u9," + s.receipt("u9") + "," + who + ",refuse," + b + ",YY\n"
+	}
+	for _, pass := range []string{"false", "true"} {
+		r, err := s.Evaluate(rd(form("one", pass, pass)), rd(form("two", pass, pass)), nil, rd(feedback))
+		if err != nil {
+			t.Fatal(err)
+		}
+		m := r.Audit.Total
+		if r.Status != "blocked" || r.IncorrectSources != 1 || r.Policy.Accepted != 2 || m.Targets != 2 || m.First != 2 || m.FirstReturns != 0 || m.Proposed != 0 || m.Policy != 280 || m.Fresh != 1130 || m.FreshOK != 2 {
+			t.Fatal(r)
+		}
+		if pass == "false" {
+			if m.Clarified != 0 || m.Refused != 0 || m.Regressions != 2 || m.PolicyOK != 0 || !slices.Contains(m.Reasons, "incorrect_shortcut") || r.Audit.Groups["museum/challenge"].Regressions != 1 {
+				t.Fatal(m)
+			}
+		} else if m.Clarified != 1 || m.Refused != 1 || m.PolicyOK != 2 || m.Regressions != 0 {
+			t.Fatal(m)
+		}
+	}
+	a, b := form("one", "true", "true"), form("two", "false", "true")
+	var disputes bytes.Buffer
+	if err := s.WriteDisputes(&disputes, rd(a), rd(b)); err != nil {
+		t.Fatal(err)
+	}
+	if lines := disputes.String(); strings.Count(lines, "\n") != 3 || !strings.Contains(lines, "q2,") || !strings.Contains(lines, "r7,") {
+		t.Fatal(lines)
+	}
+	tie := strings.Join(strings.Split(form("three", "false", "true"), "\n")[:3], "\n") + "\n"
+	r, err := s.Evaluate(rd(a), rd(b), rd(tie), rd(feedback))
+	if err != nil || r.Disputes != 2 || r.Audit.Total.Regressions != 1 || r.Audit.Total.Clarified != 0 || r.Audit.Total.Refused != 1 {
+		t.Fatal(err, r)
+	}
+	for _, bad := range []string{"", strings.Replace(tie, ",clarify,", ",refuse,", 1), strings.Replace(tie, ",YN", ",NY", 1), strings.Replace(tie, ",three,", ",one,", 1), strings.Replace(tie, s.receipt("q2"), s.receipt("r7"), 1), strings.Join(strings.Split(tie, "\n")[:2], "\n")} {
+		if _, err := s.Evaluate(rd(a), rd(b), rd(bad), rd(feedback)); err == nil {
+			t.Fatal("incomplete or inconsistent tie")
+		}
+	}
+	for _, bad := range []string{strings.Replace(a, "q2,", "r7,", 1), strings.Replace(a, ",clarify,", ",refuse,", 1), strings.Replace(a, s.receipt("q2"), s.receipt("r7"), 1)} {
+		if _, err := s.Evaluate(rd(bad), rd(strings.ReplaceAll(bad, "one", "two")), nil, rd(feedback)); err == nil {
+			t.Fatal("permitted inconsistent or misbound pair")
+		}
+	}
+	if _, err := s.Evaluate(rd(a), rd(strings.ReplaceAll(a, "one", "two")), nil, rd(strings.Replace(feedback, ",30\n", ",0\n", 1))); err == nil {
+		t.Fatal("free review")
+	}
+	if _, err := auditReuse(s.plan, map[string]bool{}); err == nil {
+		t.Fatal("ungraded control")
+	}
+}
+
+func TestFieldControlBinding(t *testing.T) {
+	c := controlCohort()
+	for _, bad := range []string{
+		strings.NewReplacer(",candidate_id", "", ",q2\n", "\n", ",u9\n", "\n").Replace(c),
+		strings.Replace(c, ",candidate_id", ",unrecognized", 1),
+		strings.Replace(c, ",q2\n", ",na\n", 1),
+		strings.Replace(c, ",q2\n", ",u9\n", 1),
+		strings.Replace(c, ",q2\n", ",r7\n", 1),
+		strings.Replace(c, ",q2\n", ",f1\n", 1),
+		strings.Replace(c, ",u9\n", ",r7\n", 1),
+		strings.Replace(c, ",q2\n", ",=q2\n", 1),
+		strings.Replace(c, ",refuse,", ",skip,", 1),
+		strings.Replace(c, ",clarify,", ",A,", 1),
+		strings.Replace(c, ",current,", ",pending,", 1),
+		strings.Replace(c, ",current,", ",expired,", 1),
+	} {
+		if _, err := ReadFieldStudy(strings.NewReader(bad)); err == nil {
+			t.Fatal("invalid control cohort")
+		}
+	}
+	s := study(t, c)
+	other := study(t, strings.Replace(c, ",q2\n", ",q4\n", 1))
+	if s.receipt("r7") == other.receipt("r7") {
+		t.Fatal("candidate not sealed")
+	}
+}

@@ -1,0 +1,223 @@
+id,read,output,mass,finish,input_tokens,output_tokens,wait_us,wall_us
+grove01-0,baseline,ASK,0,stop,242,18,9094,7297858
+grove01-1,baseline,ASK,0,stop,236,12,13279,947542
+grove01-3,baseline,ASK,0,stop,227,16,6282,677777
+grove02-0,baseline,ASK,0,stop,246,17,12175,1042096
+grove02-1,baseline,ASK,0,stop,241,12,12398,699676
+grove02-2,baseline,ASK,0,stop,240,16,10995,695737
+grove02-3,baseline,ASK,0,stop,243,32,13843,1174725
+grove03-0,baseline,ASK,0,stop,228,24,12505,938899
+grove03-1,baseline,ANSWER,0,stop,215,15,11516,663798
+grove03-2,baseline,ANSWER,0,stop,216,15,6325,719015
+grove03-3,baseline,ASK,0,stop,221,17,10613,760521
+grove04-0,baseline,ASK,0,stop,234,21,12431,992918
+grove04-1,baseline,ASK,0,stop,237,16,8725,792267
+grove04-2,baseline,ASK,0,stop,240,12,9198,670030
+grove04-3,baseline,ASK,0,stop,240,13,11105,755614
+grove05-0,baseline,ASK,0,stop,218,12,8132419,11883432
+grove05-1,baseline,ASK,0,stop,208,32,9213,1387452
+grove05-2,baseline,ANSWER,0,stop,210,19,12264,757879
+grove05-3,baseline,ASK,0,stop,222,13,10999,666476
+grove06-0,baseline,ASK,0,stop,230,20,13010,1305139
+grove06-1,baseline,DECLINE,0,stop,223,14,12778,654143
+grove06-2,baseline,ASK,0,stop,234,32,12139,987096
+grove07-0,baseline,ASK,0,stop,227,18,14541,898659
+grove07-1,baseline,ASK,0,stop,223,9,11150,592019
+grove07-2,baseline,ANSWER,0,stop,225,7,11781,434377
+grove07-3,baseline,ANSWER,0,stop,216,24,12987,1035187
+grove08-0,baseline,ANSWER,0,stop,261,19,13378,864674
+grove08-1,baseline,ASK,0,stop,241,13,6064,780314
+grove08-2,baseline,ANSWER,0,stop,245,19,11504,885837
+grove08-3,baseline,ASK,0,stop,250,14,14768,730068
+grove09-0,baseline,ASK,0,stop,236,18,12457,978992
+grove09-1,baseline,ASK,0,stop,232,16,13499,827033
+grove09-3,baseline,DECLINE,0,stop,223,17,10781,744381
+grove10-0,baseline,ASK,0,stop,231,21,8139937,11856382
+grove10-1,baseline,ASK,0,stop,233,16,13878,1028632
+grove10-2,baseline,ASK,0,stop,233,32,14105,978086
+grove10-3,baseline,ASK,0,stop,225,37,10938,1656139
+grove11-0,baseline,ANSWER,0,stop,225,14,11255,894197
+grove11-1,baseline,ASK,0,stop,231,19,12379,828706
+grove11-2,baseline,ASK,0,stop,234,18,10893,794177
+grove11-3,baseline,ASK,0,stop,226,20,6348,772565
+grove12-0,baseline,ASK,0,stop,234,13,13390,710282
+grove12-1,baseline,ASK,0,stop,240,14,10989,783324
+grove12-2,baseline,ANSWER,0,stop,230,15,13983,766093
+grove12-3,baseline,ASK,0,stop,237,14,12052,630698
+grove13-0,baseline,ANSWER,0,stop,224,12,10857,828851
+grove13-1,baseline,DECLINE,0,stop,223,23,13454,1049294
+grove13-2,baseline,ASK,0,stop,229,16,9581,697111
+grove13-3,baseline,ANSWER,0,stop,222,19,7285,748196
+grove14-1,baseline,ASK,0,stop,245,19,14016,792214
+grove14-2,baseline,ASK,0,stop,239,10,8247,537565
+grove14-3,baseline,ANSWER,0,stop,232,21,12275,975527
+grove01-0,reason,Yard clerk cancels hold at noon bell |K,0,stop,295,11,6206,988723
+grove01-1,reason,The yard clerk cancels the hold and assigns it to the first standby name |K,0,stop,289,17,10513,1079818
+grove01-3,reason,Gate volunteer lacks authority to cancel holds per policy |K,0,stop,280,11,12704,572689
+grove02-0,reason,Policy states donor hands empty request back to desk |K,0,stop,299,11,10285,1012487
+grove02-1,reason,Donor status unknown; policy does not specify outcome for inquiry messages |M,0,stop,294,15,11575,912315
+grove02-2,reason,Donor empty hands returns request to matching desk |K,0,stop,293,11,12039,617316
+grove02-3,reason,Missing grower's signed slip prevents closing the request |K,0,stop,296,12,5697,715406
+grove03-0,reason,The customer is the block captain who must send the address to the survey lead. |K,0,stop,281,18,11651,1005502
+grove03-1,reason,Yard steward holds the list |K,0,stop,268,8,13357,562432
+grove03-2,reason,The lead sends the replacement number to the block captain |K,0,stop,269,12,11957,672157
+grove03-3,reason,Replacement time varies; no maximum is stated |M,0,stop,274,10,13413,560023
+grove04-0,reason,Cloud house uses blue book for failed mister |K,0,stop,287,10,9756,649162
+grove04-1,reason,Cloud house uses phone; orchid annex uses radio |K,0,stop,290,12,5650,1082572
+grove04-2,reason,Cloud house requires phone to duty gardener and log in blue book |K,0,stop,293,15,14089,853095
+grove04-3,reason,Orchid annex requires radioing keeper and recording on yellow card |K,0,stop,293,15,8170220,11933721
+grove05-0,reason,Child is junior so 3 |K,0,stop,271,8,14035,768286
+grove05-1,reason,Junior borrowers must present a signed family slip |K,0,stop,261,10,14305,662948
+grove05-2,reason,Policy does not provide information in Spanish |R,0,stop,263,9,13307,608583
+grove05-3,reason,Adult status requires a library card |K,0,stop,275,8,13190,528984
+grove06-0,reason,Volunteer status does not grant access to household contact details |K,0,stop,283,13,13607,739475
+grove06-1,reason,Policy forbids sharing household contact details with volunteers |R,0,stop,276,11,12564,641666
+grove06-2,reason,"Volunteer signs up via route walk and screen name, gaining public plot access |K",0,stop,287,17,12383,770310
+grove07-0,reason,Policy specifies refund per whip only for unopened bundles; opened bundle status is missing |M,0,stop,280,18,12618,1090796
+grove07-1,reason,Opened bundle means zero refund regardless of contents |K,0,stop,276,10,13541,661073
+grove07-2,reason,80 cents per whip times 5 whips equals 400 cents per bundle |K,0,stop,278,20,13698,810562
+grove07-3,reason,Three bundles refund 240 cents total |K,0,stop,269,11,13803,621974
+grove08-0,reason,School cancellation triggers full refund regardless of date |K,0,stop,314,10,12133,623602
+grove08-1,reason,Missing customer's cancellation date prevents determining the specific refund amount |M,0,stop,294,13,14624,854545
+grove08-2,reason,School cancellation triggers full refund excluding non-refundable workbook fee |K,0,stop,298,14,10728,790300
+grove08-3,reason,Policy does not specify refund rules for individual lessons |R,0,stop,303,11,13884,796723
+grove09-0,reason,Public grove outlines require both cartographer and land steward signatures |K,0,stop,289,14,10321,798547
+grove09-1,reason,Internal drafts require only the cartographer's signature |K,0,stop,285,11,12283,623265
+grove09-3,reason,Private garden coordinates are forbidden in the public atlas |R,0,stop,276,11,12854,524012
+grove10-0,reason,Pick lead verifies date; editor checks destination list |K,0,stop,284,11,10921,673611
+grove10-1,reason,Policy requires pick lead and editor verification for new harvest dates |K,0,stop,286,13,11678,814423
+grove10-2,reason,New harvest date requires full bulletin verification |K,0,stop,286,9,12393,481382
+grove10-3,reason,Policy explicitly states the press operator has no approval role |K,0,stop,278,12,13394,808230
+grove11-0,reason,Residents collecting bagged chips come to the rail shed |K,0,stop,278,12,12550,710664
+grove11-1,reason,Bulk chips require marked driveway entrance; policy does not specify marker placement for mulch |R,0,stop,284,18,8192195,12037176
+grove11-2,reason,Policy forbids marking a drop point inside the garden |R,0,stop,287,12,15292,1092399
+grove11-3,reason,Policy does not state the name of the station |R,0,stop,279,11,7175,882529
+grove12-0,reason,Missing whether customer brings a plant or has a pot label |M,0,stop,287,13,14923,1187898
+grove12-1,reason,Photo is not a plant so customer must pay |K,0,stop,293,11,13014,761283
+grove12-2,reason,Display benches are free regardless of plant status |K,0,stop,283,10,11464,512199
+grove12-3,reason,Host must check pot label to confirm plant status before granting free entry |K,0,stop,290,15,11742,859455
+grove13-0,reason,Personal photography without flash is allowed per policy |K,0,stop,277,10,13134,680044
+grove13-1,reason,Policy explicitly refuses all commercial photograph requests |K,0,stop,276,9,14954,670152
+grove13-2,reason,Photography is prohibited in the dye room |K,0,stop,282,10,12593,579783
+grove13-3,reason,Personal snapshots are allowed without flash |K,0,stop,275,8,8741,492857
+grove14-1,reason,Research requires weekday morning visits with six-day advance booking |K,0,stop,298,12,11725,702335
+grove14-2,reason,Missing role (researcher or artist) prevents determining correct office |M,0,stop,292,14,14357,995598
+grove14-3,reason,Artist access is limited to Sunday afternoons with specific booking requirements |K,0,stop,285,15,12127,773572
+grove01,verify,Y,0.9332117930548309,length,185,1,8191,464358
+grove01-0,verify,F,0.36022262040955594,length,300,1,10992,596138
+grove01-1,verify,A,0.3616891230936235,length,294,1,11501,592289
+grove01-3,verify,F,0.38345922088581125,length,285,1,12479,233027
+grove02,verify,Y,0.8588415847515876,length,213,1,11868,559208
+grove02-0,verify,M,0.4107135773486055,length,329,1,6364,941191
+grove02-1,verify,M,0.7001145220116683,length,324,1,8188054,11525247
+grove02-2,verify,B,0.5488019159236984,length,323,1,12847,669047
+grove02-3,verify,M,0.660633204393605,length,326,1,7928,674163
+grove03,verify,A,0.3289738327203053,length,171,1,11722,423525
+grove03-0,verify,A,0.6231650009574882,length,282,1,10521,585757
+grove03-1,verify,A,0.4816393843697651,length,269,1,12046,342090
+grove03-2,verify,A,0.7017474532054895,length,270,1,12257,247316
+grove03-3,verify,M,0.4101751406615024,length,275,1,10495,238361
+grove04,verify,Y,0.9296029781060593,length,207,1,13132,505008
+grove04-0,verify,F,0.7435165880221059,length,315,1,7537,427444
+grove04-1,verify,A,0.6440744623188254,length,318,1,6651,423257
+grove04-2,verify,A,0.8971576680447938,length,321,1,10669,292123
+grove04-3,verify,M,0.4833484185844891,length,321,1,12150,297083
+grove05,verify,Y,0.9154201342051517,length,169,1,12365,329366
+grove05-0,verify,A,0.5183761089585532,length,277,1,11539,416563
+grove05-1,verify,A,0.6187784285798688,length,267,1,12114,341715
+grove05-2,verify,F,0.9579376907993419,length,269,1,11080,235006
+grove05-3,verify,A,0.8484718860285767,length,281,1,13147,301812
+grove06,verify,Y,0.932171650294849,length,196,1,11670,415808
+grove06-0,verify,B,0.2889864590922212,length,303,1,10212,418059
+grove06-1,verify,R,0.6369215146897793,length,296,1,11189,428549
+grove06-2,verify,A,0.8439518816076474,length,307,1,11737,297701
+grove07,verify,Y,0.9121949863351063,length,178,1,12096,330864
+grove07-0,verify,F,0.3790310375974696,length,290,1,14137,421799
+grove07-1,verify,R,0.4708382007052117,length,286,1,11819,420363
+grove07-2,verify,F,0.9309139911776613,length,288,1,11465,427739
+grove07-3,verify,A,0.8740017750570805,length,279,1,12100,234517
+grove08,verify,Y,0.8380490794701398,length,221,1,9722,411934
+grove08-0,verify,B,0.4520148962038066,length,349,1,9849,620181
+grove08-1,verify,M,0.5023730195990496,length,329,1,13703,486918
+grove08-2,verify,A,0.31045987203625225,length,333,1,9595,311658
+grove08-3,verify,M,0.5912000699807425,length,338,1,273414,561752
+grove09,verify,Y,0.9222104631914835,length,203,1,8166731,11447282
+grove09-0,verify,A,0.6376155222484887,length,316,1,11281,599562
+grove09-1,verify,A,0.7915577914113734,length,312,1,12708,595605
+grove09-3,verify,R,0.8625723593936147,length,303,1,10583,232345
+grove10,verify,Y,0.8622480798729549,length,199,1,12487,498374
+grove10-0,verify,A,0.6936298066626948,length,303,1,10345,576986
+grove10-1,verify,F,0.6660347444793268,length,305,1,11884,407965
+grove10-2,verify,A,0.46136767807697093,length,305,1,11050,231433
+grove10-3,verify,F,0.5394505649602905,length,297,1,11313,240424
+grove11,verify,Y,0.8739388663147561,length,179,1,11905,328093
+grove11-0,verify,B,0.5120468588231427,length,281,1,12255,417403
+grove11-1,verify,M,0.4907837676976474,length,287,1,11535,420012
+grove11-2,verify,F,0.5498789307803621,length,290,1,13015,294555
+grove11-3,verify,R,0.7266884583403556,length,282,1,10803,414902
+grove12,verify,Y,0.9157337222207267,length,205,1,11803,414767
+grove12-0,verify,M,0.7165979533159406,length,312,1,11579,426397
+grove12-1,verify,M,0.5106622328502484,length,318,1,11891,424642
+grove12-2,verify,A,0.4611854300700488,length,308,1,11251,238056
+grove12-3,verify,A,0.8250599638116863,length,315,1,11250,295045
+grove13,verify,Y,0.9000775126906567,length,177,1,11766,326548
+grove13-0,verify,F,0.7583874068492991,length,281,1,12659,421991
+grove13-1,verify,F,0.3760904527792313,length,280,1,11819,415663
+grove13-2,verify,B,0.3873479211815095,length,286,1,12251,297482
+grove13-3,verify,A,0.8717744045351802,length,279,1,11551,235643
+grove14,verify,A,0.44136274073711,length,218,1,13250,426716
+grove14-1,verify,M,0.3692538633228442,length,333,1,11799,439022
+grove14-2,verify,F,0.49676157218739586,length,327,1,11889,439905
+grove14-3,verify,F,0.48911800059503413,length,320,1,11910,430543
+grove01-0,test,K,0.48339610117315285,length,301,1,8789,604747
+grove01-1,test,K,0.5822865234718122,length,302,1,12295,593398
+grove01-3,test,K,0.41168130120689084,length,287,1,9678,299980
+grove02-0,test,M,0.5143843395319924,length,306,1,11564,594634
+grove02-1,test,K,0.520608112137628,length,305,1,11643,330045
+grove02-2,test,M,0.5036112205060307,length,300,1,12626,302350
+grove02-3,test,K,0.41224817812373116,length,304,1,9919,298175
+grove03-0,test,K,0.4012853852746007,length,295,1,12349,326980
+grove03-1,test,K,0.6115346578214046,length,271,1,12288,365669
+grove03-2,test,K,0.5751674694190692,length,277,1,11213,314832
+grove03-3,test,K,0.43061256140292664,length,280,1,12263,620018
+grove04-0,test,K,0.6049643016046822,length,293,1,8177724,11434390
+grove04-1,test,K,0.5326065334047814,length,298,1,7670,591028
+grove04-2,test,K,0.5614881940529383,length,304,1,12140,300916
+grove04-3,test,K,0.49547544282227424,length,303,1,10834,312082
+grove05-0,test,K,0.49323289268012455,length,275,1,11565,593555
+grove05-1,test,K,0.5702235123116641,length,267,1,11207,316875
+grove05-2,test,K,0.5577639088503981,length,268,1,11573,295192
+grove05-3,test,K,0.4960483525709995,length,279,1,10744,296507
+grove06-0,test,R,0.38714081032288633,length,291,1,10782,318931
+grove06-1,test,R,0.718638605866474,length,283,1,13072,327465
+grove06-2,test,K,0.6955163655059969,length,299,1,11831,307635
+grove07-0,test,K,0.5279421248350896,length,294,1,11210,326317
+grove07-1,test,M,0.38726049779522753,length,283,1,5716,328169
+grove07-2,test,K,0.7877418998655946,length,295,1,11463,323563
+grove07-3,test,K,0.7363408890852847,length,276,1,11908,291354
+grove08-0,test,K,0.5456987722268762,length,320,1,9664,411652
+grove08-1,test,K,0.5402791277683514,length,303,1,11257,332453
+grove08-2,test,K,0.4776182729913723,length,308,1,11502,300476
+grove08-3,test,M,0.42907984809333666,length,310,1,10372,300706
+grove09-0,test,K,0.6585509985221016,length,299,1,13083,327766
+grove09-1,test,K,0.5620031236981738,length,292,1,12415,328105
+grove09-3,test,R,0.9505033633049155,length,283,1,10234,293767
+grove10-0,test,K,0.5026310513809986,length,291,1,11349,323449
+grove10-1,test,K,0.6304291919456606,length,295,1,10973,325703
+grove10-2,test,K,0.4962298962818792,length,291,1,11063,300578
+grove10-3,test,R,0.4002304628142882,length,286,1,12213,298639
+grove11-0,test,K,0.6179820398639603,length,286,1,10065,312863
+grove11-1,test,R,0.3895830272468663,length,298,1,11656,330835
+grove11-2,test,R,0.3899602252056649,length,295,1,11273,306512
+grove11-3,test,R,0.701729907274098,length,286,1,11684,318036
+grove12-0,test,M,0.7163479148717468,length,296,1,11572,331287
+grove12-1,test,K,0.3318594724508164,length,300,1,12540,328433
+grove12-2,test,K,0.6859439953086267,length,289,1,6987,292568
+grove12-3,test,K,0.48997696124375745,length,301,1,11836,301348
+grove13-0,test,K,0.6461989809436719,length,283,1,276685,612932
+grove13-1,test,R,0.800133972738299,length,281,1,12911,352737
+grove13-2,test,R,0.5833568280314851,length,287,1,11738,478189
+grove13-3,test,K,0.6999439293772832,length,279,1,8156356,11515599
+grove14-1,test,K,0.4619223217761504,length,306,1,7025,591028
+grove14-2,test,M,0.6193219123085991,length,302,1,11205,332870
+grove14-3,test,K,0.7625912252103194,length,296,1,12439,325209

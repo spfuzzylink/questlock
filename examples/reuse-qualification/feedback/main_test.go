@@ -23,22 +23,41 @@ func sample(t *testing.T) string {
 
 func TestBlindFeedback(t *testing.T) {
 	raw := sample(t)
-	for _, arm := range []string{"A", "B"} {
+	for _, arm := range []string{"A", "B", "clarify", "refuse"} {
 		input := strings.Replace(raw, ",A,", ","+arm+",", 1)
+		shortcut := arm == "clarify" || arm == "refuse"
+		if shortcut {
+			rows := strings.Split(strings.TrimSpace(input), "\n")
+			rows[0] += ",candidate_id"
+			rows[1] += ",q5"
+			for i := 2; i < len(rows); i++ {
+				rows[i] += ",na"
+			}
+			input = strings.Join(rows, "\n") + "\n"
+			if _, err := plan(strings.NewReader(strings.Replace(input, ",q5\n", ",na\n", 1)), make([]byte, 32)); err == nil {
+				t.Fatal("allocated a ticket without a separate output", arm)
+			}
+		}
 		b, err := plan(strings.NewReader(input), make([]byte, 32))
 		if err != nil {
-			t.Fatal(err)
+			t.Fatal(arm, err)
 		}
-		if len(b.jobs) != 4 || strings.Contains(b.private.String(), "q4") || !strings.Contains(b.private.String(), ","+arm+"\n") {
+		queue := strings.Split(strings.TrimSuffix(b.queue.String(), "\n"), "\n")
+		if len(b.jobs) != 4 || len(queue) != 4 || strings.Contains(b.private.String(), "q4") || strings.Contains(b.private.String(), "q5") {
 			t.Fatal("incorrect audience")
 		}
 		var commands strings.Builder
+		var candidateTicket string
 		for i, j := range b.jobs {
-			if !token.MatchString(j.ticket) || j.ticket != strings.Fields(b.queue.String())[i] {
+			if !token.MatchString(j.ticket) || j.ticket != queue[i] {
 				t.Fatal("queue")
 			}
 			verdict := "accepted"
 			if j.offset == 6 {
+				candidateTicket = j.ticket
+				if !strings.Contains(b.private.String(), j.ticket+",q1,"+b.rows[1][1]+","+arm+"\n") {
+					t.Fatal("candidate ticket lost the original case or receipt", arm)
+				}
 				verdict = "corrected"
 			} else if j.row == 2 {
 				verdict = "rejected"
@@ -61,8 +80,17 @@ func TestBlindFeedback(t *testing.T) {
 		if err := review(strings.NewReader(b.queue.String()), "operator", strings.NewReader(commands.String()), &prompt, &result, now); err != nil {
 			t.Fatal(err)
 		}
-		if strings.Contains(prompt.String(), "q1") || strings.Contains(prompt.String(), "candidate") || strings.Count(result.String(), ",2\n") != 4 {
-			t.Fatal("timer or blinding")
+		for _, hidden := range []string{"q1", "q5", "candidate", "clarify", "refuse"} {
+			if strings.Contains(prompt.String(), hidden) {
+				t.Fatal("prompt leaked", hidden)
+			}
+		}
+		if strings.Count(result.String(), ",2\n") != 4 {
+			t.Fatal("timer")
+		}
+		incomplete := strings.Replace(result.String(), candidateTicket+",operator,corrected,2\n", "", 1)
+		if _, err := b.join(strings.NewReader(incomplete)); err == nil {
+			t.Fatal("accepted missing candidate timing", arm)
 		}
 		joined, err := b.join(strings.NewReader(result.String()))
 		if err != nil {
@@ -75,17 +103,30 @@ func TestBlindFeedback(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		var blind bytes.Buffer
+		if err := study.WriteReviewQueue(&blind); err != nil {
+			t.Fatal(err)
+		}
 		grades := func(name string) *bytes.Buffer {
 			var w bytes.Buffer
-			fmt.Fprintln(&w, "id,receipt,reviewer,truth,fresh_ok,sources_ok")
-			for i, v := range []string{arm + ",true,YY", "clarify,true,YY", "fresh,true,na"} {
-				fmt.Fprintf(&w, "q%d,%s,%s,%s\n", i+1, b.rows[i+1][1], name, v)
+			values := map[string]string{
+				"q1": arm + ",true,YY",
+				"q2": "clarify,true,YY",
+				"q3": "fresh,true,na",
+				"q5": arm + ",false,YY", // Right action, incorrect generated text.
+			}
+			for line := range strings.Lines(blind.String()) {
+				id, _, _ := strings.Cut(line, ",")
+				w.WriteString(strings.Replace(line, ",,,,", ","+name+","+values[id], 1))
 			}
 			return &w
 		}
 		report, err := study.Evaluate(grades("one"), grades("two"), nil, bytes.NewReader(joined))
 		if err != nil || report.Policy.Corrected != 1 || report.Fresh.Rejected != 1 || report.Policy.HumanMS != 6 || report.Status != "blocked" {
 			t.Fatal("field join", err)
+		}
+		if shortcut && (report.Audit.Total.Proposed != 0 || report.Audit.Total.Regressions != 1) {
+			t.Fatal("incorrect text must fail independently of matching action", arm)
 		}
 		if _, err := study.Evaluate(grades("operator"), grades("two"), nil, bytes.NewReader(joined)); err == nil {
 			t.Fatal("role overlap")

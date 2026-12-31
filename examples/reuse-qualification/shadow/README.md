@@ -11,6 +11,10 @@ See the [context, selection and cost experiments](screens.md) for three
 additional periods and the [field study](../../../docs/reuse-field-study.md)
 for the separate human evaluation workflow.
 
+The [policy-only reading](isolation.md) identified some missing facts and
+unsupported requests on a new observatory workload. It held 19 current
+requests and found only one of 32 valid reuses. Both gates remain open.
+
 The [paired reader study](pair.md) traces 24 missed opportunities.
 A new model recovered five earlier misses and lost one previous success.
 It proposed only one correct copy in the next period.
