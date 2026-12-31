@@ -10,7 +10,9 @@ import (
 	"io"
 	"math"
 	"os"
+	"strings"
 	"time"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/spfuzzylink/questlock/outcomes"
@@ -188,6 +190,21 @@ func readOutcomeJSON(path string, target any) error {
 	return nil
 }
 
+// Match encoding/json's case-insensitive struct field lookup, including
+// Unicode equivalents such as long s. Choose the smallest rune in each
+// SimpleFold cycle so duplicate detection stays linear in the input size.
+func outcomeFieldName(name string) string {
+	return strings.Map(func(r rune) rune {
+		for {
+			next := unicode.SimpleFold(r)
+			if next <= r {
+				return next
+			}
+			r = next
+		}
+	}, name)
+}
+
 // encoding/json otherwise silently accepts duplicate keys. Validate the full
 // token stream before decoding a typed, explicitly supplied metadata snapshot.
 func uniqueOutcomeJSON(data []byte) error {
@@ -215,6 +232,7 @@ func uniqueOutcomeJSON(data []byte) error {
 					return err
 				}
 				name, ok := key.(string)
+				name = outcomeFieldName(name)
 				if !ok || seen[name] {
 					return errors.New("duplicate key")
 				}

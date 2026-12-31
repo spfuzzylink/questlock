@@ -98,4 +98,18 @@ func TestOutcomeIntakeCLIRequiresBoundedExplicitWindow(t *testing.T) {
 			t.Fatal("invalid intake flags accepted or leaked")
 		}
 	}
+	for _, raw := range []string{
+		`[{"id":"a","ID":"b","revision":"r"}]`,
+		`[{"id":"a","revision":"r","Revision":"s"}]`,
+		`[{"id":"a","revision":"r","revi\u017fion":"s"}]`,
+	} {
+		if err := os.WriteFile(path, []byte(raw), 0600); err != nil {
+			t.Fatal(err)
+		}
+		var output, diagnostics bytes.Buffer
+		err := outcomeCommandIO([]string{"intake", "--broker", server.URL, "--cohort", path, "--since", "2024-01-01T00:00:00Z"}, &output, &diagnostics)
+		if err == nil || reads.Load() != 0 || output.Len() != 0 || diagnostics.Len() != 0 {
+			t.Fatal("ambiguous revision reached broker or produced output")
+		}
+	}
 }
