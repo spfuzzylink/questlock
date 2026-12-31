@@ -8,6 +8,10 @@ It cannot enroll users, authenticate people, serve answers or approve a
 deployment. The study leaves the existing fresh path and exact replay in
 place. The most favorable result is `shadow_only`.
 
+Start with the [independent review exercise](reviewer-onboarding.md)
+using fictional cases. For an empty operator queue, check the
+[selected outcome receipts](outcomes.md#diagnose-an-empty-review-queue) in the intended scope.
+
 See the [synthetic verifier experiments](../examples/reuse-qualification/shadow/screens.md)
 for examples of why both gates matter.
 

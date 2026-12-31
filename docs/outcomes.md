@@ -140,6 +140,7 @@ methods:
 | --- | --- |
 | `Record(ctx, task, run)` | Append content-free current-invocation accounting; an identical run ID/payload recovers its original receipt. Run registration can retry broker version conflicts, but never an uncertain transport result. |
 | `Get(ctx, task)` | Read the task's runs, feedback history, current state, and version. |
+| `Intake(ctx, tasks, since)` | Count review signals for 1–256 explicit task revisions since an inclusive UTC start. |
 | `Feedback(ctx, task, expectedVersion, event)` | Record the intentional review decision against the version reviewed; a new event never rebases onto newer state. |
 | `Report(ctx, tasks, hourlyRateUSD)` | Report 1–256 explicitly selected task revisions; a nil rate means unknown human valuation. |
 
@@ -149,6 +150,68 @@ completion/durability, fresh or reused invocation status, usage coverage, output
 digest, and nullable cost estimate with its basis. A known local token charge or
 reuse charge can be zero; unknown cost is `null`. Stored snapshots also include
 the broker version and creation time for each run and feedback event.
+
+## Diagnose an empty review queue
+
+### What
+
+`outcome intake` is an experimental, read-only diagnostic. Supply the private
+cohort of task revisions you expected to review. It returns counts only, without
+task identifiers, keys, digests or answers. It sends no review requests,
+changes no tracking defaults and records no feedback.
+
+### Why
+
+An empty queue can mean a run stopped, a reviewer already responded, or a new
+run used an older revision. A missing ledger alone cannot tell you whether
+tracking was disabled, registration failed, or the cohort or scope was wrong.
+Work outside the cohort is invisible.
+
+### How
+
+Build the current source and use the authenticated broker for the intended
+scope. Use the same private JSON array as `outcome report`, with one entry per
+distinct task revision, for example `[{"id":"sample","revision":"r1"}]`.
+
+```sh
+questlock outcome intake --cohort /absolute/path/to/private/cohort.json \
+  --since 2026-01-01T00:00:00Z --broker http://127.0.0.1:8080
+```
+
+The window includes `--since` through `observed_at` at the start of the scan.
+These are recording times. A delayed registration may describe earlier work.
+The following counts sum to `task_count`.
+
+| Count | Meaning |
+| --- | --- |
+| `missing_receipts` | The selected revision had no outcome ledger on either read. Check the original tracking result before attempting metadata recovery. |
+| `invalid_or_mismatched` | A ledger failed validation, had inconsistent creation metadata or contained a timestamp after the scan began. Inspect privately. |
+| `changed_during_read` | Presence or version changed between reads. Recheck after writes settle. |
+| `before_window` | All recorded activity predates the window. |
+| `late_activity` | A revision spans the boundary. Later runs or feedback on older work stay separate. |
+| `in_window.task_count` | All recorded activity falls within the window. |
+
+Within `in_window`, `completed`, `quality_failed` and `stopped` count the latest
+run by commit order. Additional counts overlap those totals.
+
+- `current_feedback` means the latest feedback refers to the latest run.
+  `prior_feedback` means it refers to an earlier run. Either can include a
+  rewrite, rejection or reopening.
+- `repeated_runs` needs manual inspection. Its `request_mismatches` subset has
+  differing request digests under one revision.
+- For a single completed run with no feedback, the final checked target
+  attempt determines the count. `fresh_unreviewed` counts new generation,
+  `edited_unreviewed` counts new deterministic edits and `reused_unreviewed`
+  counts previously stored results, including replayed edits. A replay
+  alone gives no evidence of applicability to a different request.
+
+The command reads only selected outcome metadata, up to twice per revision,
+without listing artifacts or contacting a model. Version checks cannot provide
+an atomic cohort snapshot. A broker access or transport failure aborts the
+report. `output_availability` stays `unverified` because receipts cannot confirm
+that retained output is accessible or unexpired. Before requesting a review,
+confirm the intended run, retained output and consent privately. Counts alone
+establish neither production eligibility nor human acceptance.
 
 ## What the cost report includes
 

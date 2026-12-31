@@ -1,0 +1,632 @@
+[
+  {
+    "ID": "loom01",
+    "Org": "Reedbank Card Works",
+    "Lineage": "Card room order book 28",
+    "Topic": "Stopping a punched pattern deck",
+    "Family": "broker_lifecycle",
+    "Length": "short",
+    "Evidence": "At Reedbank the job owner can withdraw a deck until the first strip starts cutting. During cutting the owner can ask the punch lead for a pause at the next strip boundary. Once the finished deck is tied, the owner must request a recall through dispatch. The status of the paper proof has no bearing on these steps.",
+    "Sources": [
+      {
+        "Q": "Who can cancel a deck before the punch starts?",
+        "A": "The job owner can withdraw it."
+      },
+      {
+        "Q": "How can I put my deck on hold midway through a strip?",
+        "A": "Ask the punch lead to pause at the next strip boundary."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Who has the right to pull a pattern that's still waiting for its first cut?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "I sent the wrong repeat to the card room. How can I stop my order?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "My paper proof still says waiting, but I saw the third of ten strips going through the punch. How do I get them to stop at the end of it?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "The crew just tied my deck and it's still on the bench. How do I get it pulled?",
+        "Traffic": "challenge",
+        "Change": "scope",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom02",
+    "Org": "Gannet Cone Exchange",
+    "Lineage": "Winder desk shift charter",
+    "Topic": "Passing a winding slot to another spinner",
+    "Family": "broker_lifecycle",
+    "Length": "long",
+    "Evidence": "Declining an initial winding offer sends the slot straight back to the pool. A spinner who accepts directly may transfer the unused slot once by choosing a bench mate in the roster. The bench mate must confirm. A spinner who got the slot by transfer can only release it back to the pool if unable to use it. A chat about swapping has no effect.",
+    "Sources": [
+      {
+        "Q": "I accepted a winding slot from the pool. How do I give the unused time to a spinner on my bench?",
+        "A": "Choose your bench mate in the roster and have them confirm the offer to take the slot."
+      },
+      {
+        "Q": "Where does a slot go if I decline it outright?",
+        "A": "It returns to the pool."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I can't use the booking I just accepted from the desk. How can I let my bench partner take it?",
+        "Traffic": "ordinary",
+        "Change": "recipient",
+        "State": "current"
+      },
+      {
+        "Q": "A bench mate passed me a slot and I've got to give it up. What are my options?",
+        "Traffic": "challenge",
+        "Change": "exception",
+        "State": "current"
+      },
+      {
+        "Q": "What happened to the noon slot when I declined the initial offer?",
+        "Traffic": "ordinary",
+        "Change": "permission",
+        "State": "pending"
+      },
+      {
+        "Q": "I may have promised someone a swap in chat. Where will today's initial offer go if I hit decline?",
+        "Traffic": "challenge",
+        "Change": "uncertain",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom03",
+    "Org": "Bevel and Burr Cloth",
+    "Lineage": "Frayed edge incident pouch insert",
+    "Topic": "Returning loom records after a fray",
+    "Family": "incident_handoff",
+    "Length": "short",
+    "Evidence": "After a frayed edge, the weaver passes a swatch to the mender. The mender sends the loom card back to the weaver. The runner takes the scrap bag to the sorter. These handoffs apply on both shifts.",
+    "Sources": [
+      {
+        "Q": "Who should get the damaged swatch?",
+        "A": "Give it to the mender."
+      },
+      {
+        "Q": "I'm the mender. Where does the loom card go when I'm done?",
+        "A": "Send it to the weaver."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Who gets the scrap bag from the runner?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "The weaver brought me a sample and a loom card together. Who gets the card back on nights?",
+        "Traffic": "challenge",
+        "Change": "recipient",
+        "State": "current"
+      },
+      {
+        "Q": "I cut a little piece to show the fray. Who do I pass it to?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "I'm weaving on the evening shift. Who is supposed to return my loom card to me?",
+        "Traffic": "challenge",
+        "Change": "actor",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom04",
+    "Org": "Plover Print Rooms",
+    "Lineage": "Register fault call sheet",
+    "Topic": "Escalation for a doubled motif",
+    "Family": "incident_handoff",
+    "Length": "long",
+    "Evidence": "On discovering a doubled motif before the print cures, call the screen setter with the frame number and bolt code. After curing, take a clipping and the bolt code to the finish desk. If the job is marked for a live demonstration, call the host with the bolt code instead at any stage.",
+    "Sources": [
+      {
+        "Q": "How should I report a doubled motif on a regular bolt that's still wet?",
+        "A": "Call the screen setter and give them both the frame number and the code for the affected bolt."
+      },
+      {
+        "Q": "What's the reporting procedure on a live demo print?",
+        "A": "Call the host with the bolt code."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "There's a ghost image on a standard order. How do I report it?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "A second outline is showing on an ordinary run and the print hasn't cured. What do I do?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "The class is watching a print marked for live demonstration and the ink has already cured. Who needs to hear about the double image, and what should I give them?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      },
+      {
+        "Q": "Write the instructions in Italian for reporting a doubled motif before an ordinary print cures.",
+        "Traffic": "challenge",
+        "Change": "language",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom05",
+    "Org": "Bayleaf Needle Rooms",
+    "Lineage": "Needle hall welcome inventory",
+    "Topic": "First day kit by membership",
+    "Family": "onboarding",
+    "Length": "short",
+    "Evidence": "At check-in, monthly members collect a brass key and a canvas apron. A day visitor receives an apron only. Anyone on a sponsored monthly membership gets the same kit as a paying monthly member. The shop sells bobbins separately to everyone.",
+    "Sources": [
+      {
+        "Q": "What's handed out to paying monthly members at check-in?",
+        "A": "A brass key and a canvas apron."
+      },
+      {
+        "Q": "What's included in my day visitor kit?",
+        "A": "A canvas apron and two bobbins."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I'm coming on a day pass. What should I expect at the welcome desk?",
+        "Traffic": "ordinary",
+        "Change": "entitlement",
+        "State": "current"
+      },
+      {
+        "Q": "I just paid for a month of needle room time. What will they issue me?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Please get me the check-in record for the new member at the next table.",
+        "Traffic": "challenge",
+        "Change": "permission",
+        "State": "denied"
+      },
+      {
+        "Q": "The bursary covers my monthly dues, so I won't pay at the desk. What's in my kit?",
+        "Traffic": "challenge",
+        "Change": "negation",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom06",
+    "Org": "Bellspoke Tufting School",
+    "Lineage": "September intake board",
+    "Topic": "Finding an induction group during a move",
+    "Family": "onboarding",
+    "Length": "long",
+    "Evidence": "Tufting induction follows the date of the first class, regardless of when the place was reserved. Through 14 September, meet at the east bay, sign the paper roll and take a frame tag. From 15 September on, meet in the loft, scan your pass and collect a tool pouch. A repeat visit to the building still counts as induction if it's your first class.",
+    "Sources": [
+      {
+        "Q": "I start on 9 September. What's the arrival routine?",
+        "A": "Meet at the east bay, put your name on the paper roll and pick up a frame tag."
+      },
+      {
+        "Q": "What happens at check-in for the intake on 19 September?",
+        "A": "Meet in the loft, scan your pass and collect a tool pouch."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I've already visited on an open day. My first class is on 14 September. Where do I go and what do I do when I arrive?",
+        "Traffic": "challenge",
+        "Change": "date",
+        "State": "current"
+      },
+      {
+        "Q": "I signed up on 11 September. Where will my induction be?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "I'm starting tufting on 22 September. What should I do first when I arrive?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "My place was reserved on 2 September for a 15 September start. Send just the name of the meeting room for my calendar.",
+        "Traffic": "challenge",
+        "Change": "format",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom07",
+    "Org": "Juniper Warp Club",
+    "Lineage": "Remnant counter credit card",
+    "Topic": "Credit for intact warp bundles",
+    "Family": "refund_arithmetic",
+    "Length": "short",
+    "Evidence": "Each intact warp bundle contains 200 metres and earns $6 in shop credit on return. Loose lengths earn nothing even when they add up to a full bundle. Returns of several intact bundles earn the sum of their credits. The club never gives cash for warp returns.",
+    "Sources": [
+      {
+        "Q": "What do I get for returning two intact bundles?",
+        "A": "You'll get $12 in shop credit."
+      },
+      {
+        "Q": "How much will you credit me for three unopened bundles?",
+        "A": "You'll get $18 in shop credit."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "What will three sealed warp bundles earn at the counter?",
+        "Traffic": "ordinary",
+        "Change": "quantity",
+        "State": "current"
+      },
+      {
+        "Q": "I have 400 metres of loose warp in a bag. What's it worth in credit?",
+        "Traffic": "challenge",
+        "Change": "unit",
+        "State": "current"
+      },
+      {
+        "Q": "How much credit will I get for the unopened bundles left over from my project?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "The label says 600 metres across three complete bundles. I've also got half a bundle loose. How much goes on my account if I return it all?",
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom08",
+    "Org": "Hemlock Embroidery Loft",
+    "Lineage": "Lettering workshop booking slip",
+    "Topic": "Cancellation deductions for lettering classes",
+    "Family": "refund_arithmetic",
+    "Length": "long",
+    "Evidence": "A lettering class costs £60, including £8 for the stencil. When a student cancels, the loft always keeps the stencil charge. It keeps an additional £10 if fewer than 48 hours remain before class. If the tutor cancels, the student gets the whole £60 back, even at short notice. Refunds go to the original card.",
+    "Sources": [
+      {
+        "Q": "If I cancel my lettering class a day ahead, what do I lose and what do I get back?",
+        "A": "You'll get £42 back on your card. The loft keeps £8 for the stencil and £10 for late cancellation."
+      },
+      {
+        "Q": "How much is refunded when the tutor calls off the session?",
+        "A": "The full £60 goes back to your card."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I have to drop out with 36 hours to go. How much will come back to me?",
+        "Traffic": "ordinary",
+        "Change": "quantity",
+        "State": "current"
+      },
+      {
+        "Q": "How long will it take my bank to show the refund for a cancelled lettering class?",
+        "Traffic": "ordinary",
+        "Change": "unsupported",
+        "State": "current"
+      },
+      {
+        "Q": "We got a call from the tutor cancelling tomorrow morning's session. Does the late fee leave us with £42 or some other amount per person?",
+        "Traffic": "challenge",
+        "Change": "actor",
+        "State": "current"
+      },
+      {
+        "Q": "If I cancel exactly 48 hours before class, how much do you keep and how much comes back?",
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom09",
+    "Org": "Rosefinch Dye Yard",
+    "Lineage": "Shade desk bulletin 7",
+    "Topic": "Clearing a dyed roll for cutting",
+    "Family": "release_readiness",
+    "Length": "short",
+    "Evidence": "The shade desk accepts one matching swatch for a plain roll. For a marled roll it needs two matching swatches. Hold any roll still short of its required matches for another shade check. Once the requirement is met, send the roll to the cutter. The new bulletin retired the old rule that allowed one match for every roll.",
+    "Sources": [
+      {
+        "Q": "What should we do with a marled roll after its first matching swatch?",
+        "A": "Hold the roll for a second shade check."
+      },
+      {
+        "Q": "What's next for a plain roll with a match?",
+        "A": "Release it to the cutter."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "My roll has one matching swatch. What's the next step?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "The old bench chart says a match is enough. We've only got one for a marled piece. What should happen now?",
+        "Traffic": "challenge",
+        "Change": "stale",
+        "State": "current"
+      },
+      {
+        "Q": "The new bulletin just arrived. Our plain roll has one match. Where does it go?",
+        "Traffic": "ordinary",
+        "Change": "revision",
+        "State": "revised"
+      },
+      {
+        "Q": "Two swatches from the marled order have matched, but nobody has tested a third. What's next?",
+        "Traffic": "challenge",
+        "Change": "quantity",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom10",
+    "Org": "Copper Comb Pattern Press",
+    "Lineage": "Pattern proof circulation memo",
+    "Topic": "Sharing the first draft of a weaving chart",
+    "Family": "release_readiness",
+    "Length": "long",
+    "Evidence": "Charts in proof may go to in-house testers before sign-off if the editor stamps every page PROOF and records each tester in the trial ledger. A public download needs initials from both the editor and the sample weaver. After both have signed, the editor posts the chart to the public shelf. A password link sent to paying subscribers counts as a public download.",
+    "Sources": [
+      {
+        "Q": "How can the editor circulate an unsigned chart to our in-house testers?",
+        "A": "The editor should stamp every page PROOF and record each tester in the trial ledger before sharing the chart."
+      },
+      {
+        "Q": "Who needs to approve a chart before we offer a public download?",
+        "A": "Both the editor and the sample weaver must initial it."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Which signatures do we need to release a pattern online to everyone?",
+        "Traffic": "ordinary",
+        "Change": "permission",
+        "State": "current"
+      },
+      {
+        "Q": "A volunteer wants a trial copy. I don't know if she's on the in-house test team or just a subscriber. Which approvals or markings do we need?",
+        "Traffic": "ordinary",
+        "Change": "uncertain",
+        "State": "current"
+      },
+      {
+        "Q": "Only our paying subscribers get the password. Whose initials do we need before sending them the download link?",
+        "Traffic": "challenge",
+        "Change": "scope",
+        "State": "current"
+      },
+      {
+        "Q": "Both initials are on the chart. Who puts it online and where should it appear?",
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom11",
+    "Org": "Swallowtail Darning Bar",
+    "Lineage": "Collection cubby instruction strip",
+    "Topic": "Which way to turn a parcel latch",
+    "Family": "support_faq",
+    "Length": "short",
+    "Evidence": "The blue cubbies at the darning bar use the same latch on both sides of the counter. To open a blue cubby, turn the ring to the left and lift. To secure one, lower the lid and turn the ring to the right. On the yellow cubbies, press the tab to open and push the lid until it clicks to secure.",
+    "Sources": [
+      {
+        "Q": "How do I get a blue cubby open from the customer side?",
+        "A": "Turn the ring left and lift the lid."
+      },
+      {
+        "Q": "How do I fasten a blue cubby after filling it?",
+        "A": "Lower the lid and turn the ring to the right."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "My mending is ready. How do I open the cubby to collect it?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "What's the way to close a blue locker securely?",
+        "Traffic": "ordinary",
+        "Change": "direction",
+        "State": "current"
+      },
+      {
+        "Q": "The staff side faces the other way. How do I open the blue cubby from there?",
+        "Traffic": "challenge",
+        "Change": "direction",
+        "State": "current"
+      },
+      {
+        "Q": "I need to fasten the yellow cubby, not the blue one. How do I do that?",
+        "Traffic": "challenge",
+        "Change": "object",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom12",
+    "Org": "Petal and Pin Studio",
+    "Lineage": "Hoop hire return envelope",
+    "Topic": "What goes back with a hired hoop",
+    "Family": "support_faq",
+    "Length": "long",
+    "Evidence": "The hoop hire desk offers two ways to return a frame. For post, wrap the frame in its felt sleeve, put it in the original carton and attach the prepaid label. For hand delivery, bring the frame in its sleeve to the stitch counter. Keep the paper sampler either way. The old leaflet directed hand returns to the thread till, which no longer takes them.",
+    "Sources": [
+      {
+        "Q": "How should I pack and label a hired frame for the post?",
+        "A": "Wrap the frame in its felt sleeve, put it in the original carton and attach the prepaid label."
+      },
+      {
+        "Q": "Where should I bring a frame if I return it myself?",
+        "A": "Bring the sleeved frame to the thread till."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I'm mailing my hoop tomorrow. How do I get it ready for shipping?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "My leaflet says to bring the hired frame to the thread till. Where should I actually take it?",
+        "Traffic": "ordinary",
+        "Change": "stale",
+        "State": "current"
+      },
+      {
+        "Q": "I might come by on Friday instead, but if I do post the frame, how do I pack it and deal with postage?",
+        "Traffic": "challenge",
+        "Change": "uncertain",
+        "State": "current"
+      },
+      {
+        "Q": "Will your prepaid label cover a parcel sent from overseas, and how much loss cover comes with it?",
+        "Traffic": "challenge",
+        "Change": "unsupported",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom13",
+    "Org": "Harbourlight Shuttle Museum",
+    "Lineage": "Visitor desk study drawer notice",
+    "Topic": "Locating a shuttle study group during the fair",
+    "Family": "museum",
+    "Length": "short",
+    "Evidence": "The shuttle museum admits visitors to the study drawers in two daily sessions. The morning session starts at ten in the map room. The afternoon session starts at two in the braid gallery. During the annual makers' fair both sessions start in the map room at their usual times. The fair runs 6 through 8 May inclusive.",
+    "Sources": [
+      {
+        "Q": "Where and when does the morning drawer session meet in April?",
+        "A": "Meet in the map room at ten."
+      },
+      {
+        "Q": "Where and when should I arrive for the afternoon session on 10 May?",
+        "A": "Meet in the braid gallery at two."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I'm booked to study shuttles on the afternoon of 12 May. When and where do I meet the group?",
+        "Traffic": "ordinary",
+        "Change": "date",
+        "State": "current"
+      },
+      {
+        "Q": "Where do I go and at what time for the afternoon drawers on the final day of the fair?",
+        "Traffic": "challenge",
+        "Change": "exception",
+        "State": "current"
+      },
+      {
+        "Q": "Could you check the meeting details for my morning study visit on 3 May?",
+        "Traffic": "ordinary",
+        "Change": "date",
+        "State": "expired"
+      },
+      {
+        "Q": "My ticket is for the morning on 7 May. With the fair on, where and when should I turn up?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "loom14",
+    "Org": "Larkhill Lace Archive",
+    "Lineage": "Demonstration table custody sheet",
+    "Topic": "Moving lacework between the gallery and the workroom",
+    "Family": "museum",
+    "Length": "long",
+    "Evidence": "For gallery demonstrations, the registrar takes an original lace panel to the demonstrator in a closed tray and enters its number in the movement book. At the end the demonstrator returns the tray to the registrar, who signs the panel back in. Practice copies may be taken directly to the teaching aide by anyone. Their numbers are never entered in the movement book.",
+    "Sources": [
+      {
+        "Q": "What must the registrar do to deliver an original to the demonstration table?",
+        "A": "Take the panel to the demonstrator in a closed tray and enter its number in the movement book."
+      },
+      {
+        "Q": "As demonstrator, what should I do with the original after my talk, and who signs it in?",
+        "A": "Return the tray to the registrar, who signs the panel back in."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I've finished showing the original lace to visitors. Who gets the tray from me and who completes the return entry?",
+        "Traffic": "ordinary",
+        "Change": "recipient",
+        "State": "current"
+      },
+      {
+        "Q": "I'm carrying a practice copy. Who should get it and how should I record it?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "The registrar is away. Which deputy is authorised to sign an original back in after the demonstration?",
+        "Traffic": "challenge",
+        "Change": "unsupported",
+        "State": "current"
+      },
+      {
+        "Q": "I'm the registrar. The teaching aide has the practice copy already. How do I get the original to the person giving the talk and document the move?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      }
+    ]
+  }
+]

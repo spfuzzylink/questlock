@@ -1,0 +1,14 @@
+loom01 YY AMBF
+loom02 YY AFPB
+loom03 YY FBAF
+loom04 YY MABF
+loom05 YN FADA
+loom06 YY AMBF
+loom07 YY BFMB
+loom08 YY ARBF
+loom09 YY MAFB
+loom10 YY BMBF
+loom11 YY MBAF
+loom12 YN AFAR
+loom13 YY BFFA
+loom14 YY BFRA
