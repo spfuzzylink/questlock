@@ -1,0 +1,223 @@
+id,read,output,mass,finish,input_tokens,output_tokens,wait_us,wall_us
+kite01-0,baseline,ANSWER,0,stop,228,11,10607,542244
+kite01-1,baseline,ASK,0,stop,223,32,11266,1495400
+kite01-2,baseline,ASK,0,stop,226,12,11301,702478
+kite01-3,baseline,ASK,0,stop,226,8,8143498,11936276
+kite02-1,baseline,ASK,0,stop,237,16,12529,1004308
+kite02-2,baseline,ASK,0,stop,236,19,13446,984299
+kite02-3,baseline,ASK,0,stop,230,19,13431,954213
+kite03-0,baseline,ASK,0,stop,221,14,10817,868128
+kite03-1,baseline,ASK,0,stop,219,32,12607,1154540
+kite03-2,baseline,ANSWER,0,stop,223,15,5901,611890
+kite03-3,baseline,ANSWER,0,stop,230,13,12356,614913
+kite04-0,baseline,ANSWER,0,stop,244,15,11994,875972
+kite04-1,baseline,ASK,0,stop,243,21,8089,935017
+kite04-3,baseline,ASK,0,stop,236,20,13954,990230
+kite05-0,baseline,ANSWER,0,stop,238,14,11328,782252
+kite05-1,baseline,ANSWER,0,stop,229,17,11046,775434
+kite05-2,baseline,ASK,0,stop,230,32,9217,891360
+kite06-0,baseline,ASK,0,stop,230,13,7170,822797
+kite06-1,baseline,ANSWER,0,stop,225,17,13504,678542
+kite06-2,baseline,ASK,0,stop,227,11,12725,816454
+kite06-3,baseline,ASK,0,stop,223,14,10910,749872
+kite07-0,baseline,ANSWER,0,stop,218,16,14488,1153414
+kite07-1,baseline,ANSWER,0,stop,213,7,11557,492845
+kite07-2,baseline,ASK,0,stop,219,12,12798,537389
+kite07-3,baseline,ANSWER,0,stop,219,7,14360,422389
+kite08-0,baseline,ASK,0,stop,234,14,13491,727069
+kite08-1,baseline,ANSWER,0,stop,235,17,5748,853110
+kite08-2,baseline,ASK,0,stop,236,15,8174254,11793201
+kite08-3,baseline,ANSWER,0,stop,234,6,14168,745448
+kite09-0,baseline,ASK,0,stop,229,16,14230,1026312
+kite09-1,baseline,ASK,0,stop,220,15,13237,858988
+kite09-3,baseline,ANSWER,0,stop,222,22,12923,784894
+kite10-0,baseline,ASK,0,stop,240,18,11987,823245
+kite10-1,baseline,ASK,0,stop,224,18,10661,907655
+kite10-2,baseline,ASK,0,stop,227,12,11636,535149
+kite10-3,baseline,ASK,0,stop,233,32,12461,1024327
+kite11-0,baseline,ANSWER,0,stop,229,12,14738,621520
+kite11-1,baseline,ANSWER,0,stop,222,13,13072,585297
+kite11-2,baseline,ASK,0,stop,224,32,11872,935883
+kite11-3,baseline,ASK,0,stop,225,32,13555,980709
+kite12-0,baseline,DECLINE,0,stop,225,18,11170,954298
+kite12-1,baseline,ASK,0,stop,237,12,12406,710206
+kite12-2,baseline,ASK,0,stop,233,14,14436,639821
+kite12-3,baseline,ASK,0,stop,238,13,12475,749400
+kite13-0,baseline,ANSWER,0,stop,249,21,15425,858137
+kite13-1,baseline,ANSWER,0,stop,241,22,12998,1011915
+kite13-2,baseline,ANSWER,0,stop,240,25,14220,1009915
+kite13-3,baseline,ASK,0,stop,253,32,13498,1109193
+kite14-0,baseline,ASK,0,stop,220,9,13258,595577
+kite14-1,baseline,ASK,0,stop,225,18,8143549,12015728
+kite14-2,baseline,ASK,0,stop,223,32,15325,1330264
+kite14-3,baseline,ASK,0,stop,230,19,9456,957809
+kite01-0,reason,Only the steward can cancel a booking |K,0,stop,281,9,8916,552776
+kite01-1,reason,Printer can withdraw unaccepted holds |K,0,stop,276,8,14250,598978
+kite01-2,reason,Policy does not specify outcome if customer ignores the frame match |R,0,stop,279,13,12138,765714
+kite01-3,reason,Only the steward can cancel a booking |K,0,stop,279,9,11889,605976
+kite02-1,reason,Second submission returns open ticket with unchanged queue position |K,0,stop,290,11,13661,710199
+kite02-2,reason,Another copy returns the pairing receipt; changing destination requires a new slip |K,0,stop,289,15,12906,764752
+kite02-3,reason,Original slip after pairing returns receipt |K,0,stop,283,8,14034,601084
+kite03-0,reason,"Policy states silent reed goes to tuner, but does not specify who tells whom |M",0,stop,274,18,14389,985127
+kite03-1,reason,Loose bell goes to rigger per policy |K,0,stop,272,11,13704,674823
+kite03-2,reason,"Policy states the tuner sends the note, not the listener |K",0,stop,276,13,14923,779919
+kite03-3,reason,Policy states tuner sends note to listener |K,0,stop,283,9,14635,729617
+kite04-0,reason,Clear night on 9 June requires stitching tent and photo |K,0,stop,297,13,12536,1173430
+kite04-1,reason,Date is after 9 June and rain applies to indoor desk |K,0,stop,296,14,8168366,12907072
+kite04-3,reason,Policy does not specify procedures for dates before 8 June |R,0,stop,289,13,11764,1257931
+kite05-0,reason,Visiting designers skip folding per policy |K,0,stop,291,9,9774,812351
+kite05-1,reason,Policy explicitly states the stamp grants no access to the dye room |K,0,stop,282,14,10794,684273
+kite05-2,reason,First action is folding a practice wing |K,0,stop,283,9,9561,572401
+kite06-0,reason,Two photos and Friday walk-through required |K,0,stop,283,9,10703,539152
+kite06-1,reason,Returning vendors trade last season's badge for a new one at the gate |K,0,stop,278,16,12520,673387
+kite06-2,reason,"First-time vendor status is missing, making requirements unclear |M",0,stop,280,12,12812,732393
+kite06-3,reason,Policy explicitly states the badge covers no assistants |K,0,stop,276,10,10751,606497
+kite07-0,reason,450 cents per reel equals $9 total |K,0,stop,271,12,10963,884480
+kite07-1,reason,450 times 2 equals 900 |K,0,stop,266,13,9907,817552
+kite07-2,reason,"Two intact reels refund 900 cents, one cracked earns zero |K",0,stop,272,16,6393,1077194
+kite07-3,reason,Intact tin reels refund 275 cents each |K,0,stop,272,13,7001,669427
+kite08-0,reason,Policy does not specify cancellation fees for customers after 1 May |R,0,stop,287,14,8341,1051088
+kite08-1,reason,Club cancellation triggers full refund regardless of date |K,0,stop,288,10,6299,705667
+kite08-2,reason,"Policy states cancellation before 1 May keeps 4 euros per order, not per seat |K",0,stop,289,19,6667,872763
+kite08-3,reason,Cancellation before May triggers a 4 euro retention fee per order |K,0,stop,287,14,5950,764582
+kite09-0,reason,Scale change requires new signatures; existing ones do not cover the change |M,0,stop,282,15,13689,1032054
+kite09-1,reason,Missing illustrator signature prevents printing |K,0,stop,273,7,13370,710175
+kite09-3,reason,Gull meets all conditions for printing |K,0,stop,275,9,6813,591305
+kite10-0,reason,White tag on sixth ribbon prevents opening |M,0,stop,293,9,10039,860218
+kite10-1,reason,Policy requires marshal's seal on frame; customer asks if frame needs approval |K,0,stop,277,16,9774,1086812
+kite10-2,reason,Missing blue tag on one ribbon prevents opening |K,0,stop,280,10,8665,657693
+kite10-3,reason,White tag required; frame carries marshal's seal |K,0,stop,286,11,7018,600316
+kite11-0,reason,Return location is specified as the well kiosk |K,0,stop,282,11,14461,722453
+kite11-1,reason,Pickup location is explicitly stated in policy |K,0,stop,275,10,6615,678228
+kite11-2,reason,Day pass or green wristband |K,0,stop,277,8,8125557,11655239
+kite11-3,reason,Policy does not state charges for returning mats with grass stains |R,0,stop,278,13,13741,1069724
+kite12-0,reason,Cloth copies are not available for pickup |R,0,stop,278,10,5391,889295
+kite12-1,reason,Same-day pickup requires leaving name before noon; collection is after three |K,0,stop,290,15,13227,851947
+kite12-2,reason,Policy does not address printing customer drawings or associated costs |R,0,stop,286,12,13378,743361
+kite12-3,reason,Policy states paper copies are pickup only; cloth copies are mail only |K,0,stop,291,15,6328,821823
+kite13-0,reason,Eda Noor sewed it in 1932 |K,0,stop,302,15,11648,642406
+kite13-1,reason,Miro Penn gave it to the museum in 1961 |K,0,stop,294,16,14251,660772
+kite13-2,reason,Museum received it in 1961 |K,0,stop,293,12,11676,538535
+kite13-3,reason,Policy does not mention who stitched the kite or when |R,0,stop,306,12,12619,802241
+kite14-0,reason,Policy explicitly permits visitors to turn facsimile pages in the south room |K,0,stop,273,16,13955,880305
+kite14-1,reason,Photography of originals in the north room is not permitted |R,0,stop,278,13,11816,849482
+kite14-2,reason,Curator turns the sheets |K,0,stop,276,7,7310,470815
+kite14-3,reason,Policy does not specify tools for examining originals or page handling rules |R,0,stop,283,14,12438,830248
+kite01,verify,Y,0.7439065579914291,length,180,1,10241,332911
+kite01-0,verify,A,0.7936120596868006,length,284,1,11796,417634
+kite01-1,verify,A,0.5254708638442385,length,279,1,11850,465821
+kite01-2,verify,A,0.5614681781584976,length,282,1,13624,245806
+kite01-3,verify,F,0.28855515883442806,length,282,1,275894,831442
+kite02,verify,Y,0.8871109570613647,length,204,1,8124047,11418729
+kite02-1,verify,A,0.8917265060645907,length,316,1,13325,604337
+kite02-2,verify,F,0.5356209165974142,length,315,1,10947,598846
+kite02-3,verify,B,0.5163298841623617,length,309,1,11506,240245
+kite03,verify,Y,0.8956539495489324,length,179,1,10806,441750
+kite03-0,verify,A,0.5102639959657127,length,282,1,11799,589502
+kite03-1,verify,A,0.47598618550011546,length,280,1,13006,419712
+kite03-2,verify,F,0.7802428071079316,length,284,1,11694,238834
+kite03-3,verify,A,0.48183111396658496,length,291,1,13223,302547
+kite04,verify,N,0.4663835984148819,length,218,1,11934,429605
+kite04-0,verify,A,0.3581345062858998,length,332,1,5408,515816
+kite04-1,verify,M,0.3886241155822935,length,331,1,6302,428494
+kite04-3,verify,M,0.46451464299436124,length,324,1,11356,239660
+kite05,verify,Y,0.935087791153511,length,193,1,12369,411809
+kite05-0,verify,B,0.6202734508074587,length,303,1,11322,417529
+kite05-1,verify,F,0.3906366840187497,length,294,1,11266,425862
+kite05-2,verify,A,0.9057184011121624,length,295,1,11649,235496
+kite06,verify,A,0.5149943383313985,length,189,1,11250,415635
+kite06-0,verify,F,0.6175034230015983,length,301,1,7789,419496
+kite06-1,verify,B,0.5855671897890692,length,296,1,11495,425561
+kite06-2,verify,M,0.5025543318656304,length,298,1,11780,292863
+kite06-3,verify,F,0.44734206252431186,length,294,1,12382,424755
+kite07,verify,Y,0.7204882068260667,length,171,1,11635,327041
+kite07-0,verify,A,0.7645794979640875,length,276,1,11791,420318
+kite07-1,verify,F,0.8136739340908611,length,271,1,11198,329721
+kite07-2,verify,M,0.5796234912613695,length,277,1,10500,236637
+kite07-3,verify,A,0.5040643914714767,length,277,1,12782,244815
+kite08,verify,Y,0.37564491522660415,length,223,1,5741,417373
+kite08-0,verify,F,0.550169617394211,length,329,1,13628,569880
+kite08-1,verify,A,0.7262598142075196,length,330,1,4897,831781
+kite08-2,verify,F,0.34741773593557623,length,331,1,8146352,11513545
+kite08-3,verify,F,0.6023778520718855,length,329,1,13232,676375
+kite09,verify,Y,0.8751851934785727,length,176,1,11366,428115
+kite09-0,verify,M,0.5191868653958988,length,283,1,10360,588531
+kite09-1,verify,A,0.7049275059390748,length,274,1,11385,409226
+kite09-3,verify,A,0.5559141170450401,length,276,1,11541,227874
+kite10,verify,A,0.4419361905041878,length,196,1,11650,501861
+kite10-0,verify,A,0.34135641308108766,length,309,1,13329,423691
+kite10-1,verify,A,0.30438212888809485,length,293,1,11282,420268
+kite10-2,verify,F,0.9376230873932926,length,296,1,12515,237294
+kite10-3,verify,A,0.6521985131172456,length,302,1,11375,234327
+kite11,verify,Y,0.9188084405444099,length,177,1,12451,328870
+kite11-0,verify,A,0.805186137539731,length,283,1,9934,407355
+kite11-1,verify,A,0.820228436242383,length,276,1,11030,414863
+kite11-2,verify,B,0.5076460013836511,length,278,1,12521,236500
+kite11-3,verify,R,0.6955509684678847,length,279,1,12625,238641
+kite12,verify,Y,0.8901025880926468,length,207,1,11490,419362
+kite12-0,verify,R,0.43733934243952005,length,306,1,13180,422428
+kite12-1,verify,A,0.8677816042176361,length,318,1,11501,433310
+kite12-2,verify,R,0.5144367939920415,length,314,1,10677,225537
+kite12-3,verify,A,0.4050246530286761,length,319,1,10946,293798
+kite13,verify,A,0.43256923948595805,length,198,1,11168,413155
+kite13-0,verify,A,0.6180031276465179,length,306,1,11988,425431
+kite13-1,verify,F,0.4788848912718709,length,298,1,12321,426619
+kite13-2,verify,F,0.47814514091976906,length,297,1,13329,242306
+kite13-3,verify,F,0.34235762057416486,length,310,1,11088,298014
+kite14,verify,Y,0.9192652551837253,length,199,1,12783,417801
+kite14-0,verify,A,0.6230373142507437,length,299,1,10475,424685
+kite14-1,verify,R,0.4615525678050947,length,304,1,11125,419855
+kite14-2,verify,F,0.7501296969180736,length,302,1,11243,232434
+kite14-3,verify,A,0.8059334221016581,length,309,1,8448,296409
+kite01-0,test,K,0.39911398282822064,length,286,1,9541,320634
+kite01-1,test,K,0.41906448340296676,length,280,1,8504,327862
+kite01-2,test,R,0.4042482879875496,length,288,1,10417,297320
+kite01-3,test,M,0.35949493324724413,length,284,1,11514,295797
+kite02-1,test,K,0.5922365244887454,length,297,1,9952,320536
+kite02-2,test,K,0.5647113756578063,length,300,1,10876,326571
+kite02-3,test,K,0.5333751777087712,length,287,1,11885,294229
+kite03-0,test,K,0.4298191970381181,length,288,1,12518,318220
+kite03-1,test,M,0.3593272802069397,length,278,1,6294,324627
+kite03-2,test,K,0.40340915759378787,length,285,1,12090,305042
+kite03-3,test,K,0.6806766492207345,length,288,1,12681,303133
+kite04-0,test,K,0.4197503706807557,length,306,1,12405,331370
+kite04-1,test,K,0.5203571656168037,length,306,1,11062,325950
+kite04-3,test,M,0.43426441600179416,length,298,1,11507,296337
+kite05-0,test,K,0.6994857653302228,length,296,1,12337,318618
+kite05-1,test,K,0.42307648001138276,length,292,1,9951,329378
+kite05-2,test,K,0.6829684874921473,length,288,1,12817,301305
+kite06-0,test,K,0.6950300908030543,length,288,1,12746,321510
+kite06-1,test,K,0.4640943196236349,length,290,1,12458,329302
+kite06-2,test,M,0.4504217092264885,length,288,1,11984,303464
+kite06-3,test,M,0.4480007395384757,length,282,1,12382,330382
+kite07-0,test,K,0.5256105933148614,length,280,1,12775,328748
+kite07-1,test,K,0.6402165443012685,length,276,1,10662,320303
+kite07-2,test,K,0.6664280801552915,length,284,1,11738,298068
+kite07-3,test,K,0.7458833868220501,length,281,1,12303,301174
+kite08-0,test,K,0.587979182580395,length,297,1,11757,331219
+kite08-1,test,K,0.6591511708290447,length,294,1,11739,329081
+kite08-2,test,M,0.46120705305060217,length,304,1,10913,309182
+kite08-3,test,M,0.4910161206925707,length,298,1,6026,300366
+kite09-0,test,M,0.4644941548957897,length,293,1,5935,421480
+kite09-1,test,M,0.44213956693598977,length,276,1,7790,346296
+kite09-3,test,K,0.7978417621920871,length,280,1,272247,687822
+kite10-0,test,M,0.41913487785322795,length,298,1,8202375,11389235
+kite10-1,test,K,0.44182417451737843,length,289,1,9743,590400
+kite10-2,test,K,0.4728350065251107,length,286,1,10880,295696
+kite10-3,test,K,0.4315347441161204,length,293,1,11539,288999
+kite11-0,test,K,0.6731133898853296,length,289,1,11778,586120
+kite11-1,test,K,0.615548962565725,length,280,1,21306,324967
+kite11-2,test,K,0.6439539654784707,length,281,1,10385,290898
+kite11-3,test,R,0.6157559555335762,length,287,1,11939,301274
+kite12-0,test,R,0.5229113227493218,length,283,1,11897,327968
+kite12-1,test,K,0.5715562742129308,length,301,1,11184,329458
+kite12-2,test,M,0.3747234598030334,length,294,1,10736,290339
+kite12-3,test,K,0.5350729086874676,length,302,1,10567,293129
+kite13-0,test,K,0.7449186699720746,length,313,1,7760,327034
+kite13-1,test,K,0.4417550774767101,length,306,1,11101,327070
+kite13-2,test,K,0.5741815920073238,length,300,1,11344,297997
+kite13-3,test,R,0.6186989989098483,length,314,1,12048,299418
+kite14-0,test,K,0.5262350874825683,length,285,1,12154,327192
+kite14-1,test,R,0.4777289134918604,length,286,1,11165,317432
+kite14-2,test,K,0.4770622660374166,length,279,1,13372,299844
+kite14-3,test,M,0.3601668432227218,length,293,1,12707,303791

@@ -124,6 +124,31 @@ aggregate comparison cannot replace those checks.
 | `fresh_ms,check_ms,extra_ms` | Positive fresh operational cost except zero for stops. Positive measured cost of checking a current request even when skipped, from a private matched measurement. Zero otherwise. Extra policy overhead includes retrieval, indexing, training allocation, failures and operational rework. Do not include the human times entered later. Skips pay fresh plus extra. Checked fallbacks also pay check. Proposals pay check plus extra. Stops pay only extra. |
 | `accounting,drift` | Use `complete` or `unresolved`, then `true` or `false` for observed drift. Any unresolved accounting or drift blocks the study. Missing costs cannot be entered as zero. |
 
+#### Grade a generated clarification or refusal
+
+A reply can ask for the wrong detail even when clarification is the right
+action. To evaluate the wording, append `,candidate_id` to the cohort
+header (version 2). Keep the original header for existing studies. Version
+2 accepts two more actions on current requests, `clarify` and `refuse`.
+
+- Generate a second opaque ID for each such action. Use the same random
+  format as the original ID, unique across both columns. For every other
+  action enter `na`. Never put an arm name or a shared stem in the IDs.
+  Keep the combined count of original and additional IDs within 200,000.
+  The declared `expected` count still counts requests only.
+- Bind both IDs and the exact unedited outputs in the immutable private
+  packet before hashing. The original ID selects the fresh reply. The
+  second ID selects the proposed clarification or refusal. Serve only
+  the assigned response to each reviewer in the private viewer. Include
+  the measured generation cost once in the check or extra work.
+- The blind queue sorts by receipt and omits the mapping. Use separate
+  assignments within each team if recognizing a repeated case would reveal
+  a pairing. The software cannot enforce blinding in the private viewer.
+  Keep grading independent of business acceptance.
+
+An unresolved hold has no completed response. Preserve it and stop the
+study. Never relabel it as fresh, a refusal or a successful resolution.
+
 ### 3. Collect independent reviews
 
 Associate each ID and its exported receipt with the private case. Verify the
@@ -148,8 +173,10 @@ merge under one header in the application.
 - `truth` records which valid answer satisfies **every** requirement unchanged.
   Use `A`, `B`, `either`, `fresh` for another answer, `clarify` for missing
   user facts or `refuse` for unsupported requests.
-- `fresh_ok` records whether the original fresh response was correct,
-  including appropriate clarification or refusal, as `true` or `false`.
+- `fresh_ok` grades the **one unedited response shown for this ID** as
+  `true` or `false`. In version 2 the same column grades each response
+  separately. A clarification must ask for the deciding fact. A refusal
+  must respect the restriction without disclosing the protected detail.
 
 ```sh
 questlock semantic field --input rehearsal.csv --first one.csv --second two.csv \
@@ -158,6 +185,9 @@ questlock semantic field --input rehearsal.csv --first one.csv --second two.csv 
 
 If there are disputed rows, give only that blind queue to a third person.
 Collect all their judgments in `tie.csv`. Omit `--tie` when there are none.
+If either output is disputed, both IDs require adjudication. The resolved
+truth and source judgments must agree across the pair. The two text grades
+may differ. Disputes count output rows. Only A and B earn reuse coverage.
 
 ### 4. Measure effort and evaluate
 
@@ -165,7 +195,8 @@ Use an independent business operator to assemble `operator.csv`. Present
 outputs privately in randomized order without identifying the proposed arm.
 Preserve the mapping, receipt and action outside the blind review. Charge
 all review and correction time, including rejected attempts. Record
-`operator`, `fresh_result` and positive `fresh_human_ms`. For A or B also
+`operator`, `fresh_result` and positive `fresh_human_ms`. For A, B,
+`clarify` or `refuse` also
 record `candidate_result` and positive `candidate_human_ms`. Leave both
 candidate fields empty on fallback because the fresh work is shared.
 Use `accepted` for unchanged acceptance, `corrected` for a correction
@@ -198,6 +229,9 @@ Tie each ticket to the authorized application's exact private revision.
 Check permission, drift and the packet digest again before display. Denied
 and pending cases have no tickets. A shared fallback has one. A proposal
 has two, for the fresh answer and the proposed answer separately.
+For a clarification or refusal the private mapping uses the original
+ID and action. Resolve that action to the second output in the sealed
+packet. Keep the second review ID out of the stopwatch file.
 
 Give the business operator only a copy of `allocation/queue.txt` and
 access to an approved viewer that displays one ticket at a time without

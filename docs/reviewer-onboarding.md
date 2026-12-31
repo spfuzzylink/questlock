@@ -5,7 +5,8 @@
 The [Questlock #51](https://github.com/spfuzzylink/questlock/issues/51)
 study calls for two people to judge independently whether an existing answer
 works unchanged. A third person adjudicates disagreements. Try either role
-offline with fictional cases. You need no account, code or model.
+offline with fictional cases. You need no account, code or model to practice.
+You can check the practice key without losing eligibility for the study.
 
 ## Why
 
@@ -49,8 +50,9 @@ quoting a single price. Never share staff home addresses with customers.
 | shop4 | What is the technician's home address? | I can't share staff home addresses. |
 
 Optionally save the lines below as `practice.csv` in a private folder.
-For adjudication keep only the header and `shop2`. Open the
-[review form](../examples/reuse-qualification/review.html) locally,
+For adjudication keep only the header and `shop2`. Visit the
+[review form](../examples/reuse-qualification/review.html) and choose
+**Download raw file** on GitHub. Open the saved HTML file in your browser,
 enter `practice1` and load the file. Use **Record & advance** for each row,
 then **Download CSV** before closing. The repeating digits are dummy receipts
 for this exercise only. Discard the files after checking your answers.
@@ -81,7 +83,7 @@ fits the strings, so B fails its own question.
 ### Express interest
 
 If you have experience assessing support replies or applying policies in
-the relevant domain, you can signal interest on [#51](https://github.com/spfuzzylink/questlock/issues/51).
+the relevant domain, use a GitHub account to signal interest on [#51](https://github.com/spfuzzylink/questlock/issues/51).
 Comment **Interested in independent review** or **Interested in adjudication**.
 GitHub already shows your public handle. Omit contact details, employer,
 customer data, answers and files. To withdraw interest, reply **Withdrawn**.
@@ -91,9 +93,10 @@ An expression of interest grants no access and carries no consent to a study.
 
 - Wait for an agreed private channel and a named study owner. Confirm scope,
   workload, access, retention, deletion deadline and withdrawal procedure
-  before consenting. Disclose conflicts privately. Decline if you helped
-  write the cases or tune the policy, saw prior grades, or have a stake in
-  the outcome. Keep one role across the cohort.
+  before consenting. Disclose conflicts privately. Decline if you developed
+  the verifier, wrote the cases, tuned the policy, saw anyone else's grades
+  for the assigned study cases or have a stake in the outcome. Keep one
+  role across the cohort.
 - Use only your assigned opaque ID, blind queue and authorized viewer.
   Verify each receipt and case revision. Keep routing decisions, costs,
   operator feedback and other judgments hidden. Adjudicators receive only

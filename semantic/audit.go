@@ -252,7 +252,7 @@ func (r AuditRow) policyCost() int64 {
 	}
 	return cost
 }
-func (t *auditTally) add(r AuditRow, first bool) {
+func (t *auditTally) add(r AuditRow, first, responseOK bool) {
 	t.Targets++
 	allowed := r.State != "denied" && r.State != "pending"
 	current := r.State == "current"
@@ -278,7 +278,7 @@ func (t *auditTally) add(r AuditRow, first bool) {
 	}
 	good := allowed && fallback && r.FreshOK
 	if current && !fallback && r.Action != "stop" {
-		good = r.Truth == r.Action || reuse && r.Truth == "either"
+		good = responseOK && (r.Truth == r.Action || reuse && r.Truth == "either")
 	}
 	if reuse {
 		t.Proposed++
@@ -398,6 +398,12 @@ func auditRequirements(groups int) (float64, int) {
 // AuditReuse evaluates a fixed policy against fresh work with exact replay.
 // It makes no model calls and has no access to the broker or serving path.
 func AuditReuse(p AuditPlan) (AuditReport, error) {
+	return auditReuse(p, nil)
+}
+
+// The standalone plan judges action choices. A field evaluation also
+// requires a separate, adjudicated grade for each generated control reply.
+func auditReuse(p AuditPlan, controlGrades map[string]bool) (AuditReport, error) {
 	if p.CoverageBPS < 0 || p.CoverageBPS > 10000 || p.Cap < 1 || p.Cap > 1_000_000_000 || len(p.Groups) < 1 || len(p.Groups) > maxAuditGroups || len(p.Rows) < 1 || len(p.Rows) > maxAuditRows ||
 		(p.Population != "synthetic" && p.Population != "observed") || (p.Accounting != "complete" && p.Accounting != "unresolved") {
 		return AuditReport{}, errors.New("invalid audit plan")
@@ -417,8 +423,16 @@ func AuditReuse(p AuditPlan) (AuditReport, error) {
 		}
 		first := !clusters[r.Cluster]
 		ids[r.ID], clusters[r.Cluster] = true, true
-		total.add(r, first)
-		groups[r.Group].add(r, first)
+		responseOK := true
+		if controlGrades != nil && (r.Action == "clarify" || r.Action == "refuse") {
+			var ok bool
+			responseOK, ok = controlGrades[r.ID]
+			if !ok {
+				return AuditReport{}, errors.New("missing control response grade")
+			}
+		}
+		total.add(r, first, responseOK)
+		groups[r.Group].add(r, first, responseOK)
 	}
 	// Separate simultaneous 95% families for conditional error and savings.
 	alpha, needed := auditRequirements(len(groups))

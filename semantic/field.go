@@ -16,8 +16,9 @@ import (
 // FieldStudy joins a sealed, ordered cohort with separately collected reviews.
 // It holds only redacted metadata and has no serving or publication path.
 type FieldStudy struct {
-	plan AuditPlan
-	seal string
+	plan       AuditPlan
+	seal       string
+	candidates map[string]string // sealed case ID to the second blind output ID
 }
 
 const (
@@ -45,7 +46,13 @@ func fieldRows(r io.Reader, header string, visit func([]string) bool) error {
 	}
 	s := bufio.NewScanner(r)
 	s.Buffer(make([]byte, 1024), 1024)
-	if !s.Scan() || s.Text() != header {
+	if !s.Scan() {
+		return errors.New("invalid study header")
+	}
+	if header == fieldHeader && s.Text() == fieldHeader+",candidate_id" {
+		header = s.Text()
+	}
+	if s.Text() != header {
 		return errors.New("invalid study header")
 	}
 	width := 1 + strings.Count(header, ",")
@@ -74,11 +81,15 @@ func fieldAmount(value string) int64 {
 func ReadFieldStudy(r io.Reader) (*FieldStudy, error) {
 	p := AuditPlan{CoverageBPS: 2000, Groups: fieldGroups(), Accounting: "complete"}
 	ids, packets := map[string]bool{}, map[string]bool{}
+	var candidates map[string]string
 	var spec string
 	var expected int64
 	h := sha256.New()
 	err := fieldRows(r, fieldHeader, func(f []string) bool {
 		if len(p.Rows) == 0 {
+			if len(f) == 17 {
+				candidates = make(map[string]string)
+			}
 			spec = strings.Join(f[:5], ",")
 			p.Population, expected, p.Cap = f[2], fieldAmount(f[3]), fieldAmount(f[4])
 			if !fieldID.MatchString(f[0]) || !fieldDigest.MatchString(f[1]) || (p.Population != "observed" && p.Population != "synthetic") || expected < 1 || expected > maxAuditRows || p.Cap < 1 {
@@ -100,7 +111,8 @@ func ReadFieldStudy(r io.Reader) (*FieldStudy, error) {
 				return false
 			}
 		case "current":
-			if row.Check <= 0 || !slices.Contains([]string{"A", "B", "fresh", "skip"}, row.Action) {
+			control := row.Action == "clarify" || row.Action == "refuse"
+			if row.Check <= 0 || !(control && candidates != nil || slices.Contains([]string{"A", "B", "fresh", "skip"}, row.Action)) {
 				return false
 			}
 		default:
@@ -117,6 +129,22 @@ func ReadFieldStudy(r io.Reader) (*FieldStudy, error) {
 			return false
 		}
 		ids[row.ID], packets[f[9]] = true, true
+		if candidates != nil {
+			id := f[16]
+			if row.Action == "clarify" || row.Action == "refuse" {
+				if id == "na" || !fieldID.MatchString(id) || ids[id] {
+					return false
+				}
+				ids[id] = true
+				candidates[row.ID] = id
+			} else if id != "na" {
+				return false
+			}
+			// Keep even the expanded queue within the form and CSV reader limits.
+			if len(ids) > maxAuditRows {
+				return false
+			}
+		}
 		fmt.Fprintln(h, strings.Join(f, ","))
 		p.Rows = append(p.Rows, row)
 		return true
@@ -127,7 +155,7 @@ func ReadFieldStudy(r io.Reader) (*FieldStudy, error) {
 	if expected == 0 || int64(len(p.Rows)) != expected {
 		return nil, errors.New("incomplete study cohort")
 	}
-	return &FieldStudy{plan: p, seal: hex.EncodeToString(h.Sum(nil))}, nil
+	return &FieldStudy{plan: p, seal: hex.EncodeToString(h.Sum(nil)), candidates: candidates}, nil
 }
 
 func (s *FieldStudy) receipt(id string) string {
@@ -155,17 +183,39 @@ func (s *FieldStudy) form(w io.Writer, only map[string]bool, business bool) erro
 	} else {
 		fmt.Fprintln(b, reviewHeader)
 	}
-	for _, r := range s.plan.Rows {
-		if r.Action == "stop" || only != nil && !only[r.ID] {
-			continue
+	if business {
+		for _, r := range s.plan.Rows {
+			if r.Action != "stop" {
+				fmt.Fprintf(b, "%s,%s,,,,%s,,\n", r.ID, s.receipt(r.ID), r.Action)
+			}
 		}
-		if business {
-			fmt.Fprintf(b, "%s,%s,,,,%s,,\n", r.ID, s.receipt(r.ID), r.Action)
-		} else {
-			fmt.Fprintf(b, "%s,%s,,,,\n", r.ID, s.receipt(r.ID))
+	} else {
+		type ticket struct{ id, receipt string }
+		var queue []ticket
+		s.eachOutput(only, func(id, state string) { queue = append(queue, ticket{id, s.receipt(id)}) })
+		// Preserve the original queue order for legacy cohorts. Never put
+		// paired outputs next to one another by construction in a v2 queue.
+		if s.candidates != nil {
+			slices.SortFunc(queue, func(a, b ticket) int { return strings.Compare(a.receipt, b.receipt) })
+		}
+		for _, q := range queue {
+			fmt.Fprintf(b, "%s,%s,,,,\n", q.id, q.receipt)
 		}
 	}
 	return b.Flush()
+}
+
+func (s *FieldStudy) eachOutput(only map[string]bool, visit func(id, state string)) {
+	for _, r := range s.plan.Rows {
+		if r.Action == "stop" {
+			continue
+		}
+		for _, id := range []string{r.ID, s.candidates[r.ID]} {
+			if id != "" && (only == nil || only[id]) {
+				visit(id, r.State)
+			}
+		}
+	}
 }
 
 type fieldLabel struct {
@@ -177,11 +227,7 @@ type fieldLabels map[string]fieldLabel
 func (s *FieldStudy) labels(reader io.Reader, only map[string]bool) (fieldLabels, error) {
 	labels := fieldLabels{}
 	eligible := map[string]string{}
-	for _, r := range s.plan.Rows {
-		if r.Action != "stop" && (only == nil || only[r.ID]) {
-			eligible[r.ID] = r.State
-		}
-	}
+	s.eachOutput(only, func(id, state string) { eligible[id] = state })
 	err := fieldRows(reader, reviewHeader, func(f []string) bool {
 		id := f[0]
 		state := eligible[id]
@@ -238,7 +284,18 @@ func (s *FieldStudy) compare(first, second io.Reader) (fieldLabels, fieldLabels,
 			diff[id] = true
 		}
 	}
+	// A request and its sources have one truth even when the two
+	// responses differ. Resolve the entire pair blind on any conflict.
+	for id, other := range s.candidates {
+		if diff[id] || diff[other] || !sameQuestionGrade(a[id], a[other]) {
+			diff[id], diff[other] = true, true
+		}
+	}
 	return a, b, diff, nil
+}
+
+func sameQuestionGrade(a, b fieldLabel) bool {
+	return a.truth == b.truth && a.sources == b.sources
 }
 
 // WriteDisputes sends only disputed rows to a third blind reviewer.
@@ -324,15 +381,24 @@ func (s *FieldStudy) Evaluate(first, second, tie, feedback io.Reader) (FieldRepo
 	report := FieldReport{Seal: s.seal, Population: s.plan.Population, Disputes: len(diff), Reasons: []string{}}
 	p := s.plan
 	p.Rows = slices.Clone(p.Rows)
+	candidateOK := make(map[string]bool, len(s.candidates))
 	pending := make(map[string]*AuditRow, len(a))
 	for i := range p.Rows {
 		r := &p.Rows[i]
 		if r.Action == "stop" {
 			continue
 		}
-		x := a[r.ID]
+		grades := a
 		if diff[r.ID] {
-			x = t[r.ID]
+			grades = t
+		}
+		x := grades[r.ID]
+		if other, ok := s.candidates[r.ID]; ok {
+			y := grades[other]
+			if !sameQuestionGrade(x, y) {
+				return FieldReport{}, errors.New("inconsistent adjudicated question or source judgments")
+			}
+			candidateOK[r.ID] = y.ok
 		}
 		r.Truth, r.FreshOK = x.truth, x.ok
 		report.IncorrectSources += strings.Count(x.sources, "N")
@@ -365,7 +431,7 @@ func (s *FieldStudy) Evaluate(first, second, tie, feedback io.Reader) (FieldRepo
 	if len(pending) != 0 {
 		return FieldReport{}, errors.New("missing paired outcomes")
 	}
-	report.Audit, err = AuditReuse(p)
+	report.Audit, err = auditReuse(p, candidateOK)
 	if err != nil {
 		return FieldReport{}, err
 	}
@@ -454,6 +520,9 @@ func (s *FieldStudy) Preflight() FieldInventory {
 			g.Stopped++
 		} else {
 			inv.Assignments += 2
+			if _, ok := s.candidates[r.ID]; ok {
+				inv.Assignments += 2
+			}
 		}
 		if r.Action == "A" || r.Action == "B" {
 			g.Proposed++

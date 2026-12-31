@@ -8,8 +8,9 @@ answers two questions. Did the policy save work without introducing mistakes?
 Could **any** selection of checks at these prices meet the coverage target
 and save work, even with perfect knowledge of the outcomes?
 
-For measured human effort and separate correctness judgments, use the
-[field study workflow](reuse-field-study.md).
+The standalone plan judges clarification and refusal by action alone.
+For measured human effort and independent judgments of the actual wording,
+use the [paired field study](reuse-field-study.md#grade-a-generated-clarification-or-refusal).
 
 Run the audit offline with no broker, model or credentials.
 

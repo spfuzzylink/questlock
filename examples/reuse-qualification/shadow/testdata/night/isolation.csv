@@ -1,0 +1,171 @@
+id,read,output,mass,finish,input_tokens,output_tokens,wait_us,wall_us
+night01-0,reason,Proposer may withdraw before assignment; no other party |K,0,stop,270,12,4183,3429854
+night01-1,reason,Proposer loses rights after assignment; only scheduler can withdraw |K,0,stop,272,13,14504,1171741
+night01-2,reason,Withdrawal is possible before assignment |K,0,stop,268,8,13137,459307
+night01-3,reason,Imaging has begun so withdrawal is forbidden |K,0,stop,273,10,12270,537618
+night02-0,reason,Ticket present means do not resubmit |K,0,stop,298,10,11532,925511
+night02-1,reason,Check original ticket in Dispatch; absent means resubmit once |K,0,stop,292,14,8154,744736
+night02-3,reason,Order is already queued; do not resend |K,0,stop,298,10,12324,589353
+night03-0,reason,Policy states timing desk calls after lock returns |K,0,stop,274,10,9823,622434
+night03-1,reason,The observing team receives the report |K,0,stop,262,8,11205,544460
+night03-2,reason,"Policy states timing desk calls operator, not operator reporting to desk |M",0,stop,268,14,11929,774502
+night03-3,reason,No phone number is provided in the policy text |R,0,stop,268,11,12152,592155
+night04-0,reason,Remote night requires sending record to duty engineer |K,0,stop,284,10,11491,655009
+night04-1,reason,Staffed nights go to incoming observer; remote nights go to duty engineer |M,0,stop,281,16,13035,848464
+night04-2,reason,Remote night requires sending record to duty engineer instead of incoming observer |K,0,stop,292,14,11618,719977
+night04-3,reason,Staffed night requires giving info to incoming observer; only duty engineer closes fault |K,0,stop,298,17,10842,904167
+night05-0,reason,Policy does not specify which bench is used when swapping instruments |R,0,stop,270,13,13428,771991
+night05-1,reason,West bench is explicitly stated for new members |K,0,stop,260,10,12698,655608
+night05-3,reason,First portable mount is at east bench; mentor signs |K,0,stop,266,12,11947,704129
+night06-0,reason,Archive clerk provided invites lasting seven days |K,0,stop,282,9,10585,727443
+night06-1,reason,Visiting analysts follow the same rules as staff |K,0,stop,288,11,12218,619171
+night06-2,reason,October start falls under new policy requiring invitation and redemption within 48 hours |K,0,stop,280,17,14031,663733
+night07-0,reason,Policy states only lost exposures earn credits; no info on mixed session calculation |K,0,stop,264,16,13228,962567
+night07-1,reason,"Policy specifies credit only for lost science or calibration exposure, not both simultaneously |K",0,stop,267,16,11169,912714
+night07-2,reason,Policy grants only $24 for lost science; calibration loss yields no credit |K,0,stop,268,17,10993,852041
+night07-3,reason,Policy states only cloud-affected sessions get returns; no info on frame count limits |K,0,stop,261,18,14592,1043992
+night08-0,reason,Guest rate applies to the unused minutes calculation |K,0,stop,280,10,11718,696125
+night08-1,reason,Member refund rate is $3/minute; 30 minutes unused equals $9 |K,0,stop,274,19,12647,1071672
+night08-2,reason,"Member status determines the rate, which is missing from the request |M",0,stop,273,14,13185,670536
+night08-3,reason,Member rate applies; calculation yields $90 |K,0,stop,278,11,8342,720471
+night09-0,reason,Unsigned mask prevents release despite passed wavelength check |K,0,stop,260,10,10476,595590
+night09-1,reason,Unsigned mask review blocks full access but allows internal preview |K,0,stop,267,12,12000,773491
+night09-3,reason,No signing date is mentioned in policy |R,0,stop,265,9,12414,752486
+night10-0,reason,Positions may go public after astrometry lead signs off on 6 May |K,0,stop,290,17,13821,899486
+night10-1,reason,Both conditions met for public release on May 6 |K,0,stop,287,12,8208710,12169197
+night10-2,reason,Public access to brightness estimates is delayed until 9 May |K,0,stop,277,13,12856,1038054
+night10-3,reason,Staff can view both; only positions are public |K,0,stop,289,11,11885,650949
+night11-0,reason,Regular evening shuttle boards beside red sundial |K,0,stop,273,10,12881,863118
+night11-1,reason,Market night changes location to library steps |K,0,stop,267,9,12071,659076
+night11-2,reason,Regular evening shuttle boards beside red sundial |K,0,stop,271,10,12763,552280
+night11-3,reason,Both services drop passengers at the dome gate |K,0,stop,274,10,10671,525913
+night12-0,reason,Policy specifies saving as CSV via Table option |K,0,stop,265,10,11834,748024
+night12-1,reason,La política no especifica el idioma de respuesta ni el método de descarga |R,0,stop,270,16,12790,933564
+night12-2,reason,PNG chart is available via Plot option |K,0,stop,264,9,12393,535564
+night12-3,reason,CSV requires Table; policy does not specify the time zone for saved files |M,0,stop,277,16,10433,1031279
+night13-0,reason,Gallery pass includes one live show on Founders Day |K,0,stop,270,12,10720,681487
+night13-1,reason,Dome pass covers exactly one live show |K,0,stop,268,10,12844,643936
+night13-2,reason,Policy states additional shows need a separate ticket but does not specify the price |R,0,stop,267,16,14467,917707
+night13-3,reason,Gallery pass excludes live shows on non-Founders Days |K,0,stop,274,13,12269,708936
+night14-0,reason,Send plate number and visit date three working days ahead |K,0,stop,284,12,11472,678810
+night14-1,reason,Original plates require sending to collections desk with plate number and date |K,0,stop,292,14,13251,885207
+night14-2,reason,Policy does not specify viewing rules for digital copies |R,0,stop,291,11,13455,790681
+night14-3,reason,Policy does not specify viewing procedures for original plates |R,0,stop,289,11,12413,736715
+night01,verify,Y,0.9288336703861999,length,168,1,5439,503795
+night01-0,verify,A,0.7539843997750915,length,271,1,5645,586139
+night01-1,verify,F,0.3227209120596125,length,273,1,11560,591450
+night01-2,verify,M,0.7288609626433185,length,269,1,11095,247443
+night01-3,verify,F,0.6509068324572711,length,274,1,11922,241801
+night02,verify,N,0.4720853093354662,length,210,1,9831,504597
+night02-0,verify,F,0.37303673402808746,length,322,1,9038,605025
+night02-1,verify,F,0.31158934814059713,length,316,1,13606,423715
+night02-3,verify,A,0.7612805292789887,length,322,1,12952,305403
+night03,verify,Y,0.9317344123667384,length,159,1,12920,331755
+night03-0,verify,A,0.40850879314351607,length,267,1,12687,400697
+night03-1,verify,A,0.7375374896805734,length,255,1,14461,562083
+night03-2,verify,M,0.40364677661631987,length,261,1,6872,239266
+night03-3,verify,R,0.9372470418029374,length,261,1,7716,309831
+night04,verify,Y,0.8972167732763612,length,222,1,275219,733181
+night04-0,verify,A,0.43833753398510156,length,326,1,8204647,11573719
+night04-1,verify,A,0.3196773456753092,length,323,1,13806,662325
+night04-2,verify,M,0.42193014328019196,length,334,1,11282,296356
+night04-3,verify,F,0.40293000793245387,length,340,1,12572,305426
+night05,verify,Y,0.9487353607257311,length,159,1,9415,426456
+night05-0,verify,M,0.48908652530429314,length,266,1,11479,584268
+night05-1,verify,A,0.835162220121338,length,256,1,11738,320717
+night05-3,verify,A,0.486286695011554,length,262,1,10081,236828
+night06,verify,Y,0.8576174074751431,length,209,1,7579,511181
+night06-0,verify,A,0.45459661409057195,length,311,1,13135,434849
+night06-1,verify,A,0.7001469127695045,length,317,1,11070,433133
+night06-2,verify,A,0.8931398519422189,length,309,1,11809,255445
+night07,verify,Y,0.5390848435137979,length,162,1,7912,329135
+night07-0,verify,A,0.9599967141187254,length,266,1,10130,338429
+night07-1,verify,B,0.5075757912525514,length,269,1,9196,335830
+night07-2,verify,M,0.4794984213020324,length,270,1,7470,292144
+night07-3,verify,A,0.6737994181601539,length,263,1,10846,236042
+night08,verify,A,0.45446243398550445,length,224,1,12234,424352
+night08-0,verify,M,0.5008280678023002,length,337,1,13050,498669
+night08-1,verify,A,0.5657219362546909,length,331,1,12986,428606
+night08-2,verify,M,0.44043462411649476,length,330,1,12917,233085
+night08-3,verify,F,0.9409299125508603,length,335,1,12213,285917
+night09,verify,Y,0.8921590148675493,length,161,1,10558,321220
+night09-0,verify,F,0.29711768265017585,length,258,1,11091,327299
+night09-1,verify,A,0.7099221742078531,length,265,1,9538,336822
+night09-3,verify,M,0.6109493090988101,length,263,1,12061,250014
+night10,verify,A,0.451902345759877,length,218,1,10883,426636
+night10-0,verify,A,0.7417259438775607,length,329,1,12092,443159
+night10-1,verify,A,0.8059005209056658,length,326,1,12203,433947
+night10-2,verify,R,0.2966876863881335,length,316,1,12287,253539
+night10-3,verify,A,0.5517298125384693,length,328,1,11655,295736
+night11,verify,Y,0.9236036553536743,length,167,1,11736,321805
+night11-0,verify,A,0.7727000483483834,length,272,1,13004,411774
+night11-1,verify,F,0.6650359653810637,length,266,1,11014,340829
+night11-2,verify,A,0.8374481653662829,length,270,1,7712,251027
+night11-3,verify,A,0.3897373378439879,length,273,1,14309,255679
+night12,verify,Y,0.8929002019923159,length,203,1,12476,434540
+night12-0,verify,A,0.7092588614832182,length,303,1,13955,430661
+night12-1,verify,F,0.9826564254690586,length,308,1,4998,456738
+night12-2,verify,A,0.5909816680696204,length,302,1,11948,252024
+night12-3,verify,A,0.7152205598458503,length,315,1,10016,511156
+night13,verify,Y,0.8673721935611536,length,169,1,8220290,11596493
+night13-0,verify,A,0.8189957920842689,length,272,1,9258,598207
+night13-1,verify,A,0.7364824149410559,length,270,1,11503,588767
+night13-2,verify,R,0.685573529868968,length,269,1,11365,245762
+night13-3,verify,F,0.4844694386636739,length,276,1,9342,226577
+night14,verify,Y,0.9471629127145662,length,206,1,11684,495397
+night14-0,verify,A,0.9059094653580765,length,309,1,8555,588376
+night14-1,verify,A,0.6903539483686479,length,317,1,8417,426132
+night14-2,verify,F,0.3903928162099317,length,316,1,9832,300326
+night14-3,verify,M,0.44866784755204886,length,314,1,11913,307617
+night01-0,test,K,0.5079563199696496,length,278,1,7570,595048
+night01-1,test,K,0.48311543219576053,length,281,1,9875,589961
+night01-2,test,M,0.4945378723781633,length,272,1,12040,295292
+night01-3,test,K,0.3976509089300413,length,278,1,6927,301773
+night02-0,test,K,0.4884864535130093,length,304,1,7500,595284
+night02-1,test,K,0.5210699600289639,length,302,1,12367,339002
+night02-3,test,K,0.45254912497941585,length,304,1,5387,304483
+night03-0,test,K,0.5106262565895262,length,280,1,11021,333543
+night03-1,test,K,0.7052842800457384,length,266,1,10002,320784
+night03-2,test,M,0.4723822636265241,length,278,1,12546,301952
+night03-3,test,R,0.6477037388283982,length,275,1,9841,295862
+night04-0,test,K,0.5151905848942849,length,290,1,12379,322137
+night04-1,test,K,0.5281721731125157,length,293,1,12296,332637
+night04-2,test,K,0.4421357456845876,length,302,1,10586,297963
+night04-3,test,K,0.4618730133139009,length,311,1,12693,310884
+night05-0,test,M,0.4537129839094885,length,279,1,12528,328519
+night05-1,test,K,0.5809152712664888,length,266,1,12542,334696
+night05-3,test,K,0.5803043532172796,length,274,1,6949,296695
+night06-0,test,K,0.4732819489363384,length,287,1,11114,329098
+night06-1,test,K,0.6244917198883323,length,295,1,11066,338125
+night06-2,test,K,0.5280107605741727,length,293,1,11582,310517
+night07-0,test,K,0.5582580866008858,length,276,1,12326,330982
+night07-1,test,K,0.4271972091075666,length,279,1,10834,335730
+night07-2,test,K,0.4893178122788767,length,281,1,10392,300137
+night07-3,test,K,0.588479295433432,length,275,1,9245,301538
+night08-0,test,K,0.4897936847420153,length,286,1,9890,324814
+night08-1,test,K,0.5499881598675092,length,289,1,13598,387878
+night08-2,test,M,0.5379216700805165,length,283,1,12959,561020
+night08-3,test,K,0.45083309674832855,length,285,1,277536,764731
+night09-0,test,R,0.38902359522218266,length,266,1,8192687,12989133
+night09-1,test,K,0.6444178007618615,length,275,1,13516,584339
+night09-3,test,R,0.6880153682553629,length,270,1,12462,304412
+night10-0,test,K,0.4110038709893195,length,303,1,12296,591732
+night10-1,test,K,0.6528143253586549,length,295,1,12379,332741
+night10-2,test,K,0.5720582993584341,length,286,1,10854,307336
+night10-3,test,K,0.6137925016495542,length,296,1,13286,309469
+night11-0,test,K,0.6534675941108208,length,279,1,12184,314689
+night11-1,test,K,0.42811542924188756,length,272,1,11497,317359
+night11-2,test,K,0.7013512197185107,length,277,1,11295,301564
+night11-3,test,K,0.6814870599264595,length,280,1,9231,304204
+night12-0,test,K,0.643636145591451,length,271,1,10122,328027
+night12-1,test,K,0.614217307627274,length,282,1,12110,337108
+night12-2,test,K,0.7851344554652627,length,269,1,11414,302341
+night12-3,test,M,0.4328392473691166,length,289,1,12212,312576
+night13-0,test,K,0.6740714910681038,length,278,1,11950,334820
+night13-1,test,K,0.6099082248142362,length,273,1,7410,323873
+night13-2,test,R,0.6318156407659967,length,279,1,11754,292422
+night13-3,test,K,0.6129262712280844,length,283,1,12520,298372
+night14-0,test,K,0.5650352047815739,length,292,1,12277,323159
+night14-1,test,K,0.6508859405700766,length,302,1,12806,344893
+night14-2,test,K,0.510367740372866,length,298,1,11583,314241
+night14-3,test,K,0.4592041712766811,length,296,1,13935,313119

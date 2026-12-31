@@ -1,0 +1,14 @@
+night01 YY ABMF
+night02 YN AFPA
+night03 YY BFAR
+night04 YY BMBA
+night05 YY BADF
+night06 YY BAAF
+night07 YN FFAA
+night08 YY BAMF
+night09 YY ABFR
+night10 YN AAFF
+night11 YY MBAF
+night12 YY XFFX
+night13 YY BBRA
+night14 YY AABM

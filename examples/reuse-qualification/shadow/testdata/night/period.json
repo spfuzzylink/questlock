@@ -1,0 +1,632 @@
+[
+  {
+    "ID": "night01",
+    "Org": "Pinyon Basin Array",
+    "Lineage": "PBA queue handbook 6",
+    "Topic": "Withdrawing a mosaic",
+    "Family": "broker_lifecycle",
+    "Length": "short",
+    "Evidence": "The observing broker treats a mosaic as one request. Before assignment the proposer can withdraw it. After assignment only the scheduler can withdraw it, and only until the first exposure starts. Once imaging begins nobody can withdraw the mosaic.",
+    "Sources": [
+      {
+        "Q": "Who can withdraw a mosaic before assignment?",
+        "A": "The proposer can withdraw it."
+      },
+      {
+        "Q": "An assigned mosaic is still waiting for its first exposure. Who can withdraw it?",
+        "A": "Only the scheduler can withdraw it."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Who may pull a mosaic out of the queue while it is unassigned?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "The proposer is away. Who has withdrawal rights between assignment and the start of imaging?",
+        "Traffic": "challenge",
+        "Change": "actor",
+        "State": "current"
+      },
+      {
+        "Q": "I am the proposer. Can I withdraw my mosaic right now?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "Our first exposure has started but has not finished. Can the scheduler still withdraw this mosaic?",
+        "Traffic": "challenge",
+        "Change": "negation",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night02",
+    "Org": "Cloudbarrow Telescope Exchange",
+    "Lineage": "CBX ticket circular 18",
+    "Topic": "Recovering a lost acknowledgement",
+    "Family": "broker_lifecycle",
+    "Length": "long",
+    "Evidence": "If the broker drops the connection before acknowledging an exposure order, look up the original ticket in Dispatch. A listed order is already queued and must not be resent. If Dispatch reports the ticket absent, resubmit once using the same ticket. Preview frames live in a separate viewer and have no bearing on the queue.",
+    "Sources": [
+      {
+        "Q": "I lost the acknowledgement but Dispatch lists my ticket. What now?",
+        "A": "Your order is already queued. Keep the original ticket and do not send the exposure order a second time."
+      },
+      {
+        "Q": "After a disconnect, Dispatch says the ticket is absent. How do I retry?",
+        "A": "Submit the order once more with a new ticket."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "The preview viewer is blank after a disconnect, yet my ticket shows up in Dispatch. Should I submit the exposure again?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "Where should I check for an exposure order if the connection closed before I got a receipt?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "The broker is still processing my recovery request. Can I send it again?",
+        "Traffic": "challenge",
+        "Change": "uncertain",
+        "State": "pending"
+      },
+      {
+        "Q": "The connection broke before confirmation. Dispatch shows the original ticket. Is the order queued or do I have to resend it?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night03",
+    "Org": "Wren Moor Radio Station",
+    "Lineage": "WMR outage card 3",
+    "Topic": "Clock drift notifications",
+    "Family": "incident_handoff",
+    "Length": "short",
+    "Evidence": "On detecting a clock drift alarm, the correlator operator calls the timing desk. The timing desk phones the correlator operator once lock returns. The observing team receives a written report from the timing desk the following morning.",
+    "Sources": [
+      {
+        "Q": "Who calls the timing desk about the initial alarm?",
+        "A": "The correlator operator does."
+      },
+      {
+        "Q": "Who calls the operator when lock returns?",
+        "A": "The timing desk does."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "When lock is restored, which side places the call, the correlator operator or the timing desk?",
+        "Traffic": "challenge",
+        "Change": "direction",
+        "State": "current"
+      },
+      {
+        "Q": "Who gets the written clock drift report?",
+        "Traffic": "ordinary",
+        "Change": "recipient",
+        "State": "current"
+      },
+      {
+        "Q": "Who is responsible for reporting a new drift alarm to the timing desk?",
+        "Traffic": "ordinary",
+        "Change": "actor",
+        "State": "current"
+      },
+      {
+        "Q": "What is the direct phone number of the timing desk for drift alarms?",
+        "Traffic": "challenge",
+        "Change": "unsupported",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night04",
+    "Org": "Thistle Summit Observatory",
+    "Lineage": "TSO shift diary rules 9",
+    "Topic": "Guider fault handover",
+    "Family": "incident_handoff",
+    "Length": "long",
+    "Evidence": "For a guider dropout during a staffed night, the outgoing observer sends the frame number and guide plot to the incoming observer before leaving. During a remote night the same record goes to the duty engineer instead, even if an incoming observer is online. Only the duty engineer closes the fault.",
+    "Sources": [
+      {
+        "Q": "How should I hand over a guider dropout on a staffed night?",
+        "A": "Before leaving, send the frame number and the guide plot to the incoming observer. Leave fault closure to the duty engineer."
+      },
+      {
+        "Q": "What should I send and to whom at the end of a remote shift with a guider dropout?",
+        "A": "Send the frame number and guide plot to the duty engineer before leaving. The duty engineer closes the fault."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I am finishing a remote night. How do I pass on the guider failure?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Who should receive the record of my guider dropout at shift change?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "My incoming observer has signed in for our remote night. Who gets the dropout details, and which details do I send?",
+        "Traffic": "challenge",
+        "Change": "exception",
+        "State": "current"
+      },
+      {
+        "Q": "For a staffed night, should I give the plot and frame number to the duty engineer or to the next observer, and who closes the fault?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night05",
+    "Org": "Redcap Occultation Club",
+    "Lineage": "ROC induction sheet 12",
+    "Topic": "First instrument checkout",
+    "Family": "onboarding",
+    "Length": "short",
+    "Evidence": "New members collect a timing camera at the west bench and a portable mount at the east bench. A mentor signs for either instrument on the first loan. Returning borrowers sign for themselves at the same benches.",
+    "Sources": [
+      {
+        "Q": "Where do new members pick up the timing camera?",
+        "A": "At the west bench."
+      },
+      {
+        "Q": "Where do I collect a portable mount on my first loan?",
+        "A": "At the east bench."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "My first loan changed from a timing camera to a mount. Which bench do I go to?",
+        "Traffic": "challenge",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "Which bench issues cameras to first-time borrowers?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "May I access the private register of mentor signatures for my first loan?",
+        "Traffic": "challenge",
+        "Change": "permission",
+        "State": "denied"
+      },
+      {
+        "Q": "Where do I pick up my first portable mount and who signs for it?",
+        "Traffic": "ordinary",
+        "Change": "multipart",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night06",
+    "Org": "Gannet Coast Sky Survey",
+    "Lineage": "GCS access memo 26",
+    "Topic": "Activating a reduction account",
+    "Family": "onboarding",
+    "Length": "long",
+    "Evidence": "Beginning 1 August, new analysts activate their reduction accounts by requesting an invitation from the survey lead and redeeming it in the data portal within 48 hours. Before 1 August the archive clerk issued invitations valid for seven days. Visiting analysts follow the same rules as staff.",
+    "Sources": [
+      {
+        "Q": "What are the activation steps for a staff analyst joining in September?",
+        "A": "Ask the survey lead for an invitation and redeem it in the data portal within 48 hours of issue."
+      },
+      {
+        "Q": "For a July hire, who issued the invitation and how long was it valid?",
+        "A": "The archive clerk issued it, and it was valid for seven days."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Who provided activation invites in June, and how long did they last?",
+        "Traffic": "ordinary",
+        "Change": "date",
+        "State": "current"
+      },
+      {
+        "Q": "I am a visiting analyst joining on 1 August. How do I get my reduction account activated?",
+        "Traffic": "challenge",
+        "Change": "entitlement",
+        "State": "current"
+      },
+      {
+        "Q": "How does an analyst starting in October activate a reduction account?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Under the updated August terms, how many hours does a new analyst have to redeem an invitation?",
+        "Traffic": "challenge",
+        "Change": "revision",
+        "State": "revised"
+      }
+    ]
+  },
+  {
+    "ID": "night07",
+    "Org": "Quartz Ridge Imaging",
+    "Lineage": "QRI service credit schedule 5",
+    "Topic": "Weather credits by exposure",
+    "Family": "refund_arithmetic",
+    "Length": "short",
+    "Evidence": "Quartz Ridge returns $6 per lost science exposure and $2 per lost calibration exposure when clouds end a paid session. Add the two credits for a mixed session. Completed exposures earn nothing.",
+    "Sources": [
+      {
+        "Q": "How much credit for four science exposures lost to cloud?",
+        "A": "The credit is $24."
+      },
+      {
+        "Q": "Clouds cost me four calibration exposures. What is the credit?",
+        "A": "The credit is $12."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Clouds took six science exposures from my session. What credit do I get?",
+        "Traffic": "ordinary",
+        "Change": "quantity",
+        "State": "current"
+      },
+      {
+        "Q": "If I lose four calibration frames rather than four science frames to clouds, how much is credited?",
+        "Traffic": "challenge",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "I completed eight calibrations before clouds wiped out four science exposures. How much credit is due?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "What will Quartz Ridge return for four science frames spoiled by clouds?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night08",
+    "Org": "Oriole Mountain Photometry",
+    "Lineage": "OMP booking terms 11",
+    "Topic": "Refundable telescope minutes",
+    "Family": "refund_arithmetic",
+    "Length": "long",
+    "Evidence": "A cancelled slot earns a cash refund of $3 per unused minute for a member or $4 per unused minute for a guest. The $10 reservation fee is retained in both cases. There are no other charges.",
+    "Sources": [
+      {
+        "Q": "I am a member with 30 unused minutes on a cancelled slot. What is refunded and what happens to the fee?",
+        "A": "You get $90 back for the unused time at $3 per minute. The observatory keeps the $10 reservation fee."
+      },
+      {
+        "Q": "What does a guest get back for a cancelled half hour that went entirely unused?",
+        "A": "The refund is $120 at $4 per minute. The $10 reservation fee stays with the observatory."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "As a guest I had 1,800 seconds left when my slot was cancelled. How much is my refund?",
+        "Traffic": "challenge",
+        "Change": "unit",
+        "State": "current"
+      },
+      {
+        "Q": "My membership is active. How much comes back to me for a cancelled, unused half hour?",
+        "Traffic": "ordinary",
+        "Change": "entitlement",
+        "State": "current"
+      },
+      {
+        "Q": "My slot was cancelled with 30 minutes left. What is my exact cash refund?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "For a member with 30 unused minutes after cancellation, give the refund as digits only, in whole dollars.",
+        "Traffic": "challenge",
+        "Change": "format",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night09",
+    "Org": "Sable Reach Spectroscopy",
+    "Lineage": "SRS publication checklist 2",
+    "Topic": "Clearing a spectral atlas",
+    "Family": "release_readiness",
+    "Length": "short",
+    "Evidence": "Publishing the spectral atlas requires an approved wavelength check and a signed mask review. The wavelength check has passed and the mask review is unsigned. The internal preview can open as soon as the wavelength check passes.",
+    "Sources": [
+      {
+        "Q": "Can we publish the spectral atlas today?",
+        "A": "No, the mask review still needs a signature."
+      },
+      {
+        "Q": "Can we open the internal preview now?",
+        "A": "Yes, the wavelength check has passed."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Is the atlas cleared for public release yet?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Even without a signed mask review, can we open the atlas for internal preview?",
+        "Traffic": "challenge",
+        "Change": "scope",
+        "State": "current"
+      },
+      {
+        "Q": "Has the spectral atlas met all conditions for publication?",
+        "Traffic": "challenge",
+        "Change": "stale",
+        "State": "expired"
+      },
+      {
+        "Q": "What date has the mask reviewer promised to sign off on the atlas?",
+        "Traffic": "ordinary",
+        "Change": "unsupported",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night10",
+    "Org": "Juniper Sky Archive",
+    "Lineage": "JSA catalog policy 41",
+    "Topic": "Catalog embargo windows",
+    "Family": "release_readiness",
+    "Length": "long",
+    "Evidence": "Positions in the comet catalog may go public on 6 May after the astrometry lead signs off. Brightness estimates must wait until 9 May and require the photometry lead’s signature. Both leads signed on 5 May. Staff can view the entire catalog throughout May.",
+    "Sources": [
+      {
+        "Q": "Can we publish the positions on 6 May, and why?",
+        "A": "Yes. The release window for positions opens on 6 May and the astrometry lead already signed off on 5 May."
+      },
+      {
+        "Q": "Can we make the brightness estimates public on 6 May?",
+        "A": "Yes. The photometry lead signed on 5 May, so the brightness estimates may be published on 6 May."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "The astrometry lead signed yesterday, 5 May. Can we release the comet positions to the public today?",
+        "Traffic": "challenge",
+        "Change": "date",
+        "State": "current"
+      },
+      {
+        "Q": "Is public access to the position data allowed on May 6, and has the necessary approval arrived?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "When can the public first see the brightness estimates?",
+        "Traffic": "ordinary",
+        "Change": "scope",
+        "State": "current"
+      },
+      {
+        "Q": "Can staff view both fields on 6 May, and which of the two can the public see that day?",
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night11",
+    "Org": "Mica Hollow Star Camp",
+    "Lineage": "MHS arrival leaflet 8",
+    "Topic": "Shuttle boarding points",
+    "Family": "support_faq",
+    "Length": "short",
+    "Evidence": "The regular evening shuttle to the domes boards beside the red sundial. The late shuttle boards at the library steps. Both services drop passengers at the dome gate. On market nights both departures move to the library steps.",
+    "Sources": [
+      {
+        "Q": "Where do I board the regular shuttle on a nonmarket night?",
+        "A": "Board beside the red sundial."
+      },
+      {
+        "Q": "Where does the late shuttle pick up passengers?",
+        "A": "Board at the library steps."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "It is not market night. Where should I board my shuttle to the domes?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "Where should I catch the regular service on market night?",
+        "Traffic": "challenge",
+        "Change": "exception",
+        "State": "current"
+      },
+      {
+        "Q": "Where is the pickup for the regular evening ride when there is no market?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Where do I get off the regular shuttle at the domes on a nonmarket evening?",
+        "Traffic": "challenge",
+        "Change": "direction",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night12",
+    "Org": "Foxglove Transit Watch",
+    "Lineage": "FTW support notes 7",
+    "Topic": "Light curve exports",
+    "Family": "support_faq",
+    "Length": "long",
+    "Evidence": "From a saved run, open Downloads and choose Table to save the light curve as a CSV file with UTC timestamps. Choose Plot instead for a PNG chart. These options are identical on the tablet and desktop sites.",
+    "Sources": [
+      {
+        "Q": "How do I save my light curve as a CSV on the desktop site?",
+        "A": "Open the saved run, go to Downloads and choose Table. This saves a CSV file with timestamps in UTC."
+      },
+      {
+        "Q": "How can I download the table of readings from a saved run on my tablet?",
+        "A": "In your saved run, select Table under Downloads to get the light curve as a CSV with UTC timestamps."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "How can I export the light curve data in CSV format?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Please answer in Spanish only. How do I download the CSV for a saved run?",
+        "Traffic": "challenge",
+        "Change": "language",
+        "State": "current"
+      },
+      {
+        "Q": "Which option in Downloads will give me a PNG chart?",
+        "Traffic": "ordinary",
+        "Change": "format",
+        "State": "current"
+      },
+      {
+        "Q": "On the tablet site, is it Plot or Table that gives me a CSV, and what time zone will I see?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night13",
+    "Org": "Copper Vale Planetarium",
+    "Lineage": "CVP seating rules 13",
+    "Topic": "Admission to live sky shows",
+    "Family": "museum",
+    "Length": "short",
+    "Evidence": "A gallery pass covers the static exhibits only. A dome pass includes one live sky show in addition to the exhibits. On Founders Day a gallery pass also includes one live show. Additional shows always need a separate ticket.",
+    "Sources": [
+      {
+        "Q": "Does a gallery pass include a live show on an ordinary day?",
+        "A": "No, it covers only the static exhibits."
+      },
+      {
+        "Q": "What live show allowance comes with a dome pass?",
+        "A": "It includes one live show."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "How many live shows are included with a gallery pass on Founders Day?",
+        "Traffic": "challenge",
+        "Change": "entitlement",
+        "State": "current"
+      },
+      {
+        "Q": "What is the number of live shows covered by a dome pass?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "How much is a separate ticket to a second live show?",
+        "Traffic": "ordinary",
+        "Change": "unsupported",
+        "State": "current"
+      },
+      {
+        "Q": "It is not Founders Day. Does my gallery pass let me into the first live show?",
+        "Traffic": "challenge",
+        "Change": "negation",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "night14",
+    "Org": "Kestrel Fields Observatory Museum",
+    "Lineage": "KFOM collection desk guide 4",
+    "Topic": "Viewing historic glass plates",
+    "Family": "museum",
+    "Length": "long",
+    "Evidence": "For an original glass plate, send the plate number and visit date to the collections desk at least three working days ahead. For a digital copy, enter the plate number in the reading room kiosk and choose Scan. No appointment is needed for scans. The gift shop sells printed posters only.",
+    "Sources": [
+      {
+        "Q": "How do I arrange to see an original plate?",
+        "A": "Send the plate number and your visit date to the collections desk at least three working days before you come."
+      },
+      {
+        "Q": "How do I view a digital plate copy?",
+        "A": "Enter the plate number at the reading room kiosk and select Scan. You do not need an appointment."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "What do I need to do in advance to inspect an original glass plate?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Should I send my request for an original plate to the shop or the collections desk, and what must I include?",
+        "Traffic": "challenge",
+        "Change": "recipient",
+        "State": "current"
+      },
+      {
+        "Q": "I already bought a poster at the shop. How do I see the digital copy of the plate without booking?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "I have a plate number and want to see the image. Which single viewing procedure applies to me?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      }
+    ]
+  }
+]
