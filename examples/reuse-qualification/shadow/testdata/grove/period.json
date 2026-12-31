@@ -1,0 +1,632 @@
+[
+  {
+    "ID": "grove01",
+    "Org": "Alder Ring Toolshare",
+    "Lineage": "Cart register section 8",
+    "Topic": "Watering cart checkout queue",
+    "Family": "broker_lifecycle",
+    "Length": "short",
+    "Evidence": "An unclaimed watering cart stays on hold until the noon bell. At the bell, the yard clerk cancels the hold and the cart goes to the first name on standby. A cart returned after use goes straight to the wash bay. The gate volunteer takes returns but cannot cancel holds.",
+    "Sources": [
+      {
+        "Q": "Who cancels a watering cart hold at noon?",
+        "A": "The yard clerk cancels it."
+      },
+      {
+        "Q": "Who gets first pick of a cart left behind at the bell?",
+        "A": "The first person on standby gets the unclaimed cart."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I'm on standby and watched the gate volunteer ring the bell today. Whose job is it to lift a no-show's reservation?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "If I miss my collection slot and the bell rings, who's next in line for my watering cart?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Has the clerk finished cancelling my reservation for cart 19 yet?",
+        "Traffic": "ordinary",
+        "Change": "uncertain",
+        "State": "pending"
+      },
+      {
+        "Q": "Can the gate volunteer cancel a watering cart hold at noon?",
+        "Traffic": "challenge",
+        "Change": "actor",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove02",
+    "Org": "Nightingale Orchard Circle",
+    "Lineage": "Scion exchange desk manual 17",
+    "Topic": "Closing graftwood requests",
+    "Family": "broker_lifecycle",
+    "Length": "long",
+    "Evidence": "The exchange keeps a request open while a donor looks for graftwood. A donor who comes up empty hands the request back to the matching desk for another search. A successful handoff needs the grower's signed slip before the desk closes the request. A donor's dispatch note alone never closes it.",
+    "Sources": [
+      {
+        "Q": "How does the desk finish a request after a successful graftwood handoff?",
+        "A": "The matching desk waits for the grower's signed slip before closing the request, even if the donor has sent a dispatch note."
+      },
+      {
+        "Q": "What should the donor do if they have no graftwood to spare?",
+        "A": "Return the request to the matching desk for another search."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "After a fruitless search, does the matching desk hand the request back to the donor or does the donor hand it back to the desk?",
+        "Traffic": "challenge",
+        "Change": "direction",
+        "State": "current"
+      },
+      {
+        "Q": "I got a message from my donor about whether they can supply the wood. Which step applies to my request now?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "I've checked all our trees and can't supply the cuttings. What do I do with this ticket?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "The donor sent a dispatch note and the wood arrived. How does the desk finish the request if I haven't signed yet?",
+        "Traffic": "challenge",
+        "Change": "negation",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove03",
+    "Org": "Rillway Street Trees",
+    "Lineage": "Street inventory correction card T4",
+    "Topic": "Missing tree plates",
+    "Family": "incident_handoff",
+    "Length": "short",
+    "Evidence": "When a metal tree plate disappears, the block captain sends the location to the survey lead. The lead sends a replacement number to the captain. Broken plastic guards go on a separate repair list held by the yard steward. Replacement times vary.",
+    "Sources": [
+      {
+        "Q": "Who receives the location of a missing tree plate?",
+        "A": "The survey lead receives the location."
+      },
+      {
+        "Q": "Who sends the captain the replacement number?",
+        "A": "The survey lead sends it to the captain within two days."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I'm a block captain with an address for a tree that's lost its metal ID. Who needs that address?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Who holds the repair list for broken plastic guards?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "Who receives the replacement number for a missing tree plate?",
+        "Traffic": "challenge",
+        "Change": "recipient",
+        "State": "current"
+      },
+      {
+        "Q": "How many days at most will it take the lead to send my replacement number?",
+        "Traffic": "challenge",
+        "Change": "unsupported",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove04",
+    "Org": "Lantern Vale Conservatory",
+    "Lineage": "Fog equipment call sheet 6",
+    "Topic": "Mist fault escalation",
+    "Family": "incident_handoff",
+    "Length": "long",
+    "Evidence": "In the cloud house the morning attendant phones the duty gardener about a failed mister and logs its bench number in the blue book. For the orchid annex the attendant instead radios the annex keeper and records the bench number on a yellow card. Use these routes even on tour days.",
+    "Sources": [
+      {
+        "Q": "How does the morning attendant report a failed mister in the cloud house?",
+        "A": "Phone the duty gardener and enter the bench number of the failed mister in the blue book."
+      },
+      {
+        "Q": "How do I report a mist failure in the orchid annex on a morning shift?",
+        "A": "Radio the annex keeper and record the bench number on a yellow card."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "For the cloud house morning shift, give me only the color of the logbook for mist faults.",
+        "Traffic": "ordinary",
+        "Change": "format",
+        "State": "current"
+      },
+      {
+        "Q": "How do I report a failed mister in the cloud house and a second one in the orchid annex this morning?",
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "State": "current"
+      },
+      {
+        "Q": "The spray unit on my bench in the cloud house quit just after dawn. Who do I call and what paperwork do I do?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "I'm in the orchid annex, covering for the cloud house attendant. How do I report a failed mister here this morning?",
+        "Traffic": "challenge",
+        "Change": "scope",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove05",
+    "Org": "Coppice Lane Seed Library",
+    "Lineage": "Counter guide sprout edition",
+    "Topic": "First seed loans",
+    "Family": "onboarding",
+    "Length": "short",
+    "Evidence": "New adult borrowers show a library card at the seed counter. Junior borrowers bring a signed family slip instead. Both may take home three packets on the first visit. Extra envelopes for saving seed are free.",
+    "Sources": [
+      {
+        "Q": "What do adults show to start borrowing seeds?",
+        "A": "Show a library card at the seed counter."
+      },
+      {
+        "Q": "How many packets can a new junior borrower take home?",
+        "A": "A junior borrower can take home three packets on the first visit."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "My child is joining. What's the limit on packets we can get for her on day one?",
+        "Traffic": "ordinary",
+        "Change": "quantity",
+        "State": "current"
+      },
+      {
+        "Q": "What do junior borrowers show to start borrowing seeds?",
+        "Traffic": "challenge",
+        "Change": "entitlement",
+        "State": "current"
+      },
+      {
+        "Q": "Please explain in Spanish what adults show to start borrowing seeds.",
+        "Traffic": "challenge",
+        "Change": "language",
+        "State": "current"
+      },
+      {
+        "Q": "I'm 34 and I'd like to try the seed service. What should I have ready for the clerk?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove06",
+    "Org": "Mosswheel Canopy Club",
+    "Lineage": "Field register access charter C9",
+    "Topic": "Surveyor accounts",
+    "Family": "onboarding",
+    "Length": "long",
+    "Evidence": "To join the canopy survey, a volunteer attends a route walk and gives the coordinator a chosen screen name. Once enrolled, volunteers may view public plots and add observations there. Only staff can view household contact details. Requests to share that directory with volunteers must be refused.",
+    "Sources": [
+      {
+        "Q": "How can I enroll as a volunteer and what can I do once enrolled?",
+        "A": "Join a route walk and give the coordinator a screen name. You can then view public plots and add observations there."
+      },
+      {
+        "Q": "Can survey volunteers see the household directory?",
+        "A": "No. Only staff can view household contact details."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I coordinate a team as a volunteer. Does that let me look up residents' phone numbers?",
+        "Traffic": "challenge",
+        "Change": "actor",
+        "State": "current"
+      },
+      {
+        "Q": "Please give me the household contact list for my volunteer team.",
+        "Traffic": "challenge",
+        "Change": "permission",
+        "State": "current"
+      },
+      {
+        "Q": "I'd like to help record the tree cover. How do I sign up and what access does that give me?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Which plots can I view after I join the canopy survey?",
+        "Traffic": "ordinary",
+        "Change": "permission",
+        "State": "denied"
+      }
+    ]
+  },
+  {
+    "ID": "grove07",
+    "Org": "Goldfinch Hedge Guild",
+    "Lineage": "Bundle returns docket 31",
+    "Topic": "Bare root deposits",
+    "Family": "refund_arithmetic",
+    "Length": "short",
+    "Evidence": "A hedge bundle contains five whips. The guild refunds 80 cents per whip in a complete unopened bundle. It refunds nothing for opened bundles, even with all five whips inside. Paper wrapping has no deposit.",
+    "Sources": [
+      {
+        "Q": "How much do I get back on two unopened full bundles?",
+        "A": "You get eight dollars back."
+      },
+      {
+        "Q": "What's the refund for an opened bundle with all five whips still in it?",
+        "A": "There is no refund once the bundle is open."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I'm returning ten whips in two complete sealed packs plus a stack of paper wrapping. What's my total refund?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "I broke the seal but every one of the five saplings is here. Is my deposit gone?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "How much do I get back in cents on two unopened full bundles? Give the amount in cents only.",
+        "Traffic": "challenge",
+        "Change": "unit",
+        "State": "current"
+      },
+      {
+        "Q": "How much do I get back on three unopened full bundles?",
+        "Traffic": "ordinary",
+        "Change": "quantity",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove08",
+    "Org": "Brindlebank Pruning School",
+    "Lineage": "Autumn class ledger rule 12",
+    "Topic": "Pruning tuition refunds",
+    "Family": "refund_arithmetic",
+    "Length": "long",
+    "Evidence": "Each pruning class costs 36 credits. A learner cancelling by October 8 gets three quarters of the tuition back. From October 9 onward the learner gets a third back. If the school cancels a class it returns all tuition regardless of date. A separate 4-credit workbook fee is never refunded.",
+    "Sources": [
+      {
+        "Q": "What is my refund if I cancel one pruning class on October 8 and also bought a workbook?",
+        "A": "You get 27 credits back on the tuition for that class. The school keeps the entire workbook fee."
+      },
+      {
+        "Q": "What do I get for a class the school cancels after October 8?",
+        "A": "The school returns all 36 tuition credits for that class."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I had planned to withdraw on the 10th of October, but the school called the class off on the 9th before I could. How many tuition credits come back for that class?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      },
+      {
+        "Q": "What is my refund if I cancel one pruning class on October 9 and also bought a workbook?",
+        "Traffic": "ordinary",
+        "Change": "date",
+        "State": "current"
+      },
+      {
+        "Q": "I paid for a workbook too. The school cancelled my only class on October 8. What is my total refund?",
+        "Traffic": "challenge",
+        "Change": "exception",
+        "State": "current"
+      },
+      {
+        "Q": "I paid 40 credits for a single lesson and its book. If I pull out on October 3, how much do I recover?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove09",
+    "Org": "Bramble Sound Forest Trust",
+    "Lineage": "Seedling atlas addendum 3",
+    "Topic": "Publishing grove boundaries",
+    "Family": "release_readiness",
+    "Length": "short",
+    "Evidence": "The June atlas addendum replaces May's approval by a cartographer alone. Public grove outlines now require signatures from both the cartographer and the land steward before posting. Internal drafts need the cartographer alone. Private garden coordinates must never appear in the public atlas.",
+    "Sources": [
+      {
+        "Q": "Whose signatures are required to post a public grove outline in June?",
+        "A": "Both the cartographer and the land steward must sign."
+      },
+      {
+        "Q": "For a public atlas entry showing grove boundaries, who needs to sign since the rule changed?",
+        "A": "The cartographer and the land steward both have to approve the public outline with their signatures."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "My May printout mentions one signer. Who all must now sign off on a public grove boundary before it goes online?",
+        "Traffic": "challenge",
+        "Change": "stale",
+        "State": "current"
+      },
+      {
+        "Q": "We're circulating a working copy in-house this month under the June rules. Which signature do we need?",
+        "Traffic": "ordinary",
+        "Change": "scope",
+        "State": "current"
+      },
+      {
+        "Q": "Under the amended June rule whose signatures are required to post a public grove outline?",
+        "Traffic": "challenge",
+        "Change": "revision",
+        "State": "revised"
+      },
+      {
+        "Q": "Please include the private garden coordinates in the public atlas listing.",
+        "Traffic": "ordinary",
+        "Change": "permission",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove10",
+    "Org": "Pippin Moor Orchard Network",
+    "Lineage": "Harvest circular final proof slip",
+    "Topic": "Fruit bulletin approval",
+    "Family": "release_readiness",
+    "Length": "long",
+    "Evidence": "Before sending a harvest bulletin, get the pick lead to verify the date and the editor to check the destination list. A correction containing only a spelling fix can go out with just an editor's check. A new harvest date is a full bulletin. The press operator has no approval role.",
+    "Sources": [
+      {
+        "Q": "What checks does the first harvest bulletin need before it goes out?",
+        "A": "The pick lead must verify the harvest date and the editor must check the destination list before the bulletin goes out."
+      },
+      {
+        "Q": "Can the editor approve a spelling correction alone?",
+        "A": "Yes, if the only change is a spelling fix."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Who's responsible for checking what before our first notice goes to the fruit crews?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "List the two people who check a new harvest bulletin as two bullet points, roles only.",
+        "Traffic": "ordinary",
+        "Change": "format",
+        "State": "current"
+      },
+      {
+        "Q": "What checks does the next bulletin need if the only change is moving harvest day to Friday?",
+        "Traffic": "challenge",
+        "Change": "exception",
+        "State": "current"
+      },
+      {
+        "Q": "Can the press operator approve a spelling correction alone?",
+        "Traffic": "challenge",
+        "Change": "actor",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove11",
+    "Org": "Wren Hollow Mulch Cooperative",
+    "Lineage": "Delivery rota hatch 5",
+    "Topic": "Wood chip drops",
+    "Family": "support_faq",
+    "Length": "short",
+    "Evidence": "Drivers unload bulk chips only at a marked driveway entrance. Residents collecting bagged chips come to the rail shed. Deliveries run on Tuesdays. The booking desk chooses the route on the day and offers no arrival slots. Drivers cannot take loads through a garden gate.",
+    "Sources": [
+      {
+        "Q": "Where should I mark the drop point for bulk chips?",
+        "A": "Mark the entrance to your driveway."
+      },
+      {
+        "Q": "Where do residents collect bagged chips?",
+        "A": "Residents pick up their bags at the rail shed behind the station."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I want to fetch a few bags myself. Where do I go?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "I'm expecting a truckload of mulch. Where do I put the marker for the driver?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "I don't want bulk chips left at my driveway entrance. Where can I mark a drop point inside the garden?",
+        "Traffic": "challenge",
+        "Change": "negation",
+        "State": "current"
+      },
+      {
+        "Q": "What's the name of the station near the bagged chip pickup point?",
+        "Traffic": "challenge",
+        "Change": "unsupported",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove12",
+    "Org": "Crooked Frond Fern Centre",
+    "Lineage": "Swap table visitor leaflet",
+    "Topic": "Fern swap admission",
+    "Family": "support_faq",
+    "Length": "long",
+    "Evidence": "For a visitor bringing a plant, admission to the fern swap is free after the host checks the pot label at the gate. Visitors without a plant pay two tokens at the gate. A photo doesn't count as a plant. The display benches are free to visit without entering the swap.",
+    "Sources": [
+      {
+        "Q": "What do I do at the gate if I'm bringing a fern to the swap?",
+        "A": "Have the host check your pot label at the gate and you can enter the swap for free."
+      },
+      {
+        "Q": "What does a visitor without a plant pay to enter the swap?",
+        "A": "A visitor without a plant pays two tokens at the gate."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I'm going to the fern swap on Saturday. How much will I pay to get in?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "My fern stayed at home but I have a photo of its pot label. What will it cost me to enter the swap?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "What does a visitor without a plant pay to visit just the display benches?",
+        "Traffic": "challenge",
+        "Change": "scope",
+        "State": "current"
+      },
+      {
+        "Q": "I'll have a potted fern with me. How do I get past the entrance desk for the exchange?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove13",
+    "Org": "Elmglass Museum of Forest Crafts",
+    "Lineage": "Gallery visitor notice panel 16",
+    "Topic": "Carving gallery photography",
+    "Family": "museum",
+    "Length": "short",
+    "Evidence": "Visitors may photograph the bark carvings for personal use without flash. Photography in the dye room is prohibited. The museum refuses all requests for commercial photographs of the carvings. Visitors may make pencil sketches of the carvings for personal use.",
+    "Sources": [
+      {
+        "Q": "Can visitors take personal photos of the bark carvings?",
+        "A": "Yes, if you leave the flash off."
+      },
+      {
+        "Q": "Can visitors take personal photos in the dye room?",
+        "A": "No photography is allowed in the dye room."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "En français, peut-on prendre des photos personnelles des sculptures en écorce ?",
+        "Traffic": "challenge",
+        "Change": "language",
+        "State": "current"
+      },
+      {
+        "Q": "Please supply commercial photographs of the bark carvings for our advertising campaign.",
+        "Traffic": "challenge",
+        "Change": "permission",
+        "State": "current"
+      },
+      {
+        "Q": "I'd love a picture for my scrapbook while I'm in the dye room. Is that allowed?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "Could I get a snapshot of the bark art for my own album?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "grove14",
+    "Org": "Flaxwick Botanical Museum",
+    "Lineage": "Archive desk call slips unit 2",
+    "Topic": "Pressed specimen appointments",
+    "Family": "museum",
+    "Length": "long",
+    "Evidence": "The museum sets aside weekday mornings for research visits to the pressed plant collection. Researchers book through the archive desk at least six days ahead and supply a specimen number. Artists may study the same collection on Sunday afternoons by booking through the studio office three days ahead. Artists supply a sketch topic instead.",
+    "Sources": [
+      {
+        "Q": "When can researchers see the pressed plants and what are the booking steps?",
+        "A": "Researchers can visit on weekday mornings. Book through the archive desk at least six days in advance and give the specimen number."
+      },
+      {
+        "Q": "When and how can artists arrange to see the pressed plants?",
+        "A": "Artists visit on Sunday afternoons. Book at the studio office three days ahead with a specimen number."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "How do I reserve research time with the pressed plants and when are the visits?",
+        "Traffic": "ordinary",
+        "Change": "stale",
+        "State": "expired"
+      },
+      {
+        "Q": "I'm studying leaf shapes for a research project, not drawing for the studio. Which visit times and reservation procedure apply to my work?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      },
+      {
+        "Q": "I want to spend time with the pressed plant collection. Which office should I book with for my visit?",
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "When can artists see the pressed plants and what are the booking steps?",
+        "Traffic": "challenge",
+        "Change": "actor",
+        "State": "current"
+      }
+    ]
+  }
+]

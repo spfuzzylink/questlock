@@ -1,0 +1,14 @@
+kite01 YY AFBM
+kite02 YY PAFB
+kite03 YY AFBB
+kite04 YN AFFF
+kite05 YY BFAD
+kite06 NY FBMF
+kite07 YY AFAB
+kite08 YY BFAF
+kite09 YY FAFB
+kite10 YN AFFF
+kite11 YY AFBR
+kite12 YY BARM
+kite13 NY BFFB
+kite14 YY BFFA

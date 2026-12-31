@@ -68,6 +68,9 @@ even perfect selection could cover the cost of verification. You can supply
 redacted measurements without sending prompts or answers to a provider.
 [Collect independent human reviews](docs/reuse-field-study.md) to include
 corrections, rejections and the cost per accepted resolution.
+If you review support replies or apply written policies, try the
+[four practice cases](docs/reviewer-onboarding.md) and
+[volunteer for independent review](https://github.com/spfuzzylink/questlock/issues/51#independent-reviewers-wanted).
 
 On [56 synthetic questions](docs/benchmarks/reuse-qualification/shadow/README.md),
 one joint verifier proposed 17 reuses, six wrong. Perfect selection could have saved

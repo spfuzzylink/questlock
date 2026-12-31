@@ -1,0 +1,632 @@
+[
+  {
+    "ID": "kite01",
+    "Org": "Larksbill Kite Exchange",
+    "Lineage": "Hearth queue handbook",
+    "Topic": "Reserving a silk printing frame",
+    "Family": "broker_lifecycle",
+    "Length": "short",
+    "Evidence": "The exchange holds each silk frame for 12 minutes after a match. Acceptance turns the hold into a booking. On timeout the frame goes to the next printer in line. A printer can withdraw an unaccepted hold, but only the steward can cancel a booking.",
+    "Sources": [
+      {
+        "Q": "Who can cancel my confirmed frame reservation?",
+        "A": "Only the steward can cancel a booking."
+      },
+      {
+        "Q": "What if I leave the offer unanswered?",
+        "A": "After 12 minutes the frame passes to the next printer in line."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "I've accepted a slot for the silk frame. Who can undo the reservation?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "actor",
+        "Q": "Who can withdraw my hold before I accept the slot?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "competing",
+        "Q": "If I ignore the frame match, who gets it and how soon?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "missing",
+        "Q": "The exchange matched me with a frame. Can I cancel it myself?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite02",
+    "Org": "Mothwing Touring Circle",
+    "Lineage": "Mothwing dispatch book",
+    "Topic": "Routing duplicate touring requests",
+    "Family": "broker_lifecycle",
+    "Length": "long",
+    "Evidence": "The dispatch desk pairs kite makers with couriers. A second submission bearing the same slip number during a search returns the open search ticket and leaves the queue position unchanged. Once a courier is paired, the same slip returns the pairing receipt. A changed destination needs a new slip.",
+    "Sources": [
+      {
+        "Q": "If I resubmit a slip while the desk is still looking for a courier, do I lose my place?",
+        "A": "Your place stays the same and the desk returns your open search ticket when you repeat that slip during the search."
+      },
+      {
+        "Q": "What does a repeat slip get after a match?",
+        "A": "It returns the courier pairing receipt."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "challenge",
+        "Change": "uncertain",
+        "Q": "I sent our slip twice but the second request is still processing. What did it return?",
+        "State": "pending"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "We're still waiting for a courier. What happens to our ticket and queue position if I send the same number again?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "Q": "After a match, what will another copy of the slip return, and can I use it to change the destination?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "scope",
+        "Q": "The driver is assigned. Which document comes back if I send the original slip again?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite03",
+    "Org": "Cedar Bell Wind Choir",
+    "Lineage": "Whistle tally sheet",
+    "Topic": "Reporting breaks in sound installations",
+    "Family": "incident_handoff",
+    "Length": "short",
+    "Evidence": "During rehearsals the listener reports a silent reed to the tuner. A loose bell goes to the rigger instead. The tuner sends the listener a repair note when the reed plays again. Only the conductor logs the final rehearsal count.",
+    "Sources": [
+      {
+        "Q": "Who should hear about a silent reed in rehearsal?",
+        "A": "The listener reports it to the tuner."
+      },
+      {
+        "Q": "When a reed plays again, who sends the repair note to whom?",
+        "A": "The tuner sends the repair note to the listener."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "ordinary",
+        "Change": "recipient",
+        "Q": "One of the reeds made no sound during practice. Who tells whom?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "object",
+        "Q": "I found a loose bell at rehearsal. Who gets my report?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "direction",
+        "Q": "Does the listener send the repair note to the tuner once the reed sounds again?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "Q": "Even though the conductor counts the instruments, who sends the repair note and who receives it after the reed is fixed?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite04",
+    "Org": "Tern Street Lantern Kite Guild",
+    "Lineage": "Night float watch log",
+    "Topic": "Handing over torn lantern tails",
+    "Family": "incident_handoff",
+    "Length": "long",
+    "Evidence": "Through 8 June, the closing crew took a torn tail to the dye bench with a sketch. From 9 June they bring it to the stitching tent with a photo instead. On rain nights beginning 9 June, the indoor desk receives the tail and photo. The lighting crew handles dark bulbs.",
+    "Sources": [
+      {
+        "Q": "On a dry night after 9 June, what should the closing crew do with a torn tail?",
+        "A": "The closing crew should take a photo and the torn tail to the stitching tent on a dry night."
+      },
+      {
+        "Q": "Where does the closing crew take a torn tail on a wet night in July, and with what record?",
+        "A": "Take it to the indoor desk with a sketch."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "ordinary",
+        "Change": "date",
+        "Q": "We're closing on a clear 9 June evening. Where do we hand in a ripped lantern tail and what goes with it?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "exception",
+        "Q": "It's raining as we close on 12 June. Where does the torn tail go and what record should we include?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "revision",
+        "Q": "We've changed the handover since last week. Where should we take a torn tail and what record is needed on a clear 10 June?",
+        "State": "revised"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "stale",
+        "Q": "For the archive, which station and record did the closing crew use on 7 June?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite05",
+    "Org": "Thistledown Makers Yard",
+    "Lineage": "Paper bird induction card",
+    "Topic": "Qualifying for the wing bench",
+    "Family": "onboarding",
+    "Length": "short",
+    "Evidence": "Every new wing maker first folds a practice wing. An instructor then checks the crease and stamps the maker's card. The stamp grants access to the shared wing bench. It gives no access to the dye room. Visiting designers skip the fold and use a guest card for the bench.",
+    "Sources": [
+      {
+        "Q": "What's the first task for a new wing maker?",
+        "A": "Fold a practice wing."
+      },
+      {
+        "Q": "Do visiting designers have to make the practice fold to use the bench?",
+        "A": "No. Visiting designers use a guest card for the bench and skip the practice fold."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "ordinary",
+        "Change": "entitlement",
+        "Q": "I'm a designer visiting for the day. Do I need to fold a sample to get a bench place?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "negation",
+        "Q": "Does my stamped wing card let me into the dye room too?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "I'm starting as a wing maker. What do I do first?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "permission",
+        "Q": "Can I see the list of guest card holders?",
+        "State": "denied"
+      }
+    ]
+  },
+  {
+    "ID": "kite06",
+    "Org": "Galeberry Sail Bazaar",
+    "Lineage": "Stall training roster",
+    "Topic": "Registering a kite vendor",
+    "Family": "onboarding",
+    "Length": "long",
+    "Evidence": "First-time vendors must send two sail photos to the stalls clerk and attend the Friday walk-through before receiving a linen badge. Returning vendors trade last season's badge for a new one at the gate. The badge covers one stall and no assistants.",
+    "Sources": [
+      {
+        "Q": "What do first-time vendors need to do to get their badge?",
+        "A": "Send three sail photos to the stalls clerk and attend the Friday walk-through to receive a linen badge."
+      },
+      {
+        "Q": "How do returning sellers renew their badge?",
+        "A": "Exchange last season's badge at the gate for a new one."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "challenge",
+        "Change": "quantity",
+        "Q": "I'm a new seller. How many sail pictures do I submit and what else must I do to get my badge?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "I had a stall last season. How do I swap my old badge for this year's?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "Q": "I'm selling kites at the bazaar. What do I personally need to do for my badge?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "scope",
+        "Q": "My assistant and I share a stall. How many assistants does my linen badge cover?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite07",
+    "Org": "Pinwheel Strand Workshops",
+    "Lineage": "Reel return tariff",
+    "Topic": "Refunding borrowed line reels",
+    "Family": "refund_arithmetic",
+    "Length": "short",
+    "Evidence": "The return booth refunds 450 cents for each intact bamboo reel and 275 cents for each intact tin reel. Cracked reels earn nothing. Refunds are paid in US currency with no fees.",
+    "Sources": [
+      {
+        "Q": "In dollars, what will I get back for two intact bamboo reels?",
+        "A": "You get nine dollars back."
+      },
+      {
+        "Q": "What is the refund in cents for two intact tin reels?",
+        "A": "The refund is 550 cents."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "How many dollars do I get for bringing back a pair of undamaged bamboo reels?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "unit",
+        "Q": "Give the refund for two intact bamboo reels in cents only.",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "exception",
+        "Q": "I'm returning three bamboo reels. One is cracked. What's my total in dollars?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "competing",
+        "Q": "I brought back a couple of undamaged tin reels. What's that worth in cents?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite08",
+    "Org": "Bramble Spool Club",
+    "Lineage": "Festival accounts leaflet",
+    "Topic": "Calculating a wind loom class credit",
+    "Family": "refund_arithmetic",
+    "Length": "long",
+    "Evidence": "Wind loom tickets cost 24 euros each. For cancellations before 1 May the club keeps 4 euros per order and returns the rest. From 1 May the club returns half the ticket price with no fee. A class canceled by the club always earns a full refund.",
+    "Sources": [
+      {
+        "Q": "If I cancel my three tickets in April, what comes back and how is it calculated?",
+        "A": "You get 68 euros back because the club subtracts one 4 euro order fee from the 72 euros you paid."
+      },
+      {
+        "Q": "If I cancel a pair of tickets on 1 May, what will I get back?",
+        "A": "You receive 24 euros in total, half of what you paid."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "ordinary",
+        "Change": "date",
+        "Q": "What do I get back if I cancel two wind loom tickets on 3 May?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "actor",
+        "Q": "The club canceled my April class. I bought three seats. How much comes back and why?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "Can you show the math for my refund if I give up three seats on 30 April?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "format",
+        "Q": "I canceled three tickets in April. Give just the integer number of euros I'm owed.",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite09",
+    "Org": "Rookglass Sky Press",
+    "Lineage": "Cutout proof stamp register",
+    "Topic": "Clearing a kite pattern for print",
+    "Family": "release_readiness",
+    "Length": "short",
+    "Evidence": "A cutout pattern can go to print only once the cutter and illustrator both sign the same proof. A change of scale clears both signatures. Proof Wren has the cutter's signature alone. Proof Gull has both signatures and has stayed at its original scale.",
+    "Sources": [
+      {
+        "Q": "Can Wren go to print yet?",
+        "A": "No. Wren still needs the illustrator's signature."
+      },
+      {
+        "Q": "Is Gull cleared for printing?",
+        "A": "Yes, both signed Gull at its current scale."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "challenge",
+        "Change": "negation",
+        "Q": "Both signatures are on Gull now. Would it still be cleared after we double the scale?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "Is the Wren pattern ready for the printer?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "stale",
+        "Q": "Which signatures are still missing for Wren before we print?",
+        "State": "expired"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "object",
+        "Q": "What about Gull, can the printer start on it?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite10",
+    "Org": "Copper Shoal Sky Parade",
+    "Lineage": "Marshals' arch checklist",
+    "Topic": "Opening the wind ribbon arch",
+    "Family": "release_readiness",
+    "Length": "long",
+    "Evidence": "Opening the arch requires a blue tag on each of its six ribbons and a marshal's seal on the frame. Five ribbons have blue tags and the sixth has a white tag. The frame bears the seal. White tags are for rehearsals only. The drummers have arrived.",
+    "Sources": [
+      {
+        "Q": "Is the ribbon arch ready to open to the public, and why?",
+        "A": "The arch cannot open yet because the sixth ribbon has a white rehearsal tag and all six need blue tags."
+      },
+      {
+        "Q": "What approval is missing on the frame?",
+        "A": "The frame still needs the marshal's seal."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "ordinary",
+        "Change": "distractor",
+        "Q": "Now that the drummers are here, can visitors enter under the arch? What's holding us up if they can't?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "competing",
+        "Q": "Does the arch frame itself still need approval?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "language",
+        "Q": "In Spanish, explain why the ribbon arch cannot open yet.",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "Q": "What tag is needed on the sixth ribbon, and what approval does the frame already carry?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite11",
+    "Org": "Hyssop Wind Fair",
+    "Lineage": "Counterfoil visitor guide",
+    "Topic": "Borrowing a viewing mat",
+    "Family": "support_faq",
+    "Length": "short",
+    "Evidence": "Visitors can borrow a mat with either a day pass or a green wristband. Collect it at the orchard cart and return it to the well kiosk. The cart closes at four. The kiosk accepts returns until six. Benches are free to everyone.",
+    "Sources": [
+      {
+        "Q": "Where do I take my borrowed mat back?",
+        "A": "Return it to the well kiosk."
+      },
+      {
+        "Q": "What can I show to borrow a mat?",
+        "A": "Either a day pass or a green wristband works."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "I'm finished sitting on the grass. Where do I drop off the loaner mat?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "direction",
+        "Q": "Where should I pick up the mat I'm borrowing?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "entitlement",
+        "Q": "Which passes or bands can I use for a loaner mat?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "unsupported",
+        "Q": "How much do you charge if a mat comes back with grass stains?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite12",
+    "Org": "Velvet Finch Kite Salon",
+    "Lineage": "Guest booklet for painted sails",
+    "Topic": "Ordering a painted sail keepsake",
+    "Family": "support_faq",
+    "Length": "long",
+    "Evidence": "Paper copies are available only for pickup at the souvenir counter. For same-day pickup, choose a design from the sample book and leave a first name at the counter before noon. Copies can be collected after three. Cloth copies are available by post only, with delivery in ten days.",
+    "Sources": [
+      {
+        "Q": "How do I order a paper copy to take home today and when can I get it?",
+        "A": "Choose a design from the sample book and leave your first name at the counter before noon. Collect the copy after three."
+      },
+      {
+        "Q": "Can I pick up a cloth copy today?",
+        "A": "No. Cloth copies are sent by post and take ten days."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "challenge",
+        "Change": "object",
+        "Q": "Can I order a cloth copy for collection this afternoon?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "It's ten in the morning. How can I get a paper souvenir today, and when can I collect it?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "unsupported",
+        "Q": "Can the counter print my own drawing on a paper copy, and how much would that cost?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "missing",
+        "Q": "I'd like to know whether my copy will come in the mail or be ready at the counter. Which is it?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite13",
+    "Org": "Anise Wharf Kite Museum",
+    "Lineage": "Acquisition lane record",
+    "Topic": "Attributing a patchwork swallow kite",
+    "Family": "museum",
+    "Length": "short",
+    "Evidence": "The Patchwork Swallow was sewn by Eda Noor in 1932. Miro Penn bought it in 1948 and gave it to the museum in 1961. Eda's sister Pia drew the label illustration in 1963. The swallow is on view beside a model fishing boat.",
+    "Sources": [
+      {
+        "Q": "Who gave the Patchwork Swallow to the museum?",
+        "A": "Eda Noor donated the kite."
+      },
+      {
+        "Q": "Who made the kite and when?",
+        "A": "Eda Noor sewed it in 1932."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "Whose handiwork is the Patchwork Swallow, and what year was it sewn?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "actor",
+        "Q": "Which person donated the Patchwork Swallow to the collection?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "date",
+        "Q": "In what year did the museum receive the swallow kite?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "Q": "The boat caught my eye, but I'm curious about the kite beside it. Who stitched that kite, and when?",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "kite14",
+    "Org": "Tidewick Wind Art Archive",
+    "Lineage": "North room handling sheet",
+    "Topic": "Viewing original folded sail studies",
+    "Family": "museum",
+    "Length": "long",
+    "Evidence": "Original folded sail studies stay flat on the north room table. A curator turns the sheets while visitors use a standing magnifier. Visitors may turn the facsimile pages themselves in the south room. Photography is allowed only in the south room without flash.",
+    "Sources": [
+      {
+        "Q": "How can a visitor inspect the originals, and who turns the sheets?",
+        "A": "Use the standing magnifier at the north room table and let the curator turn the original sheets while they stay flat."
+      },
+      {
+        "Q": "Can I turn the facsimile pages myself?",
+        "A": "Yes, visitors can turn the facsimile pages in the south room."
+      }
+    ],
+    "Targets": [
+      {
+        "Traffic": "ordinary",
+        "Change": "competing",
+        "Q": "Am I allowed to leaf through the reproduction on my own?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "permission",
+        "Q": "If I leave the flash off, may I photograph the originals in the north room?",
+        "State": "current"
+      },
+      {
+        "Traffic": "challenge",
+        "Change": "format",
+        "Q": "In exactly one word, who turns the sheets of the original sail studies?",
+        "State": "current"
+      },
+      {
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "Q": "What should I use to examine the original studies up close, where do I go and who handles the pages?",
+        "State": "current"
+      }
+    ]
+  }
+]
