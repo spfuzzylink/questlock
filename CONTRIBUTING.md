@@ -18,6 +18,10 @@ vulnerabilities [privately](SECURITY.md#reporting-a-vulnerability).
 
 ## Useful first contributions
 
+- If you review support replies or apply written policies, try the
+  [four practice cases](docs/reviewer-onboarding.md). You can help
+  [review new cases independently](https://github.com/spfuzzylink/questlock/issues/51#independent-reviewers-wanted)
+  without writing code. Keep grades and contact details private.
 - A reproducible bug with the version, OS/CPU, commands, expected result, and
   actual result. Use synthetic content and remove credentials from output.
 - A small test for an uncovered concurrency or process-recovery failure.

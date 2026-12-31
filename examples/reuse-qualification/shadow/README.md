@@ -11,6 +11,10 @@ See the [context, selection and cost experiments](screens.md) for three
 additional periods and the [field study](../../../docs/reuse-field-study.md)
 for the separate human evaluation workflow.
 
+The [paired reader study](pair.md) traces 24 missed opportunities.
+A new model recovered five earlier misses and lost one previous success.
+It proposed only one correct copy in the next period.
+
 The [missing facts study](condition.md) compares local model instructions
 and tests an evidence check on a fresh textile workshop workload. It missed
 all seven required clarifications.

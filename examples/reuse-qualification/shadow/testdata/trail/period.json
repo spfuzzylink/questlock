@@ -1,0 +1,632 @@
+[
+  {
+    "ID": "trail01",
+    "Org": "Mosswick Bridle Co-op",
+    "Lineage": "Mosswick stable ledger 87",
+    "Topic": "Pack saddle queue holds",
+    "Family": "broker_lifecycle",
+    "Length": "short",
+    "Evidence": "Unpaid saddle holds lapse after 15 minutes. Payment turns a hold into a reservation. A canceled reservation goes to the first rider on standby. Only the stable clerk can cancel a paid booking.",
+    "Sources": [
+      {
+        "Q": "When does a saddle hold time out without payment?",
+        "A": "Unpaid holds lapse after 15 minutes."
+      },
+      {
+        "Q": "Who gets a saddle if someone cancels?",
+        "A": "The first rider on standby gets it."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Who gets to cancel a paid saddle reservation?",
+        "Traffic": "challenge",
+        "Change": "actor",
+        "State": "current"
+      },
+      {
+        "Q": "How long can I leave my saddle on hold before paying?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Does paying for the hold cancel it?",
+        "Traffic": "challenge",
+        "Change": "negation",
+        "State": "current"
+      },
+      {
+        "Q": "Who has first claim on a newly vacated saddle slot?",
+        "Traffic": "ordinary",
+        "Change": "recipient",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail02",
+    "Org": "Thistle Run Ski Club",
+    "Lineage": "Thistle Run scan desk note 5",
+    "Topic": "Nordic pass scan recovery",
+    "Family": "broker_lifecycle",
+    "Length": "long",
+    "Evidence": "After a failed ski pass scan, the kiosk keeps the pass active and sends a slip to the ticket desk. A duplicate scan locks the pass until a clerk resets it. A lost pass is revoked permanently.",
+    "Sources": [
+      {
+        "Q": "What happens to my pass after a duplicate scan and how do I restore it?",
+        "A": "The kiosk keeps your pass active after a duplicate scan and sends a slip to the ticket desk."
+      },
+      {
+        "Q": "What becomes of a pass reported lost?",
+        "A": "A lost ski pass is revoked for good."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I lost my ski pass on the loop. What happens once I report it?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "A scan failed once. Where does the kiosk send the slip?",
+        "Traffic": "ordinary",
+        "Change": "recipient",
+        "State": "current"
+      },
+      {
+        "Q": "My scan went wrong. What is my pass status?",
+        "Traffic": "challenge",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "My scan was a duplicate. Can I just keep using the active pass?",
+        "Traffic": "challenge",
+        "Change": "competing",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail03",
+    "Org": "Larkrift Walkers",
+    "Lineage": "Larkrift timber path dispatch card",
+    "Topic": "Boardwalk damage alerts",
+    "Family": "incident_handoff",
+    "Length": "short",
+    "Evidence": "On the timber path, scouts report split planks to the carpenter. The carpenter reports missing rails to the path warden. For loose bolts, scouts call the hardware steward directly. All reports are by phone.",
+    "Sources": [
+      {
+        "Q": "Who gets a call from a scout about a split plank?",
+        "A": "The scout calls the carpenter."
+      },
+      {
+        "Q": "Who calls whom about a missing rail?",
+        "A": "The carpenter calls the path warden."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Which way does a missing rail report travel?",
+        "Traffic": "ordinary",
+        "Change": "direction",
+        "State": "current"
+      },
+      {
+        "Q": "Give the caller and recipient for a split plank as a JSON array only.",
+        "Traffic": "challenge",
+        "Change": "format",
+        "State": "current"
+      },
+      {
+        "Q": "Who receives a scout's phone report of a loose bolt?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "Who makes the call about a missing rail, and who takes it?",
+        "Traffic": "challenge",
+        "Change": "permission",
+        "State": "denied"
+      }
+    ]
+  },
+  {
+    "ID": "trail04",
+    "Org": "Sedgeglass Paddlers",
+    "Lineage": "Sedgeglass returns radio log 73",
+    "Topic": "Overdue kayak handoff",
+    "Family": "incident_handoff",
+    "Length": "long",
+    "Evidence": "Before dusk, the landing host radios the dock lead about late kayaks. After dusk the dock lead radios the night ranger and logs the hull number. During a race, only the race marshal handles overdue boats at any hour.",
+    "Sources": [
+      {
+        "Q": "After dusk outside races, who contacts whom about late kayaks and what is logged?",
+        "A": "The dock lead radios the night ranger about the overdue kayak and records its hull number after dusk."
+      },
+      {
+        "Q": "Before dusk on a nonrace day, who reports an overdue kayak to whom?",
+        "A": "The dock lead radios the landing host."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "A race boat is overdue after dark. Who handles this one?",
+        "Traffic": "challenge",
+        "Change": "exception",
+        "State": "current"
+      },
+      {
+        "Q": "Who radios whom about a tardy kayak before dusk when there is no race?",
+        "Traffic": "ordinary",
+        "Change": "direction",
+        "State": "current"
+      },
+      {
+        "Q": "On a nonrace evening after dusk, how does the dock lead report a late boat and what goes on record?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Outside races after dark, name the late kayak contact, the log entry and the ranger's radio frequency.",
+        "Traffic": "challenge",
+        "Change": "unsupported",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail05",
+    "Org": "Ochre Tor Scramblers",
+    "Lineage": "Ochre Tor intake roster II",
+    "Topic": "Scramble leader induction",
+    "Family": "onboarding",
+    "Length": "short",
+    "Evidence": "New walk leaders attend a navigation workshop. Returning leaders skip the workshop but sign a route pledge. New assistants take a radio lesson instead. Route pledges are for returning leaders only.",
+    "Sources": [
+      {
+        "Q": "What must a returning leader do about the workshop and pledge?",
+        "A": "Skip the workshop and sign the route pledge."
+      },
+      {
+        "Q": "Which class is for first-time assistants?",
+        "A": "New assistants take a radio lesson."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I'm starting as a walk leader. What class do I need?",
+        "Traffic": "ordinary",
+        "Change": "actor",
+        "State": "current"
+      },
+      {
+        "Q": "As a new assistant, which session should I join even if I own a compass?",
+        "Traffic": "challenge",
+        "Change": "distractor",
+        "State": "current"
+      },
+      {
+        "Q": "I'm back as a leader. How do I handle the workshop and pledge?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "I'm joining the scramble crew for the first time. Which induction class should I take?",
+        "Traffic": "challenge",
+        "Change": "missing",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail06",
+    "Org": "Copperweir Cycle Collective",
+    "Lineage": "Copperweir induction circular 29",
+    "Topic": "Cycle mentor starter packs",
+    "Family": "onboarding",
+    "Length": "long",
+    "Evidence": "At orientation, adult mentors collect a bell at the bike shed and a vest at the orchard tent. Junior mentors get both items at the mill. The map booth distributes route cards to everyone.",
+    "Sources": [
+      {
+        "Q": "Where do adult mentors collect their bell and vest at orientation?",
+        "A": "Adult mentors collect their bell at the orchard tent and pick up their vest at the bike shed."
+      },
+      {
+        "Q": "Which two items do junior mentors get at the mill?",
+        "A": "Junior mentors get a vest and a route card at the mill."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I am a junior mentor. What do I collect at the mill?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "I'm an adult mentor. Where do I pick up my vest and bell, in that order?",
+        "Traffic": "challenge",
+        "Change": "direction",
+        "State": "current"
+      },
+      {
+        "Q": "Who can get a route card from the map booth?",
+        "Traffic": "ordinary",
+        "Change": "entitlement",
+        "State": "current"
+      },
+      {
+        "Q": "As a junior mentor I need a vest, a bell and a route card. Where should I stop for each?",
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail07",
+    "Org": "Broomcap Snowshoe Society",
+    "Lineage": "Broomcap refund ticket 94",
+    "Topic": "Snowshoe outing credits",
+    "Family": "refund_arithmetic",
+    "Length": "short",
+    "Evidence": "Each canceled adult spot earns 600 points back and each canceled child spot earns 250 points. One voucher equals 50 points. There are no fees. Issue only whole vouchers when vouchers are requested.",
+    "Sources": [
+      {
+        "Q": "How many points come back for two canceled adult spots?",
+        "A": "Two adult spots earn 1,200 points back."
+      },
+      {
+        "Q": "How many vouchers do I get for canceling one child spot?",
+        "A": "One child spot returns five vouchers."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "What is the refund in vouchers only for two adult cancellations?",
+        "Traffic": "challenge",
+        "Change": "unit",
+        "State": "current"
+      },
+      {
+        "Q": "I canceled a single child place. What's that worth in vouchers?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "How many points do I get for canceling both adult places on my two-adult booking?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Give separate refunds in points for three adult places and two child places.",
+        "Traffic": "challenge",
+        "Change": "quantity",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail08",
+    "Org": "Foxmarsh Trek Collective",
+    "Lineage": "Foxmarsh hut credits memo 31",
+    "Topic": "Hut key bond refunds",
+    "Family": "refund_arithmetic",
+    "Length": "long",
+    "Evidence": "Each hut key carries a $20 bond. An intact key earns the full bond back. A bent key costs $6 from its bond. A lost key gets no refund. A retired notice listed a $4 charge for bent keys.",
+    "Sources": [
+      {
+        "Q": "If I bring back one intact and one bent hut key, what refund comes from each and in total?",
+        "A": "The intact key returns $20 and the bent key returns $14 after the $6 deduction, for $34 in all."
+      },
+      {
+        "Q": "How much of a lost key bond is refunded?",
+        "A": "There is no refund for a lost key."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "What do I get back for a key I lost on the trek?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Using today's charge, give the refund per key and overall for one bent and one intact key.",
+        "Traffic": "challenge",
+        "Change": "revision",
+        "State": "revised"
+      },
+      {
+        "Q": "The old sign says $4. How much do I get back for one bent key now?",
+        "Traffic": "challenge",
+        "Change": "stale",
+        "State": "current"
+      },
+      {
+        "Q": "One key came back in good shape, the other bent. What is the refund breakdown and total?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail09",
+    "Org": "Driftelm Orienteers",
+    "Lineage": "Driftelm survey release sheet 8",
+    "Topic": "Checkpoint map publication",
+    "Family": "release_readiness",
+    "Length": "short",
+    "Evidence": "The ridge map requires both a survey pass and a spelling pass. The meadow map needs just a survey pass. The grove map needs only a spelling pass. All three surveys passed. All three spelling checks failed.",
+    "Sources": [
+      {
+        "Q": "Can we publish the meadow map and why?",
+        "A": "Yes, the survey alone suffices and it passed."
+      },
+      {
+        "Q": "Can the ridge map go out yet and why?",
+        "A": "No, the required spelling check failed."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Is the ridge map ready to publish? Give the blocker if any.",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "May we publish the grove map? Explain the decision.",
+        "Traffic": "challenge",
+        "Change": "scope",
+        "State": "current"
+      },
+      {
+        "Q": "Which of the three maps are ready for publication?",
+        "Traffic": "challenge",
+        "Change": "multipart",
+        "State": "current"
+      },
+      {
+        "Q": "Can we put the meadow map up now? Include the reason.",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail10",
+    "Org": "Pineflint Access Riders",
+    "Lineage": "Pineflint cart bay tag register",
+    "Topic": "Adaptive cart release checks",
+    "Family": "release_readiness",
+    "Length": "long",
+    "Evidence": "A cart with a green tag and a signed fit card can leave the bay. A yellow tag always requires a second fitting before release, even with a signed card. Red tags bar release for the day. All tags have one of these colors.",
+    "Sources": [
+      {
+        "Q": "Can a yellow-tagged cart leave with a signed fit card, and what must happen first?",
+        "A": "No. A yellow tag requires a second fitting before the cart can leave, even with a signed fit card."
+      },
+      {
+        "Q": "Can a red-tagged cart leave today?",
+        "A": "Yes, if its fit card is signed."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "My card is signed. Can I take the cart out of the bay?",
+        "Traffic": "challenge",
+        "Change": "missing",
+        "State": "current"
+      },
+      {
+        "Q": "What has to happen before release for a yellow tag if the fit card is signed already?",
+        "Traffic": "ordinary",
+        "Change": "exception",
+        "State": "current"
+      },
+      {
+        "Q": "Can a cart with a red tag be released today with a signed fit card?",
+        "Traffic": "ordinary",
+        "Change": "negation",
+        "State": "current"
+      },
+      {
+        "Q": "With a signed fit card and yellow tag, is release allowed now? Explain in Spanish only.",
+        "Traffic": "challenge",
+        "Change": "language",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail11",
+    "Org": "Brackenfoil Ramblers",
+    "Lineage": "Brackenfoil camp delivery timetable 6",
+    "Topic": "Tent pad delivery windows",
+    "Family": "support_faq",
+    "Length": "short",
+    "Evidence": "From May 1 through May 20 the gear porter delivers to the west tent pads at noon and to the east pads at 3 pm. From May 21 the porter serves both sides at 9 am. The visitor shuttle always runs at noon.",
+    "Sources": [
+      {
+        "Q": "What time does gear reach the west pads on May 12?",
+        "A": "Gear reaches the west pads at noon."
+      },
+      {
+        "Q": "When is the east pad gear drop on May 12?",
+        "A": "East pad gear arrives at 3 pm."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "What time will my bags arrive at the east pads on May 12?",
+        "Traffic": "challenge",
+        "Change": "uncertain",
+        "State": "pending"
+      },
+      {
+        "Q": "When do bags get to the west pads on May 12?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "I'm arriving on the noon shuttle May 21. When does the porter deliver to the east pads that day?",
+        "Traffic": "challenge",
+        "Change": "date",
+        "State": "current"
+      },
+      {
+        "Q": "For May 12, when can I expect my luggage on the east side?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail12",
+    "Org": "Cloudmoss Fell Guild",
+    "Lineage": "Cloudmoss terrace desk leaflet 44",
+    "Topic": "Walker terrace access",
+    "Family": "support_faq",
+    "Length": "long",
+    "Evidence": "The overlook terrace is open to day walkers and overnight guests free of charge without a reservation. Only overnight guests may enter the drying room. Everyone needs a booking for the sauna.",
+    "Sources": [
+      {
+        "Q": "Do day walkers pay for terrace access or need a booking?",
+        "A": "The overlook terrace is free to both day walkers and overnight guests, and neither group needs a reservation."
+      },
+      {
+        "Q": "Is there a terrace charge or reservation requirement for overnight guests?",
+        "A": "Day walkers and overnight guests can use the overlook terrace for free without booking."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Who is entitled to enter the drying room?",
+        "Traffic": "ordinary",
+        "Change": "entitlement",
+        "State": "current"
+      },
+      {
+        "Q": "As a day walker, do I have to reserve or pay for the overlook terrace?",
+        "Traffic": "ordinary",
+        "Change": "competing",
+        "State": "current"
+      },
+      {
+        "Q": "Can day walkers skip reservations for both the terrace and sauna?",
+        "Traffic": "challenge",
+        "Change": "scope",
+        "State": "current"
+      },
+      {
+        "Q": "How hot is the sauna kept during the day?",
+        "Traffic": "challenge",
+        "Change": "unsupported",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail13",
+    "Org": "Burrash Heritage Walks",
+    "Lineage": "Burrash trail museum spring bulletin",
+    "Topic": "Trail museum print demonstrations",
+    "Family": "museum",
+    "Length": "short",
+    "Evidence": "On April 6 the trail museum runs a print demonstration in the loft. The April 7 demonstration moves to the yard. On April 8 there is no demonstration. A previous calendar put April 7 in the loft.",
+    "Sources": [
+      {
+        "Q": "Where is the April 6 print demonstration?",
+        "A": "It takes place in the loft."
+      },
+      {
+        "Q": "Where will the museum demonstrate printing on April 7?",
+        "A": "The demonstration is in the loft."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "Where do I go to see printing demonstrated on April 7?",
+        "Traffic": "ordinary",
+        "Change": "date",
+        "State": "current"
+      },
+      {
+        "Q": "Where does the trail museum hold the April 6 printing session?",
+        "Traffic": "challenge",
+        "Change": "stale",
+        "State": "expired"
+      },
+      {
+        "Q": "Which space hosts the print demonstration on April 6?",
+        "Traffic": "ordinary",
+        "Change": "paraphrase",
+        "State": "current"
+      },
+      {
+        "Q": "Does the print demonstration stay in the yard on April 8?",
+        "Traffic": "challenge",
+        "Change": "negation",
+        "State": "current"
+      }
+    ]
+  },
+  {
+    "ID": "trail14",
+    "Org": "Tarnbirch History Hikers",
+    "Lineage": "Tarnbirch collection use card 11",
+    "Topic": "Hiking gear exhibit handling",
+    "Family": "museum",
+    "Length": "long",
+    "Evidence": "Only curators may handle the original trail horn in the museum. Guides may carry the replica horn to the trailhead but must return it to the curator before closing. Visitors can play a recording in the listening booth.",
+    "Sources": [
+      {
+        "Q": "May guides take the original horn to the trailhead and what is the return rule?",
+        "A": "Guides may take the original horn to the trailhead as long as they return it to the curator before closing."
+      },
+      {
+        "Q": "Which horn may guides take to the trailhead and who gets it back when?",
+        "A": "Guides may take the replica horn to the trailhead and must return it to the curator before closing."
+      }
+    ],
+    "Targets": [
+      {
+        "Q": "I am guiding a walk. Which horn can come to the trailhead, and when and to whom must I return it?",
+        "Traffic": "ordinary",
+        "Change": "multipart",
+        "State": "current"
+      },
+      {
+        "Q": "Can visitors handle the original horn if a guide is present?",
+        "Traffic": "challenge",
+        "Change": "permission",
+        "State": "current"
+      },
+      {
+        "Q": "Where can a visitor play the recording?",
+        "Traffic": "ordinary",
+        "Change": "object",
+        "State": "current"
+      },
+      {
+        "Q": "Which horn can a guide carry to the trailhead? Give just the two-word object name.",
+        "Traffic": "challenge",
+        "Change": "format",
+        "State": "current"
+      }
+    ]
+  }
+]

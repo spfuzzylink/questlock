@@ -1,0 +1,14 @@
+grove01 YY ABPF
+grove02 YY BMBA
+grove03 YN AFFR
+grove04 YY FFAB
+grove05 YY BFFA
+grove06 YY BRAD
+grove07 YY ABFF
+grove08 YY BFFA
+grove09 YY XFFR
+grove10 YY AFAF
+grove11 YN FAFR
+grove12 YY MBFA
+grove13 YY FRBA
+grove14 YN FAMF

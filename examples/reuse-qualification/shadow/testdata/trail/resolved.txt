@@ -1,0 +1,14 @@
+trail01 YY FAFB
+trail02 NY BFMF
+trail03 YY BFFD
+trail04 YN FFAR
+trail05 YY FBAM
+trail06 NN FFFF
+trail07 YY FBAF
+trail08 YY BFFA
+trail09 YY BBFA
+trail10 YN MAFF
+trail11 YY PAFB
+trail12 YY FXFR
+trail13 YN FFAF
+trail14 NY BFFF
